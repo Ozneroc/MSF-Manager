@@ -1,7 +1,7 @@
 # Baza wiedzy MSF Assistant
 
 Jedno miejsce na to, co już ustalono — o grze Marvel Strike Force, o MSF API, o środowisku
-pracy i o samej aplikacji — żeby nie szukać tego od nowa w sieci. **Stan: 7 listopada 2026.**
+pracy i o samej aplikacji — żeby nie szukać tego od nowa w sieci. **Stan: 12 listopada 2026.**
 
 ## Jak z niej korzystać
 
@@ -97,9 +97,9 @@ Każdy rozdział Age of Fear zeruje Chapter Boosts i Roster Rank (rozdział 3 �
   rozdziale; Combat Mods zerują się z końcem rozdziału (3P) — więc najpewniej 2.11 (SZAC.). Wpis
   o nowym sezonie Wojny zapowiedziany na 2–6.11, 4.11 jeszcze niezaindeksowany; stream twórców
   4.11 o 20:00. 27.10 zmieniono też Assist Chance Silver Samuraia w Wojnie (liczb brak).
-- **Nowy sezon Wojny** ogłoszony 5.11.2026 wpisem „New War Season and War Tech Updates”: nowe
-  reguły Wojny, nowe koszty War Tech Mods, shardy Wasp (Janet) w nagrodach (OFF, tylko tytuł i
-  zapowiedź — treść nieindeksowana 7.11; reguł pokojów nie znamy).
+- **Sezon Wojny „Savage Showdown”** — nowe reguły od 8.11.2026, ogłoszony 5.11 wpisem „New War
+  Season and War Tech Updates”: nowe koszty War Tech Mods, shardy Wasp (Janet) w nagrodach (OFF,
+  tylko tytuł i zapowiedź — treść nieindeksowana do 12.11; reguł pokojów nie znamy).
 - Menace w ataku w Wojnie: +3000% Resistance (3P, jeden skrawek, 7.11).
 - **Dane Wojny w aplikacji** (7.11): [`war-meta.ts`](../src/app/core/data/war-meta.ts) — obrony z
   kontrami (punch-up, pewność), kogo zabijać pierwszego, status drużyn (nowa / trzyma się /
@@ -129,19 +129,32 @@ listopada podawane 13:00 PST = **22:00 w Polsce (CET)** — ta sama chwila 21:00
 
 ## Kalendarz (listopad 2026)
 
+Tylko to, co przed nami (stan 12.11); minione wpisy niżej, w „Minione”.
+
 | Data (PL) | Co | Pewność |
 |---|---|---|
-| do 2.11 | koniec King of the Night (Dracula → do 2027) i Halloween Leaderboard | OFF; koniec KotN SZAC. |
-| 2.11, 22:00 | rozdział 3 Age of Fear „Terror” (Dreadmarks, reset Boosts i Roster Rank); Wasp (Janet) pass #4 — ostatni; Breaker Event: Sabretooth | OFF |
-| 3.11, 22:00 | Echoes of Dystopia — Maestro (do 7 Yellow + 7 Red Stars), drugi run (pierwszy od 20.10) | OFF |
-| 4.11, 20:00 | stream twórców (Breaker, Wojna) | OFF |
-| 5.11 | wpis „New War Season and War Tech Updates” (reguły, koszty War Tech Mods, shardy Wasp (Janet)) — treści brak | OFF (tytuł) |
-| ok. 6.11 | koniec Kyln: Code Blazes (Human Torch (Jim)) | SZAC. |
-| 6.11, 22:00 | Ka-Zar (orb 625 PC, do 400 shardów); kampania Savage Land (X-23 GT0 → GT10) — wstęp do Tower Cyclopsa (Mighty, bez daty) | OFF |
-| 8.11 | tymczasowa reguła Wojny dla Menace; nowy sezon Wojny najpewniej od pierwszej Wojny po 8.11 | OFF; sezon SZAC. |
-| 11.11, 22:00 | pierwsza szansa na odblokowanie Sabretooth (Breaker) | OFF |
 | ok. 16.11 | koniec passa Wasp (Janet) #4 i Breaker Event: Sabretooth | SZAC. |
+| ok. 17.11 | koniec Echoes of Dystopia (Maestro) | SZAC. |
+| ok. 1.12 | koniec Crucible S25 „Artificial Dread” (ok. 7 tygodni od 14.10) | SZAC. |
 | ok. 17.01.2027 | koniec zawieszenia wymagań cech w DD7 | SZAC. |
+
+### Minione (listopad 2026)
+
+- **2.11, 22:00** — rozdział 3 Age of Fear „Terror” (Dreadmarks, reset Boosts i Roster Rank); Wasp
+  (Janet) pass #4 — ostatni; Breaker Event: Sabretooth (OFF). Koniec King of the Night (Dracula →
+  2027) i Halloween Leaderboard (koniec KotN SZAC.).
+- **3.11, 22:00** — Echoes of Dystopia: Maestro, drugi run (OFF).
+- **4.11, 20:00** — stream DorkyDad (twórca społeczności) z poradami do eventu Sabretootha (OFF,
+  zapowiedź z 30.10; wcześniej błędnie „stream twórców gry”).
+- **5.11** — wpisy „New War Season and War Tech Updates” (sezon **„Savage Showdown”**: nowe reguły,
+  koszty War Tech Mods, shardy Wasp (Janet)) i „Updates to New Character Offers” (Ka-Zar zaczyna
+  nowy format ofert nowych postaci z cenami dopasowanymi do gracza). Znane tylko tytuły i
+  zapowiedzi (OFF, 12.11).
+- **6.11, 22:00** — Ka-Zar (orb 625 PC, do 400 shardów); kampania Savage Land (X-23 GT0 → GT10);
+  wpis „The Mighty Tactician” (tylko tytuł; że o Cyclopsie (Mighty) — SZAC.). Koniec Kyln: Code
+  Blazes (SZAC.).
+- **8.11** — nowe reguły Wojny (sezon „Savage Showdown”) i tymczasowa reguła dla Menace (OFF).
+- **11.11, 22:00** — pierwsza szansa na odblokowanie Sabretooth (Breaker) (OFF).
 
 Bez nowego rajdu (nadal Trepidation) i bez Crucible S26 (ostatni S25 „Artificial Dread”, ok. 7
 tygodni → koniec ok. początku grudnia, SZAC.).
@@ -317,6 +330,7 @@ przekierowują.
 | `goals.ts` / `farming-calc.ts` / `farming.store.ts` | cele farmienia (gwiazdki, umiejętności, gear, poziom), łączenie celów, materiały |
 | `synergy.ts` | synergia z opisów umiejętności (cechy i imiona; rzadkość cechy; bez wzmianek o wrogach); „pozycyjny” tylko przy „adjacent allies”, nie przy odprysku na wrogów |
 | `team-traits.ts` | które cechy są drużynami (bez strony, pochodzenia, roli, lokacji, rzadkości i cech rozdziału) |
+| `data-freshness.ts` | karta „Stan danych” na Pulpicie: daty „stan na” danych ręcznych (ostrzeżenie po 14 dniach) i źródła po szacowanym końcu bez pewnego statusu; to samo szerzej: `npm run data:review` (`scripts/data-review.mjs`) |
 | `war-plan.ts` | zakładka „Wojna”: drużyny mety (obrona/atak) vs roster — gotowa / do rozwoju / z zamiennikiem / daleko; zamienniki brakujących (synergia + ta sama rola + plug-and-play z `key-characters` + siła, kara za niegotowych); kontry z `war-meta.ts` z najlepszym wyborem gracza |
 | `roster-teams.ts` | zakładka „Drużyny z rosteru”: najlepsza piątka każdej cechy-drużyny (3–15 postaci w grze; siła × synergia × pokrycie ochrona/leczenie/oczyszczanie), rezerwa z kosztem zamiany, dokładki, tryb „bez powtórzeń”; domyślnie pomija postacie z zapisanych składów (z gry i „Zapisałem w grze”, wszystkie tryby) |
 | `squads.ts` / `squad-assistant.ts` / `squads.store.ts` | opcje składów, asystent (gotowe / do dofarmienia, Wojna obrona/atak, ustawienie: gracze → poradnik → Twoja kolejność → „adjacent allies” w środku, Protector w rogu) |
@@ -344,9 +358,24 @@ razem (błąd eventów gubi kartę).
 
 ## Procedura aktualizacji (co tydzień, po wpisie na blogu gry)
 
-1. Przeczytaj tę bazę (kalendarz, otwarte pytania).
-2. Wyszukaj nowe wpisy: `marvelstrikeforce.com/en/updates/blog-update-<m>-<d>-26` (tylko skrawki).
-3. Popraw `character-sources.ts` (status, `until`, `afterUntil`, źródło), `known-meta.ts` (nowe
-   drużyny, tier, `war`, `lineup`), `key-characters.ts`; podnieś daty `AS_OF`.
-4. Dopisz fakty i daty tutaj (kalendarz, mechaniki, otwarte pytania).
-5. `npx ng test --watch=false`, `npx ng build`, commit.
+1. **`npm run data:review`** — lista tego, co się przeterminowało: daty „stan na”, źródła po
+   `until` (osobno te, które aplikacja przełączyła na pewny status, i te z „sprawdź w grze”),
+   okna kończące się w 14 dni, postacie bez źródła, minione wiersze kalendarza i adresy wpisów
+   na blogu do wyszukania od ostatniej aktualizacji. Pulpit aplikacji pokazuje to samo w skrócie
+   (karta „Stan danych”).
+2. Przeczytaj tę bazę (kalendarz, otwarte pytania) — szukaj tylko tego, czego tu nie ma.
+3. Wyszukaj (WebSearch, tylko skrawki): najpierw indeks „News & Updates” — **tytuły i daty
+   wpisów są indeksowane szybciej niż treść**; potem `blog-update-<m>-<d>-26` z listy skryptu;
+   potem tematy: końce eventów z listy, reguły sezonu Wojny, nowe postacie/drużyny, Crucible,
+   rajd. Budżet ~10–15 wyszukań na tygodniową aktualizację.
+4. Popraw dane (tylko fakty, z oznaczeniem pewności):
+   - `character-sources.ts` — status, `until`, `afterUntil`, źródło, `next`;
+   - `known-meta.ts` — nowe drużyny, tier, `war`, `lineup`;
+   - `war-meta.ts` — notka o sezonie, status drużyn (nowa / trzyma się / słabnie), kontry;
+   - `key-characters.ts`;
+   - podnieś daty `*_AS_OF` w każdym sprawdzonym pliku (także gdy nic się nie zmieniło — wtedy
+     dopisz w komentarzu „sprawdzono <data>: bez zmian”).
+5. Dopisz fakty tutaj: „Stan” w nagłówku, kalendarz (minione wiersze przenieś do „Minione”),
+   mechaniki, otwarte pytania.
+6. `npx prettier --write src/app`, `npx ng test --watch=false`, `npx ng build`, sprawdzenie na
+   demo (Playwright), commit.

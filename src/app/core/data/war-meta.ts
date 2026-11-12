@@ -7,12 +7,12 @@
  *
  * Team names refer to `KNOWN_META`; `members` slots use the same "A|B" syntax.
  */
-export const WAR_META_AS_OF = '7 listopada 2026';
+export const WAR_META_AS_OF = '12 listopada 2026';
 
 /** What is known about the War season now running (shown above the War plan). */
 export const WAR_SEASON_NOTE =
-  'Nowy sezon Wojny ogłoszono 5.11 (nowe reguły, nowe koszty War Tech Mods, shardy Wasp (Janet) ' +
-  'w nagrodach), ale treści wpisu nie udało się odczytać — sprawdź reguły pokojów w grze. ' +
+  'Sezon „Savage Showdown” — nowe reguły Wojny od 8.11, nowe koszty War Tech Mods, shardy Wasp ' +
+  '(Janet) w nagrodach (wpis z 5.11); treści reguł nie udało się odczytać — sprawdź pokoje w grze. ' +
   'Od 8.11 do końca rozdziału: Sabretooth (Breaker) z 3 sojusznikami Menace nakłada 2 Exhausted ' +
   'na wrogiego Blue Marvela (po Ultimate) i Xaviera (po Special), Menace ma Revive Once.';
 
@@ -99,7 +99,7 @@ export const WAR_TEAM_STATUS: Record<string, WarTeamStatus> = {
   },
   Menace: {
     trend: 'new',
-    note: 'Od 2.11 (Sabretooth odblokowany najwcześniej 11.11); w ataku +3000% Resistance (3P); reguła z 8.11 do końca rozdziału. Brak wyników walk.',
+    note: 'Od 2.11, Sabretooth do odblokowania od 11.11; w ataku +3000% Resistance (3P); reguła z 8.11 do końca rozdziału. Brak wyników walk.',
     confidence: 'OFF/3P',
   },
   'Savage Land': {

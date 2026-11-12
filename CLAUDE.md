@@ -7,6 +7,8 @@ Pomocnik do Marvel Strike Force (Angular 21, oficjalne MSF API). Użytkownik pis
 - **Najpierw przeczytaj [`docs/knowledge-base.md`](docs/knowledge-base.md)** — fakty o grze (zasady,
   meta, źródła postaci, kalendarz), o API, o środowisku i mapa kodu. Szukaj w sieci tylko tego, czego
   tam nie ma albo co jest przeterminowane; po badaniu dopisz wynik do bazy (data, źródło, pewność).
+- **Aktualizacja danych** zaczyna się od `npm run data:review` (co się przeterminowało, czego
+  szukać); dalej procedura na końcu bazy wiedzy.
 - Szczegóły MSF API: [`docs/msf-api.md`](docs/msf-api.md) i lokalna specyfikacja
   [`docs/msf-api-spec.json`](docs/msf-api-spec.json) (strona dokumentacji jest z sesji niedostępna).
 - Raporty z badań (z linkami do źródeł): [`reports/`](reports). Notatki robocze `research_notes/`

@@ -8,7 +8,8 @@ import { TeamTab } from '../models';
  * again 19 October 2026 — tiers unchanged, Nightreavers added — 2 November 2026: the new
  * War offense squads Menace and Savage Land added (rated before release, see comments) — and
  * 4 November 2026: squads unchanged, Crucible stage 6 corrected, Menace and Savage Land roles,
- * line-ups from the guides, Winter Guard and Shadow Conclave added. Research
+ * line-ups from the guides, Winter Guard and Shadow Conclave added — and 12 November 2026: no
+ * new squads or tier changes found (War season "Savage Showdown" from 8.11, rules unread). Research
  * came from search snippets — the guides themselves were not reachable —
  * so treat tiers as a well-informed estimate. It is NOT live data and goes stale as new teams
  * release — edit freely.
@@ -41,7 +42,7 @@ export interface KnownTeam {
   source: string;
 }
 
-export const KNOWN_META_AS_OF = '4 listopada 2026';
+export const KNOWN_META_AS_OF = '12 listopada 2026';
 
 const CHURCH = 'https://www.marvel.church';
 const BLOG = 'https://marvelstrikeforce.com/en/updates';

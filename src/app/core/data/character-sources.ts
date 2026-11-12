@@ -37,7 +37,7 @@ export interface CharacterSource {
   afterUntil?: SourceStatus;
 }
 
-export const CHARACTER_SOURCES_AS_OF = '7 listopada 2026';
+export const CHARACTER_SOURCES_AS_OF = '12 listopada 2026';
 
 export const SOURCE_STATUS_LABELS: Record<SourceStatus, string> = {
   permanent: 'stałe źródło',
@@ -170,7 +170,7 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
     teams: 'Savage Land (W, atak)',
     status: 'unavailable',
     source:
-      'Tower Cyclopsa (Mighty) zapowiedziany bez daty; kampania Savage Land (od 6.11) jest jego wstępem',
+      'Tower Cyclopsa (Mighty) zapowiedziany bez daty; kampania Savage Land (od 6.11) jest jego wstępem. 6.11 wpis „The Mighty Tactician” — znany tylko tytuł (że dotyczy Cyclopsa, to szacunek)',
     confidence: 'OFF',
     next: 'gdy ruszy Tower, zmień na EVENT',
     url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-30-26',
@@ -558,7 +558,8 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
     name: 'Ka-Zar',
     teams: 'Savage Land (W, atak); Support',
     status: 'orb',
-    source: 'Orb za 625 Power Cores od 6.11, 22:00: szansa na do 400 shardów',
+    source:
+      'Orb za 625 Power Cores od 6.11, 22:00: szansa na do 400 shardów. Od Ka-Zara nowy format ofert nowych postaci z cenami dopasowanymi do gracza (wpis 5.11, tylko zapowiedź)',
     confidence: 'OFF',
     next: 'jedyne podane źródło; kampania Savage Land od 6.11',
     url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-30-26',
@@ -970,7 +971,7 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
     source:
       'Breaker Event: Sabretooth od 2.11, 22:00 (jedno streszczenie podaje 23:00): 10 misji, 4 poziomy, liczy się najlepszy run; kamienie milowe do 7 Yellow Stars i 2 Diamentów, leaderboard do 5 Diamentów. Bramki: Beginner poz. 50–60, 5★ + 3 RS; Normal poz. 80–100, 7 RS, Blue L5, GT18; Hard poz. 105, 2 Diamenty, Purple L4 (3P: L3), GT19, Iron Raiders i A.I. Avengers; Omega poz. 110, 4 Diamenty, Orange L1, GT21. 5★ + 5 RS z samej misji 1 na Omega z modami to ścieżka endgame (3P)',
     confidence: 'OFF',
-    next: 'pierwsza szansa na odblokowanie 11.11, 22:00; koniec ok. 16.11 (szac., jak Scorpion: dwa tygodnie); zbieraj na raty w kolejnych runach Breakera (OFF)',
+    next: 'odblokowanie możliwe od 11.11, 22:00; koniec ok. 16.11 (szac., jak Scorpion: dwa tygodnie); zbieraj na raty w kolejnych runach Breakera (OFF)',
     url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-27-26',
     until: '2026-11-16',
     afterUntil: 'unavailable',
