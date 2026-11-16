@@ -11,7 +11,7 @@ import { TEAM_SIZE, resolveKnownTeams } from './teams-calc';
 /** Fewest owned members for a team to be worth building (the rest are fillers from outside). */
 export const MIN_CORE = 3;
 /** Larger traits are categories (Avenger, X-Men…) rather than teams. */
-export const MAX_TEAM_TRAIT = 15;
+export const MAX_TEAM_TRAIT = 20;
 /** Only the strongest owned members are tried for the best five (at most 252 squads). */
 const CANDIDATES = 10;
 /** Cohesion moves a squad's value by up to 25% (as in the squad options). */

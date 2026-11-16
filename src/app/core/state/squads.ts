@@ -3,8 +3,11 @@ import { RosterEntry, Squad, TeamTab } from '../models';
 import { SynergyIndex, SynergyLink, cohesion, contribution, squadLinks } from './synergy';
 import { MetaTeam, TEAM_SIZE, resolveKnownTeams } from './teams-calc';
 
-/** Where a squad option comes from. */
-export type SquadOrigin = 'meta' | 'community' | 'saved' | 'synergy';
+/**
+ * Where a squad option comes from: a known (researched) team, one popular among players, the
+ * player's own, a team of the game (the best five of a team trait the player owns), or kits.
+ */
+export type SquadOrigin = 'meta' | 'community' | 'saved' | 'team' | 'synergy';
 
 /** A squad worth considering for a mode, with how good it is for this player now. */
 export interface SquadOption {
@@ -50,6 +53,8 @@ export interface SquadInput {
   /** The player's saved squads for the mode. */
   saved: Squad[];
   synergy: SynergyIndex;
+  /** The best five of each team (trait) the player owns (`rosterTeams`), any mode. */
+  teams?: SquadOption[];
 }
 
 /** How much standing in the meta counts next to raw power. */
@@ -76,7 +81,7 @@ const NEAR_OVERLAP = 3;
  * — merged by members, scored for what the player can field now. Best first.
  */
 export function squadOptions(input: SquadInput): SquadOption[] {
-  const { tab, roster, known, community, saved, synergy } = input;
+  const { tab, roster, known, community, saved, synergy, teams = [] } = input;
   const byId = new Map(roster.map((e) => [e.id, e]));
   const options = new Map<string, Draft>();
   const draft = (ids: string[]): Draft => {
@@ -99,6 +104,13 @@ export function squadOptions(input: SquadInput): SquadOption[] {
     d.warRole ??= team.war;
     d.lineupNote ??= team.lineup;
     d.missingNames = members.filter((m) => !m.owned).map((m) => m.name);
+  }
+  // Teams of the game the player can field: a name and line-up, not a meta rating.
+  for (const team of teams) {
+    const d = draft(team.members.map((m) => m.id));
+    d.origins.push('team');
+    d.name ??= team.name;
+    d.lineupNote ??= team.lineupNote;
   }
   for (const team of community) {
     const d = draft(team.members);
@@ -345,6 +357,7 @@ export function reviewSaved(
   const byKey = new Map(options.map((o) => [o.key, o]));
   const byId = new Map(roster.map((e) => [e.id, e]));
   const backed = options.filter((o) => o.origins.some((x) => x === 'meta' || x === 'community'));
+  // (Teams of the game are not "backed": a saved squad close to one gets the synergy review.)
   const reviews: SavedReview[] = [];
   for (const squad of saved) {
     const ids = squad.filter((id) => !!id && byId.has(id));

@@ -1,6 +1,7 @@
 import { KnownTeam } from '../data/known-meta';
 import { RosterEntry } from '../models';
 import { toRosterEntry } from './roster.mapper';
+import { rosterTeams } from './roster-teams';
 import { looseCharacters, modePlan, reviewSaved, squadOptions } from './squads';
 import { buildSynergy } from './synergy';
 
@@ -47,6 +48,40 @@ describe('squads', () => {
     const own = list.find((o) => o.saved)!;
     expect(own).toMatchObject({ origins: ['saved'], order: 'saved' });
     expect(own.score).toBeLessThan(list[0].score); // no meta backing, little synergy
+  });
+
+  it('offers the teams of the game the player can field, named after the team', () => {
+    const teams = rosterTeams({ roster, synergy }).teams.map((t) => t.option);
+    const list = squadOptions({
+      tab: 'arena',
+      roster,
+      known: [],
+      community: [],
+      saved: [],
+      synergy,
+      teams,
+    });
+    const av = list.find((o) => o.origins.includes('team') && o.name === 'Av')!;
+    // Four owned Av members plus a filler from outside the team.
+    expect(
+      av.members
+        .slice(0, 4)
+        .map((m) => m.id)
+        .sort(),
+    ).toEqual(['A1', 'A2', 'A3', 'A4']);
+    expect(av.members).toHaveLength(5);
+    // The same five as a known team merges into one option.
+    const merged = squadOptions({
+      tab: 'war',
+      roster,
+      known,
+      community: [],
+      saved: [],
+      synergy,
+      teams,
+    });
+    const sym = merged.filter((o) => o.members.some((m) => m.id === 'S1'));
+    expect(sym[0].origins).toEqual(['meta', 'team']);
   });
 
   it('plans squads without repeating characters, then builds from the kits', () => {

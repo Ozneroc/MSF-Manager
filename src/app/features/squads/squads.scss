@@ -87,3 +87,17 @@
 .small {
   font-size: 0.82rem;
 }
+
+.few {
+  margin: 0 0 12px;
+  color: var(--c-warning);
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-accent);
+  font-size: inherit;
+  text-decoration: underline;
+}

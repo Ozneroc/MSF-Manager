@@ -17,10 +17,27 @@ import {
   squadOptions,
   strongest,
 } from './squads';
+import { rosterTeams } from './roster-teams';
 import { SynergyIndex, buildSynergy } from './synergy';
 import { TeamsStore } from './teams.store';
 
 export const SQUAD_TABS: TeamTab[] = ['arena', 'war', 'raids', 'blitz', 'tower', 'crucible'];
+
+/**
+ * How many ready squads to propose per mode — about as many as the mode uses at once (raid
+ * lanes, Crucible stages, War attacks; Blitz and Tower take many).
+ */
+const PLAN_SIZE: Record<TeamTab, number> = {
+  arena: 3,
+  war: 8,
+  raids: 5,
+  blitz: 8,
+  tower: 6,
+  crucible: 6,
+  roster: 5,
+};
+/** Squads a little farming away shown per plan. */
+const FARM_SIZE = 6;
 
 const ACCEPTED_KEY = 'msf.squads.accepted';
 const EXCLUSIVE_KEY = 'msf.squads.exclusive';
@@ -163,6 +180,33 @@ export class SquadsStore {
     return result;
   });
 
+  /** The best five of every team (trait) of the roster — squad options in every mode. */
+  private readonly gameTeams = computed(() => {
+    const kits = this.kits.byId();
+    return rosterTeams({
+      roster: this.roster.entries(),
+      synergy: this.synergy(),
+      kitOf: kits.size ? (id) => kits.get(id) : undefined,
+      known: KNOWN_META,
+    }).teams.map((t) => t.option);
+  });
+
+  /** Owned characters and how many of them are squad-ready (stars and gear). */
+  readonly readiness = computed(() => {
+    const owned = this.roster.entries().filter((e) => e.unlocked);
+    const needsOf = this.needsOf();
+    return { owned: owned.length, ready: owned.filter((e) => !needsOf(e).length).length };
+  });
+
+  /** Per mode, the characters in the player's squads (from the game and marked here). */
+  readonly squadMembers = computed(() => {
+    const result = new Map<TeamTab, ReadonlySet<string>>();
+    for (const [tab, { game, local }] of this.mine()) {
+      result.set(tab, new Set([...game.flat(), ...local.flatMap((l) => l.squad)]));
+    }
+    return result;
+  });
+
   /** Characters in any of the player's squads (every mode; from the game and marked here). */
   readonly inSquads = computed<ReadonlySet<string>>(
     () =>
@@ -193,6 +237,7 @@ export class SquadsStore {
         community: state.source === 'api' ? state.teams : [],
         saved,
         synergy,
+        teams: this.gameTeams(),
       });
       const localRole = new Map(local.map((l) => [keyOf(l.squad), l.id]));
       const reviews = reviewSaved(saved, options, roster, synergy).map((r) => ({
@@ -208,6 +253,8 @@ export class SquadsStore {
           skipped: new Set(this._skipped()[id] ?? []),
           synergy,
           needsOf,
+          readyLimit: PLAN_SIZE[tab],
+          farmLimit: FARM_SIZE,
           ...extra,
         });
       let plans: PlanView[];

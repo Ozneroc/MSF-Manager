@@ -21,15 +21,15 @@
       [value]="query()"
       (input)="search($any($event.target).value)"
     />
-    <button
-      type="button"
-      [class.active]="skipSaved()"
-      [attr.aria-pressed]="skipSaved()"
-      (click)="toggleSkipSaved()"
-      title="Postacie z Twoich składów (z gry i oznaczonych „Zapisałem w grze”) nie trafiają do propozycji"
+    <select
+      aria-label="Pomijaj postacie z zapisanych składów"
+      title="Postacie z Twoich składów (z gry i oznaczonych „Zapisałem w grze”)"
+      (change)="setSkipFrom($any($event.target).value)"
     >
-      Pomiń zapisane składy
-    </button>
+      @for (o of skipOptions; track o.id) {
+        <option [value]="o.id" [selected]="skipFrom() === o.id">Pomijaj: {{ o.label }}</option>
+      }
+    </select>
     <button
       type="button"
       [class.active]="exclusive()"
@@ -40,15 +40,18 @@
     </button>
   </div>
   <p class="muted small intro">
-    @if (!skipSaved()) {
-      Liczę z całego rosteru, także z postaci, które masz już w składach.
+    @if (skipFrom() === 'none') {
+      Liczę z całego rosteru — ta sama postać może grać w składach różnych trybów. Kto już jest w
+      Twoich składach, widać przy drużynie; wybierz tryb, żeby go pominąć.
     } @else if (savedStatus() === 'loading' || savedStatus() === 'idle') {
       Wczytuję Twoje składy z gry…
     } @else if (savedStatus() === 'error') {
       Nie udało się wczytać składów z gry — pomijam tylko oznaczone „Zapisałem w grze”.
       <button type="button" class="link" (click)="reloadSaved()">Spróbuj ponownie</button>
     } @else {
-      Pomijam {{ characters(takenCount()) }} z Twoich składów (ze wszystkich trybów).
+      Pomijam {{ characters(takenCount()) }} z Twoich składów ({{
+        skipFrom() === 'all' ? 'wszystkie tryby' : 'jeden tryb'
+      }}).
       <button type="button" class="link" (click)="reloadSaved()">⟳ Składy z gry</button>
     }
   </p>
@@ -97,7 +100,10 @@
             <p class="muted">W drużynach wyżej: {{ names(t.elsewhere) }}</p>
           }
           @if (t.inSquads.length) {
-            <p class="muted">Już w Twoich składach: {{ names(t.inSquads) }}</p>
+            <p class="muted">Pominięte (w Twoich składach): {{ names(t.inSquads) }}</p>
+          }
+          @if (skipFrom() === 'none' && inSquadsText(t); as used) {
+            <p class="muted">Już w Twoich składach: {{ used }}</p>
           }
         </div>
       </app-squad-card>

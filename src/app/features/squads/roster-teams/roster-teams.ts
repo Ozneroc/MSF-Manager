@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { KNOWN_META } from '../../../core/data/known-meta';
-import { RosterEntry } from '../../../core/models';
+import { RosterEntry, TeamTab } from '../../../core/models';
 import { KitsStore } from '../../../core/state/kits.store';
 import { RosterStore } from '../../../core/state/roster.store';
 import { BenchMember, RosterTeam, rosterTeams } from '../../../core/state/roster-teams';
-import { SquadsStore } from '../../../core/state/squads.store';
+import { SQUAD_TABS, SquadsStore } from '../../../core/state/squads.store';
 import { SquadCard } from '../squad-card/squad-card';
 import { MODE_LABELS } from '../squad-labels';
 
 const EXCLUSIVE_KEY = 'msf.rosterTeams.exclusive';
-const SKIP_SAVED_KEY = 'msf.rosterTeams.skipSaved';
+const SKIP_FROM_KEY = 'msf.rosterTeams.skipFrom';
+
+/** Whose saved squads to leave out: none, one mode's, or every mode's. */
+type SkipFrom = 'none' | 'all' | TeamTab;
 const PAGE = 12;
 /** Names listed before "+N". */
 const NAMES_SHOWN = 4;
@@ -18,7 +21,8 @@ const NAMES_SHOWN = 4;
  * Every team (trait) the player can build from the roster, mode by mode aside: the best five
  * by power, kit synergy and essential mechanics, the bench and why, fillers when the team is
  * short, and the line-up. "Bez powtórzeń" builds them all at once, one character per team.
- * Characters in the player's saved squads (any mode) are left out unless the player opts out.
+ * The same character may play in squads of several modes, so saved squads are only marked by
+ * default; the player can leave out one mode's squads (or every mode's).
  */
 @Component({
   selector: 'app-roster-teams',
@@ -36,11 +40,21 @@ export class RosterTeams {
   protected readonly kitsStatus = this.kits.status;
   protected readonly savedStatus = this.squads.savedStatus;
   protected readonly exclusive = signal(readFlag(EXCLUSIVE_KEY, false));
-  protected readonly skipSaved = signal(readFlag(SKIP_SAVED_KEY, true));
-  /** Owned characters in saved squads (left out while `skipSaved` is on). */
+  protected readonly skipFrom = signal<SkipFrom>(readSkipFrom());
+  protected readonly skipOptions: { id: SkipFrom; label: string }[] = [
+    { id: 'none', label: 'nie pomijaj (tylko zaznacz)' },
+    ...SQUAD_TABS.map((t) => ({ id: t, label: `ze składów: ${MODE_LABELS[t]}` })),
+    { id: 'all', label: 'ze składów wszystkich trybów' },
+  ];
+  /** Characters left out of the proposals (in the chosen mode's saved squads). */
+  protected readonly taken = computed<ReadonlySet<string> | undefined>(() => {
+    const from = this.skipFrom();
+    if (from === 'none') return undefined;
+    return from === 'all' ? this.squads.inSquads() : this.squads.squadMembers().get(from);
+  });
   protected readonly takenCount = computed(() => {
-    const taken = this.squads.inSquads();
-    return this.roster.entries().filter((e) => e.unlocked && taken.has(e.id)).length;
+    const taken = this.taken();
+    return taken ? this.roster.entries().filter((e) => e.unlocked && taken.has(e.id)).length : 0;
   });
   protected readonly query = signal('');
   protected readonly limit = signal(PAGE);
@@ -53,7 +67,7 @@ export class RosterTeams {
       kitOf: kits.size ? (id) => kits.get(id) : undefined,
       known: KNOWN_META,
       exclusive: this.exclusive(),
-      taken: this.skipSaved() ? this.squads.inSquads() : undefined,
+      taken: this.taken(),
     });
   });
   /** Teams matching the search (team or member name). */
@@ -87,9 +101,26 @@ export class RosterTeams {
     writeFlag(EXCLUSIVE_KEY, this.exclusive());
   }
 
-  protected toggleSkipSaved(): void {
-    this.skipSaved.set(!this.skipSaved());
-    writeFlag(SKIP_SAVED_KEY, this.skipSaved());
+  protected setSkipFrom(value: string): void {
+    this.skipFrom.set(value as SkipFrom);
+    try {
+      localStorage.setItem(SKIP_FROM_KEY, value);
+    } catch {
+      // Remembering the choice is optional.
+    }
+  }
+
+  /** "Toxin (Arena, Raidy)" for members of the five already in the player's squads. */
+  protected inSquadsText(team: RosterTeam): string {
+    const byTab = this.squads.squadMembers();
+    return team.option.members
+      .map((m) => ({
+        name: m.name,
+        tabs: SQUAD_TABS.filter((t) => byTab.get(t)?.has(m.id)).map((t) => MODE_LABELS[t]),
+      }))
+      .filter((m) => m.tabs.length)
+      .map((m) => `${m.name} (${m.tabs.join(', ')})`)
+      .join(', ');
   }
 
   /** After saving or deleting squads in game. */
@@ -134,6 +165,17 @@ export class RosterTeams {
 function plural(n: number, one: string, few: string, many: string): string {
   const isFew = n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
   return `${n} ${n === 1 ? one : isFew ? few : many}`;
+}
+
+function readSkipFrom(): SkipFrom {
+  try {
+    const raw = localStorage.getItem(SKIP_FROM_KEY);
+    return raw === 'all' || (SQUAD_TABS as string[]).includes(raw ?? '')
+      ? (raw as SkipFrom)
+      : 'none';
+  } catch {
+    return 'none';
+  }
 }
 
 function readFlag(key: string, fallback: boolean): boolean {

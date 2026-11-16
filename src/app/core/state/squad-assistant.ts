@@ -41,7 +41,7 @@ export interface FarmProposal extends Proposal {
 export interface AssistantPlan {
   /** Squads that can be saved now, best first (no member needs farming). */
   ready: Proposal[];
-  /** Known/popular squads a little farming away, closest and strongest first. */
+  /** Known, popular and game-team squads a little farming away, closest and strongest first. */
   toFarm: FarmProposal[];
 }
 
@@ -168,7 +168,7 @@ export function planSquads(input: AssistantInput): AssistantPlan {
       (o) =>
         allows(o) &&
         !skipped.has(o.key) &&
-        o.origins.some((x) => x === 'meta' || x === 'community') &&
+        o.origins.some((x) => x === 'meta' || x === 'community' || x === 'team') &&
         ![...o.members, ...o.locked].some((m) => taken.has(m.id)),
     )
     .map((option) => ({ option, needs: needsFor(option, needsOf) }))

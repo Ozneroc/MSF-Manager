@@ -16,6 +16,7 @@ export const ORIGIN_LABELS: Record<SquadOrigin, string> = {
   meta: 'z mety',
   community: 'popularny',
   saved: 'zapisany u Ciebie',
+  team: 'drużyna z gry',
   synergy: 'z synergii',
 };
 

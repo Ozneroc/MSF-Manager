@@ -10,6 +10,9 @@ import { SavedSquads } from './saved-squads/saved-squads';
 import { MODE_LABELS } from './squad-labels';
 
 const TAB_KEY = 'msf.squads.tab';
+/** Fewer ready characters than this (five squads' worth) is worth a hint. */
+const FEW_READY = 25;
+const MIN_STARS = 5;
 
 type Section = 'later' | 'farm' | 'saved' | 'free';
 const TAB_LABELS = MODE_LABELS;
@@ -38,7 +41,11 @@ export class Squads {
   protected readonly status = this.roster.status;
   protected readonly view = computed(() => this.store.tab(this.tab()));
   protected readonly communityDown = computed(() => this.teams.tab(this.tab()).source === 'known');
-  protected readonly starOptions = [6, 7];
+  protected readonly starOptions = [5, 6, 7];
+  /** Too few ready characters for many proposals, and the threshold can still go down. */
+  protected readonly fewReady = computed(
+    () => this.store.readiness().ready < FEW_READY && this.store.minStars() > MIN_STARS,
+  );
   protected readonly defenseOptions = [1, 2, 3, 4, 5];
   protected readonly settingsOpen = signal(false);
   /** The open "more" section (none until the player picks one). */
@@ -76,6 +83,10 @@ export class Squads {
 
   protected openSection(id: Section): void {
     this.section.set(this.section() === id ? undefined : id);
+  }
+
+  protected lowerThreshold(): void {
+    this.store.setMinStars(Math.max(MIN_STARS, this.store.minStars() - 1));
   }
 
   protected toggleSettings(): void {

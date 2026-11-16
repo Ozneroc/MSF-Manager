@@ -24,7 +24,7 @@
   <div class="toolbar small">
     <span class="muted">
       {{ label() }}: {{ view().saved.length }} Twoich składów · {{ view().freeCount }} wolnych
-      postaci
+      postaci · gotowych {{ store.readiness().ready }} z {{ store.readiness().owned }}
     </span>
     <span class="actions">
       <button
@@ -40,6 +40,19 @@
       </button>
     </span>
   </div>
+
+  @if (fewReady()) {
+    <p class="small few">
+      Tylko {{ store.readiness().ready }} z {{ store.readiness().owned }} Twoich postaci spełnia
+      próg gotowości ({{ store.minStars() }}★ i G{{ store.readyGear() }}+), więc gotowych składów
+      jest mało.
+      <button type="button" class="link-btn" (click)="lowerThreshold()">
+        Obniż próg do {{ store.minStars() - 1 }}★
+      </button>
+      albo zajrzyj do „Do dofarmienia” i
+      <a routerLink="/squads/roster">Drużyn z rosteru</a>.
+    </p>
+  }
 
   @if (settingsOpen()) {
     <section class="card settings small">
