@@ -1,7 +1,7 @@
 # Baza wiedzy MSF Assistant
 
 Jedno miejsce na to, co już ustalono — o grze Marvel Strike Force, o MSF API, o środowisku
-pracy i o samej aplikacji — żeby nie szukać tego od nowa w sieci. **Stan: 12 listopada 2026.**
+pracy i o samej aplikacji — żeby nie szukać tego od nowa w sieci. **Stan: 29 listopada 2026.**
 
 ## Jak z niej korzystać
 
@@ -17,13 +17,17 @@ fanowska, **YT** — tylko tytuł lub opis filmu, **SZAC.** — wniosek lub aryt
 
 ## Środowisko pracy (co działa, a co nie)
 
-- **Strony są niedostępne (błąd DNS)**: `marvelstrikeforce.com`, `www.marvel.church`,
-  `msf.gg`, `developer.marvelstrikeforce.com`, `devtrackers.gg`, `theriagames.com`, `frvr.com`,
-  `msfwar.com`, `msfbase.com`, `youtubesummary.com`. Daty stron marvel.church z wyszukiwarki to
-  daty utworzenia, nie aktualizacji (strony „Season 25” mają rzekomo 843+ dni), a wpisy kontr nie
-  mają dat — uważaj na wpisy sprzed przeróbek. Reddit jest zablokowany dla
-  wyszukiwarki. GitHub API cudzych repozytoriów — niedostępne. **Zostają tylko fragmenty wyników
-  wyszukiwania** (WebSearch) — każdy fakt z nich oznaczaj jako „ze skrawka”.
+- **Oficjalna strona gry da się czytać** (od 29.11.2026) w środowisku chmurowym **„MSF-Manager”**
+  (hosty `marvelstrikeforce.com` i `api-prod.marvelstrikeforce.com`): strona jest renderowana
+  skryptami, więc wpisy czyta `node scripts/read-posts.mjs` (Playwright, z przerwami; robots.txt
+  pozwala na `/en/updates` i `/en/characters`, zabrania m.in. `/teams`, `/squads`, `/roster`).
+  Bezpośrednie wywołania wewnętrznego API strony (`api-prod…/services/…`) są zablokowane przez
+  zabezpieczenia sesji — czytaj tylko strony. Fakty z wpisów oznaczaj OFF.
+- **marvel.church zabrania agentom AI** (robots.txt: `anthropic-ai`, `Claude-Web`, `GPTBot`…) —
+  stron nie pobieramy; z marvel.church tylko skrawki z wyszukiwarki (3P). Daty stron z
+  wyszukiwarki to daty utworzenia, a wpisy kontr nie mają dat — uważaj na wpisy sprzed przeróbek.
+- Nadal niedostępne (DNS/polityka sieci): `msf.gg`, `developer.marvelstrikeforce.com`,
+  `devtrackers.gg`, `theriagames.com`, `frvr.com`, `msfwar.com`, `msfbase.com`, Reddit.
 - Serwer gry (`api.marvelstrikeforce.com`) też jest z sesji nieosiągalny — aplikacji nie da się
   przetestować na prawdziwym koncie; wszystko sprawdzane na danych demo (`core/data/mock/`).
 - Rozsądny budżet: ~40 wyszukiwań na jedno badanie; większość pytań o meta i źródła ma już
@@ -97,9 +101,22 @@ Każdy rozdział Age of Fear zeruje Chapter Boosts i Roster Rank (rozdział 3 �
   rozdziale; Combat Mods zerują się z końcem rozdziału (3P) — więc najpewniej 2.11 (SZAC.). Wpis
   o nowym sezonie Wojny zapowiedziany na 2–6.11, 4.11 jeszcze niezaindeksowany; stream twórców
   4.11 o 20:00. 27.10 zmieniono też Assist Chance Silver Samuraia w Wojnie (liczb brak).
-- **Sezon Wojny „Savage Showdown”** — nowe reguły od 8.11.2026, ogłoszony 5.11 wpisem „New War
-  Season and War Tech Updates”: nowe koszty War Tech Mods, shardy Wasp (Janet) w nagrodach (OFF,
-  tylko tytuł i zapowiedź — treść nieindeksowana do 12.11; reguł pokojów nie znamy).
+- **Sezon Wojny „Savage Showdown”** (od 8.11.2026; OFF, wpis z 5.11 przeczytany 29.11):
+  - Global (atak i obrona): West Coast Avengers w swojej turze zamieniają Offense Down. Global
+    atak: reguła Sabretootha z 3 Menace (2 Exhausted dla wrogiego Blue Marvela po Ultimate i
+    Xaviera po Special, Menace Revive Once, Xavier bez Mind Control, wrogowie z Exhausted nie
+    zdejmują negatywów i nie obniżają Max Health). Global obrona: **+20% głównych statystyk dla
+    broniących Iron Raiders i Eternals** (pokój).
+  - Piętra 1/2/3: obrońcy +5/15/25% statystyk bazowych. Pokoje: Cargo Bay (z Offense Up +10%
+    Barrier w turze), Hangar (+15% Max Barrier), Security (atakujący na start Defense Down),
+    Bridge (10 losowych pozytywów dla obrońców), Engineering (obrońcy Defense Up), Reactor (Bleed
+    na atakujących), Armory (atakujący z Defense Down odwracają swoje efekty), Medbay (obrońcy
+    Regeneration przy trafieniu), Barracks (wszyscy na start Offense Up).
+  - War Tech: tier 1–2 po 500 War Tokens za mod, 3–5 po 1000, 6 — 2000, 7 — 2500; nagroda
+    shardami: Wasp (Janet) zamiast Jeffa. Mody m.in.: Defensive/Offensive Surge (+10%), Bleeding
+    Onslaught, Momentum Theft (obrona: na start zabiera wrogom Speed Bar), Raid Rules, Opening
+    Gambit (tier 7: najszybszy wróg traci 90% Max Health), premie origin (Bio, Tech, Mystic,
+    Mutant, Skill +10%), +1 slot obrony w tierach 3 i 7.
 - Menace w ataku w Wojnie: +3000% Resistance (3P, jeden skrawek, 7.11).
 - **Dane Wojny w aplikacji** (7.11): [`war-meta.ts`](../src/app/core/data/war-meta.ts) — obrony z
   kontrami (punch-up, pewność), kogo zabijać pierwszego, status drużyn (nowa / trzyma się /
@@ -127,15 +144,19 @@ Każdy rozdział Age of Fear zeruje Chapter Boosts i Roster Rank (rozdział 3 �
 **Czas** — gra podaje czas pacyficzny. Październik: 14:00 PDT = 23:00 w Polsce (CEST). Od
 listopada podawane 13:00 PST = **22:00 w Polsce (CET)** — ta sama chwila 21:00 UTC.
 
-## Kalendarz (listopad 2026)
+## Kalendarz (listopad–grudzień 2026)
 
-Tylko to, co przed nami (stan 12.11); minione wpisy niżej, w „Minione”.
+Tylko to, co przed nami (stan 29.11); minione wpisy niżej, w „Minione”.
 
 | Data (PL) | Co | Pewność |
 |---|---|---|
-| ok. 16.11 | koniec passa Wasp (Janet) #4 i Breaker Event: Sabretooth | SZAC. |
-| ok. 17.11 | koniec Echoes of Dystopia (Maestro) | SZAC. |
-| ok. 1.12 | koniec Crucible S25 „Artificial Dread” (ok. 7 tygodni od 14.10) | SZAC. |
+| 1.12, 22:00 | Echoes of the Abyss (Knull); Defiance Sequence Leaderboard (5 Diamentów dla Hawkeye (Robot), Human Torch (Jim), Jocasty; 2 Diamenty dla Savage Land) | OFF |
+| 2.12, 7:00–9:00 | przerwa techniczna (2 h) | OFF |
+| 2.12, 22:00 | nowe misje Doomsday Prologue; Crucible S26: ustawianie obron | OFF |
+| 4.12, 22:00 | Crucible S26: pierwszy Trial; Holiday Danger Room (Awakened Credits; Savage Land, Guardians, A.I. Avengers) | OFF |
+| ok. 7.12 | koniec Neighborhood Feast (14 dni od 23.11) | SZAC. |
+| ok. 11.12 | koniec Mighty Tower: Cyclops i Battle Ready (4 tygodnie od 13.11) | SZAC. |
+| grudzień | Doom Strike: nowa drużyna Dooma + nowa „ulubiona postać fanów” | OFF (bez dat) |
 | ok. 17.01.2027 | koniec zawieszenia wymagań cech w DD7 | SZAC. |
 
 ### Minione (listopad 2026)
@@ -146,18 +167,41 @@ Tylko to, co przed nami (stan 12.11); minione wpisy niżej, w „Minione”.
 - **3.11, 22:00** — Echoes of Dystopia: Maestro, drugi run (OFF).
 - **4.11, 20:00** — stream DorkyDad (twórca społeczności) z poradami do eventu Sabretootha (OFF,
   zapowiedź z 30.10; wcześniej błędnie „stream twórców gry”).
-- **5.11** — wpisy „New War Season and War Tech Updates” (sezon **„Savage Showdown”**: nowe reguły,
-  koszty War Tech Mods, shardy Wasp (Janet)) i „Updates to New Character Offers” (Ka-Zar zaczyna
-  nowy format ofert nowych postaci z cenami dopasowanymi do gracza). Znane tylko tytuły i
-  zapowiedzi (OFF, 12.11).
+- **5.11** — wpisy „New War Season and War Tech Updates” (sezon **„Savage Showdown”**, pełne reguły
+  w sekcji Wojna) i „Updates to New Character Offers” (Ka-Zar zaczyna nowy format ofert: ceny wg
+  zwykłych wydatków gracza, ta sama cena za shard dla wszystkich) (OFF, przeczytane 29.11).
 - **6.11, 22:00** — Ka-Zar (orb 625 PC, do 400 shardów); kampania Savage Land (X-23 GT0 → GT10);
-  wpis „The Mighty Tactician” (tylko tytuł; że o Cyclopsie (Mighty) — SZAC.). Koniec Kyln: Code
-  Blazes (SZAC.).
+  wpis „The Mighty Tactician” o Cyclopsie (Mighty) (OFF). Koniec Kyln: Code Blazes (SZAC.).
+  Prezent pamięci Patricka Stewarta: po 300 shardów 13 X-Men (Cyclops, Beast, Iceman, Angel,
+  Nightcrawler, Jean Grey, Colossus, Wolverine, Storm, Kitty Pryde, Magik, Gambit, Cable) (OFF).
 - **8.11** — nowe reguły Wojny (sezon „Savage Showdown”) i tymczasowa reguła dla Menace (OFF).
 - **11.11, 22:00** — pierwsza szansa na odblokowanie Sabretooth (Breaker) (OFF).
+- **10.11 i 24.11** — Fallen Asgard (The Destroyer); polecane: Timeless Eternals, Iron Raiders,
+  Daring Warriors (OFF).
+- **13.11, 22:00** — Mighty Tower: Cyclops (20 pięter, 5 co tydzień, Tower Challenger 4, premie
+  Wojny aktywne; Omega 7★/7 RS + 2 Diamenty) i Battle Ready: Cyclops (Mighty) (4 tygodnie). Thena
+  i Gilgamesh w orbach Basic/Premium/Mega (+ promocje RS/Diamentów w sklepie Dreadmarks);
+  Spider-Woman (Julia) wyróżniona w Character Store (zamiast Toxina); Rachel Cole-Alves na Hard
+  Nexus 5-9 (zamiast Novy (Sam Alexander)) (OFF).
+- **16.11–30.11** — Black Friday Chapter Battle Pass (złoto i GT21) (OFF).
+- **17.11** — Echoes of Sentry City; odblokowanie Sentry i Maestro od 4★ (było 5★); Echoes rotują:
+  Dystopia → Sentry City → Abyss → Dystopia. Wersja 10.8: punkty kontrolne w Wieżach, poprawki
+  (m.in. pasywka Quicksilvera (Symbiote) leczyła za dużo) (OFF).
+- **18.11** — Doomsday: Incursion Prologue (20 misji, 5 co tydzień) — shardy Doctora Dooma; Doom
+  Strike: trzymiesięczna fabuła od grudnia, nowa drużyna Dooma i „ulubiona postać fanów” w
+  grudniu (OFF). Wpis o Crucible S26 i Ultimate 32 (reguły w sekcji Crucible).
+- **20.11, 22:00** — Sauron (oferty), Mutant Hunger Milestone (Ka-Zar, Sauron, Cyclops (Mighty)
+  na 1★ za darmo), Savage Land Pocket Dimension (5 postaci Savage Land, 8 węzłów; Ka-Zar i Sauron
+  20/30/40/50, X-23 50/100/150/200 shardów) (OFF).
+- **23.11** — Neighborhood Feast (14 dni; 4 kampanie z orbami zasobów, węzeł Medium do 310
+  shardów jednej postaci, Large do 5 Diamentów); A Cornucopia of Deals do 30.11 (OFF).
+- **24.11** — strona gry przemianowana na **STRIKE HQ** (planery, zapisane składy, dzienne
+  odbiory; skrót na ekranie głównym = 1000 Power Cores, kod STRIKEHQ) (OFF).
+- **25–26.11** — Ultimate 32: obrona od 25.11, pierwszy Trial 26.11 (OFF).
+- **27.11** — Time Heist tańszy: skok na 60 daje Immortal Weapon, Secret Warriors, New Mutants;
+  skok na 105 — Champions, Winter Guard, Daring Warriors na poziomie 100 (OFF).
 
-Bez nowego rajdu (nadal Trepidation) i bez Crucible S26 (ostatni S25 „Artificial Dread”, ok. 7
-tygodni → koniec ok. początku grudnia, SZAC.).
+Bez nowego rajdu (nadal Trepidation). Crucible S25 zastąpi S26 (obrony od 2.12).
 
 ## Składy (stan 4.11.2026)
 
@@ -214,6 +258,15 @@ Speed Up i Deathproof i blokuje wrogie Barrier (OFF/3P).
   Phoenix Force; FF (MCU) → najpierw Franklin; Mephisto jako piąty → Odin lub Knull; Undying →
   Astral + Blue Marvel ▲▲▲.
 - Brimstone to najczęściej wymieniany atak ▲▲▲ i najbardziej uniwersalny atak F2P (SZAC.).
+
+**Crucible S26** (OFF, wpis z 18.11): obrony od 2.12, Trial od 4.12. Global „Doom Bot Fireworks”:
+Acolytes of Doom leczą 5% przy śmierci sojusznika; obrona +20% Max Health i +10% Damage, +1
+Exhausted po każdym ataku. Etapy: 1 bez reguł; 2 Raider/Skirmisher ISO poniżej 50% Health +200%
+Damage i Armor; 3 „When It Rains” (przedłużanie efektów); 4 przywołańcy wybuchają przy śmierci;
+5 Tech zamienia Defense Down i dostaje Repair; 6 „Mark of the Serpent” (atak na siebie 15%,
+trafienia: Heal Block, Bleed, Disrupted; z Heal Block — Taunt i −50% Resistance). Poleceń drużyn
+na S26 jeszcze brak. Ultimate 32 (25–26.11): Mark of the Serpent + Doom Bot Parade, When It Rains,
+Repair Protocol.
 
 **Crucible S25 — obrona** (marvel.church, 3P; reguły etapów OFF):
 
@@ -364,14 +417,16 @@ razem (błąd eventów gubi kartę).
    na blogu do wyszukania od ostatniej aktualizacji. Pulpit aplikacji pokazuje to samo w skrócie
    (karta „Stan danych”).
 2. Przeczytaj tę bazę (kalendarz, otwarte pytania) — szukaj tylko tego, czego tu nie ma.
-3. Wyszukaj (WebSearch, tylko skrawki): najpierw indeks „News & Updates” — **tytuły i daty
-   wpisów są indeksowane szybciej niż treść**; potem `blog-update-<m>-<d>-26` z listy skryptu;
-   potem tematy: końce eventów z listy, reguły sezonu Wojny, nowe postacie/drużyny, Crucible,
-   rajd. Budżet ~10–15 wyszukań na tygodniową aktualizację.
+3. **Oficjalne wpisy** (środowisko „MSF-Manager”): `node scripts/read-posts.mjs index <katalog>`
+   pokazuje listę, potem `node scripts/read-posts.mjs <katalog> <slug>…` zapisuje treść nowych
+   wpisów (katalog w scratchpadzie, nie w repo). Dopiero to, czego wpisy nie mówią (poradniki,
+   ustawienia, kontry), szukaj WebSearch — skrawki marvel.church (3P). Budżet ~10–15 wyszukań.
 4. Popraw dane (tylko fakty, z oznaczeniem pewności):
    - `character-sources.ts` — status, `until`, `afterUntil`, źródło, `next`;
    - `known-meta.ts` — nowe drużyny, tier, `war`, `lineup`;
    - `war-meta.ts` — notka o sezonie, status drużyn (nowa / trzyma się / słabnie), kontry;
+   - `team-guides.ts` — **baza drużyn**: jak działa, role, ustawienie (`positions` 1–5 tylko,
+     gdy źródło je podaje), ISO-8, kogo bije, słabości, skąd postacie, źródła z datą;
    - `key-characters.ts`;
    - podnieś daty `*_AS_OF` w każdym sprawdzonym pliku (także gdy nic się nie zmieniło — wtedy
      dopisz w komentarzu „sprawdzono <data>: bez zmian”).

@@ -62,11 +62,12 @@ function daysBetween(from, to) {
 const section = (title) => console.log(`\n## ${title}`);
 const line = (text) => console.log(`  ${text}`);
 
-const [meta, sources, war, keys] = await Promise.all([
+const [meta, sources, war, keys, guides] = await Promise.all([
   load('src/app/core/data/known-meta.ts'),
   load('src/app/core/data/character-sources.ts'),
   load('src/app/core/data/war-meta.ts'),
   load('src/app/core/data/key-characters.ts'),
+  load('src/app/core/data/team-guides.ts'),
 ]);
 const kb = readFileSync(join(root, 'docs/knowledge-base.md'), 'utf8');
 const kbAsOf = polishDate(/\*\*Stan: ([^*]+)\*\*/.exec(kb)?.[1]);
@@ -78,6 +79,7 @@ const dates = [
   ['known-meta.ts (drużyny)', meta.KNOWN_META_AS_OF],
   ['character-sources.ts (źródła)', sources.CHARACTER_SOURCES_AS_OF],
   ['war-meta.ts (Wojna)', war.WAR_META_AS_OF],
+  ['team-guides.ts (baza drużyn)', guides.TEAM_GUIDES_AS_OF],
   ['docs/knowledge-base.md', kbAsOf ? `${kbAsOf}` : undefined],
 ];
 let oldest = today;
@@ -145,14 +147,19 @@ for (let d = new Date(from); localDate(d) <= today; d.setDate(d.getDate() + 1)) 
   posts.push(`blog-update-${d.getMonth() + 1}-${d.getDate()}-${String(d.getFullYear()).slice(2)}`);
 }
 line(`marvelstrikeforce.com/en/updates/<wpis>: ${posts.join(', ')}`);
-line('„News & Updates” (marvelstrikeforce.com/en/updates) — tytuły i daty nowych wpisów');
+line('node scripts/read-posts.mjs index <katalog> — lista wpisów (środowisko „MSF-Manager”)');
 line('reguły sezonu Wojny, nowe postacie/drużyny, końce eventów z listy wyżej, Crucible, rajd');
 
 section('Liczby');
 const byStatus = {};
 for (const s of all) byStatus[s.status] = (byStatus[s.status] ?? 0) + 1;
 line(`źródła: ${all.length} (${Object.entries(byStatus).map(([k, v]) => `${k} ${v}`).join(', ')})`);
-line(`drużyny z mety: ${meta.KNOWN_META.length}, obrony Wojny z kontrami: ${war.WAR_DEFENSES.length}, kluczowe postacie: ${keys.KEY_CHARACTERS.length}`);
+line(`drużyny z mety: ${meta.KNOWN_META.length}, obrony Wojny z kontrami: ${war.WAR_DEFENSES.length}, kluczowe postacie: ${keys.KEY_CHARACTERS.length}, poradniki drużyn: ${guides.TEAM_GUIDES.length}`);
+const guided = new Set(guides.TEAM_GUIDES.map((g) => g.team));
+const noGuide = meta.KNOWN_META.filter((t) => !guided.has(t.name)).map((t) => t.name);
+line(`drużyny z mety bez poradnika: ${noGuide.join(', ') || 'brak'}`);
+const oldGuides = guides.TEAM_GUIDES.filter((g) => daysBetween(g.checked, today) > 30).map((g) => g.team);
+line(`poradniki sprawdzone ponad 30 dni temu: ${oldGuides.join(', ') || 'brak'}`);
 console.log(
   '\nDalej: wyszukaj, popraw dane (character-sources, known-meta, war-meta, key-characters),\n' +
     'podnieś daty „stan na”, dopisz fakty do bazy wiedzy, prettier + testy + build.',

@@ -10,11 +10,12 @@ import { CompactNumberPipe } from '../../../shared/pipes/compact-number.pipe';
 import { CharacterAvatar } from '../../../shared/ui/character-avatar';
 import { ProgressBar } from '../../../shared/ui/progress-bar';
 import { ORDER_LABELS, ORIGIN_LABELS, linkText, squadTitle } from '../squad-labels';
+import { TeamGuidePanel } from '../team-guide/team-guide';
 
 /** One squad: members in order, power, synergy from the kits and why it fits. */
 @Component({
   selector: 'app-squad-card',
-  imports: [RouterLink, CompactNumberPipe, CharacterAvatar, ProgressBar],
+  imports: [RouterLink, CompactNumberPipe, CharacterAvatar, ProgressBar, TeamGuidePanel],
   templateUrl: './squad-card.html',
   styleUrl: './squad-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

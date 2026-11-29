@@ -13,8 +13,10 @@ Pomocnik do Marvel Strike Force (Angular 21, oficjalne MSF API). Użytkownik pis
   [`docs/msf-api-spec.json`](docs/msf-api-spec.json) (strona dokumentacji jest z sesji niedostępna).
 - Raporty z badań (z linkami do źródeł): [`reports/`](reports). Notatki robocze `research_notes/`
   są poza gitem.
-- Strony gry, marvel.church i Reddit są z sesji niedostępne — w wyszukiwarce są tylko skrawki;
-  oznaczaj takie fakty. Serwera gry też nie ma — sprawdzaj na danych demo.
+- Oficjalne wpisy czytaj `node scripts/read-posts.mjs` (środowisko „MSF-Manager”). marvel.church
+  zabrania agentom AI (robots.txt) — tylko skrawki z wyszukiwarki, oznaczane 3P. Serwera gry
+  (`api.marvelstrikeforce.com`) nie ma — sprawdzaj na danych demo.
+- **Baza drużyn**: `src/app/core/data/team-guides.ts` — dopisuj tam wiedzę o drużynach.
 
 ## Konwencje
 

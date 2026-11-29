@@ -4,6 +4,7 @@ import { shardsToMax, unlockCost } from './advisor';
 import { MAX_YELLOW_STARS } from './game-rules';
 import { SquadOption, buildAround, standingOf, strongest, synergySquad } from './squads';
 import { SynergyIndex } from './synergy';
+import { byPositions, guideFor } from './team-guides';
 import { hasRole } from './team-traits';
 import { MAX_MISSING, TEAM_SIZE } from './teams-calc';
 
@@ -223,7 +224,8 @@ export function assistantProposals(input: Omit<AssistantInput, 'needsOf'>, limit
 
 /**
  * Line-up for a squad, slots 1–5 left to right (1 and 5 are the corners). Most players' order
- * wins when the squad is a popular one, then the guide's own advice, then the player's order.
+ * wins when the squad is a popular one, then the guide (`team-guides.ts`: its slots, else its
+ * advice), then the player's order.
  * Otherwise two rules decide: a kit acting on neighbouring allies ("adjacent allies") puts its
  * owner in the middle with its best partners beside it, and a Protector goes to a corner.
  */
@@ -232,8 +234,16 @@ export function arrange(option: SquadOption, synergy: SynergyIndex): Arrangement
   if (option.order === 'community') {
     return { members, basis: 'community', note: 'Kolejność jak u większości graczy.' };
   }
-  if (option.lineupNote) {
-    return { members, basis: 'meta', note: `Według poradnika: ${option.lineupNote}` };
+  // The team's guide: slots 1–5 when it gives them, else its line-up advice.
+  const guide = guideFor(option.name);
+  const ordered = byPositions(members, guide?.positions);
+  const advice = option.lineupNote ?? guide?.lineup;
+  if (ordered || advice) {
+    return {
+      members: ordered ?? members,
+      basis: 'meta',
+      note: `Według poradnika: ${advice ?? 'kolejność z poradnika drużyny.'}`,
+    };
   }
   const center = members.find((m) => synergy.positional(m.id));
   if (!center && option.order === 'saved') {

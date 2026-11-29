@@ -3,7 +3,8 @@
  * of `reports/Opłacalne drużyny MSF i źródła postaci.md` (14 October 2026) with the changes from
  * `reports/Opłacalne drużyny MSF aktualizacja październik.md` (19 October 2026) and
  * `reports/Ulepszenia aplikacji MSF listopad.md` (2 November 2026) and
- * `reports/Składy i postacie MSF listopad.md` (4 November 2026). Research from
+ * `reports/Składy i postacie MSF listopad.md` (4 November 2026); from 29 November 2026 also the
+ * official blog posts read on the site (Savage Land unlocks, orbs, Nexus, Echoes rotation). Research from
  * search snippets; confirm in game with the character's "Find" button, and update by hand when
  * the weekly MSF blog changes a source.
  */
@@ -37,7 +38,7 @@ export interface CharacterSource {
   afterUntil?: SourceStatus;
 }
 
-export const CHARACTER_SOURCES_AS_OF = '12 listopada 2026';
+export const CHARACTER_SOURCES_AS_OF = '29 listopada 2026';
 
 export const SOURCE_STATUS_LABELS: Record<SourceStatus, string> = {
   permanent: 'stałe źródło',
@@ -167,13 +168,15 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
   },
   {
     name: 'Cyclops (Mighty)',
-    teams: 'Savage Land (W, atak)',
-    status: 'unavailable',
+    teams: 'Savage Land (W, atak); Brawler',
+    status: 'event',
     source:
-      'Tower Cyclopsa (Mighty) zapowiedziany bez daty; kampania Savage Land (od 6.11) jest jego wstępem. 6.11 wpis „The Mighty Tactician” — znany tylko tytuł (że dotyczy Cyclopsa, to szacunek)',
+      'Mighty Tower: Cyclops od 13.11, 22:00: 20 pięter (5 nowych co tydzień), cecha Tower Challenger 4, premie Wojny aktywne; Easy 3★/3 RS, Normal 5/5, Hard 6/6, Omega 7★/7 RS + 2 Diamenty. Też Mutant Hunger od 20.11 (odblokowanie 1★ za darmo) i oferty w sklepie',
     confidence: 'OFF',
-    next: 'gdy ruszy Tower, zmień na EVENT',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-30-26',
+    next: 'koniec Tower ok. 11.12 (szac.: 20 pięter po 5 tygodniowo od 13.11); Battle Ready: Cyclops (Mighty) 4 tygodnie',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-6-26',
+    until: '2026-12-11',
+    afterUntil: 'unavailable',
   },
   {
     name: 'Daimon Hellstrom',
@@ -192,6 +195,18 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
     source: 'Character Store (Age of Annihilus); Red Stars z Incursion 3-5',
     confidence: '3P',
     url: 'https://www.marvel.church/daring-warrior/',
+  },
+  {
+    name: 'Doctor Doom',
+    teams: 'nowa drużyna Dooma (Doom Strike, grudzień 2026)',
+    status: 'event',
+    source:
+      'Doomsday: Incursion Prologue od 18.11 (20 misji, 5 nowych co tydzień: 18.11, 25.11, 2.12, 9.12) daje shardy Doctora Dooma; poza tym Dark Dimension',
+    confidence: 'OFF',
+    next: 'koniec prologu ok. 16.12 (szac.), potem zostaje Dark Dimension',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-13-26',
+    until: '2026-12-16',
+    afterUntil: 'endgame',
   },
   {
     name: 'Doctor Strange',
@@ -312,13 +327,12 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
   {
     name: 'Gilgamesh',
     teams: 'Timeless Eternals (W)',
-    status: 'event',
+    status: 'orb',
     source:
-      'AI Takeover Orbs z kampanii A.I. Takeover (od 9.10.2026); Gilgamesh S.T.R.I.K.E. Pass (płatny, w sklepie internetowym); Elite Red Star Orb, gdy wyróżniony',
+      'Od 13.11 w orbach Basic, Premium i Mega; promocje Red Stars i Diamentów w sklepie Dreadmarks. Wcześniej kampania A.I. Takeover (od 9.10)',
     confidence: 'OFF',
-    next: 'koniec kampanii nieznany — szacuję ok. 4 tygodnie od 9.10, potem „sprawdź w grze”; w orbach lub sklepie ok. stycznia 2027 (szac.)',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-2-26',
-    until: '2026-11-06',
+    next: 'stale w orbach (losowo)',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-13-26',
   },
   {
     name: 'Gladiator',
@@ -495,11 +509,11 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
     teams: 'Iron Raiders (R)',
     status: 'event',
     source:
-      'AI Takeover Orbs (od 9.10.2026); War Monger Orb (625 PC, do 400 shardów); Mega Orb w sklepie internetowym',
+      'Savage Land Expedition Orbs z kampanii Savage Land (od 6.11; też Jeff the Land Shark); wcześniej A.I. Takeover Orbs; 7.11 darmowy odbiór 5 shardów na stronie',
     confidence: 'OFF',
-    next: 'koniec kampanii nieznany — szacuję ok. 4 tygodnie od 9.10, potem „sprawdź w grze”; w orbach lub sklepie ok. stycznia 2027 (szac.)',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-2-26',
-    until: '2026-11-06',
+    next: 'koniec kampanii Savage Land nieznany — szacuję ok. 11.12, potem „sprawdź w grze”',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-6-26',
+    until: '2026-12-11',
   },
   {
     name: 'Ironheart',
@@ -557,12 +571,13 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
   {
     name: 'Ka-Zar',
     teams: 'Savage Land (W, atak); Support',
-    status: 'orb',
+    status: 'event',
     source:
-      'Orb za 625 Power Cores od 6.11, 22:00: szansa na do 400 shardów. Od Ka-Zara nowy format ofert nowych postaci z cenami dopasowanymi do gracza (wpis 5.11, tylko zapowiedź)',
+      'Mutant Hunger Milestone od 20.11 — odblokowanie 1★ za darmo; Savage Land Pocket Dimension od 20.11 (5 postaci Savage Land, 8 węzłów, reguły Wojny) — 20/30/40/50 shardów; wcześniej orb za 625 Power Cores (od 6.11, do 400 shardów) i oferty w nowym formacie (ceny dopasowane do gracza)',
     confidence: 'OFF',
-    next: 'jedyne podane źródło; kampania Savage Land od 6.11',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-30-26',
+    next: 'końce Mutant Hunger i Pocket Dimension nieznane — szacuję ok. 11.12, potem „sprawdź w grze”',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-13-26',
+    until: '2026-12-11',
   },
   {
     name: 'Kahhori',
@@ -596,12 +611,12 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
   {
     name: 'Knull',
     teams: 'Symbiote Six (A, zamiennik)',
-    status: 'unavailable',
+    status: 'permanentUnverified',
     source:
-      'Echoes of the Abyss (walka z bossem w pojedynkę; runy mniej więcej co miesiąc do maja 2026; do 200 shardów); w Candy Store od 14.10 są tylko jego Diamenty i Red Stars',
+      'Echoes of the Abyss wraca cyklicznie (rotacja Echoes, OFF 13.11); najbliżej od 1.12 — boss daje shardy Knulla',
     confidence: 'OFF',
-    next: 'kolejne Echoes of the Abyss: data nieznana',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-01-16-26',
+    next: 'Echoes of the Abyss od 1.12',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-27-26',
   },
   {
     name: 'Lady Bullseye',
@@ -639,14 +654,12 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
   {
     name: 'Maestro',
     teams: 'brak drużyny w tabeli',
-    status: 'event',
+    status: 'permanentUnverified',
     source:
-      'Echoes of Dystopia od 3.11, 22:00: solowy boss Maestro — Character Upgrade Tokens i Red Stars Maestro, do 7 Yellow i 7 Red Stars. Standard 1 = GT16 (rośnie do GT20), Insanity GT20; cecha Maestro Challengers',
+      'Echoes of Dystopia wraca cyklicznie (rotacja Echoes: Dystopia → Sentry City → Abyss → Dystopia, OFF 13.11); odblokowanie od 4★ (wcześniej 5★); kamień milowy Bang for Your Buck: 7 Red Stars + 1 Diament (za zakupy)',
     confidence: 'OFF',
-    next: 'koniec nieznany — ok. 17.11 (szac., dwa tygodnie)',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-30-26',
-    until: '2026-11-17',
-    afterUntil: 'unavailable',
+    next: 'kolejne Echoes of Dystopia po Echoes of the Abyss (od 1.12) — data nieznana',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-13-26',
   },
   {
     name: 'Magik',
@@ -800,10 +813,11 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
   {
     name: 'Nova (Sam Alexander)',
     teams: 'Champions (R), Starjammers (5. miejsce) (C)',
-    status: 'permanent',
-    source: 'Hard Nexus 5-9 (od czerwca 2026); Twitch Drop 10 shardów',
+    status: 'permanentUnverified',
+    source: 'Do 13.11 Hard Nexus 5-9 (teraz Rachel Cole-Alves); Twitch Drop 10 shardów',
     confidence: 'OFF',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-6-19-26',
+    next: 'nowe stałe źródło nieznane — sprawdź przyciskiem „Find”',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-13-26',
   },
   {
     name: 'Oath',
@@ -909,10 +923,11 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
   {
     name: 'Rachel Cole-Alves',
     teams: 'Amazing Avengers (R)',
-    status: 'orb',
-    source: 'Basic/Premium/Mega Orbs (od 10.10.2026); Elite Red Star Orb, gdy wyróżniona',
+    status: 'permanent',
+    source:
+      'Hard Nexus 5-9 od 13.11 (zamiast Novy (Sam Alexander)); Basic/Premium/Mega Orbs (od 10.10.2026)',
     confidence: 'OFF',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-9-26',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-13-26',
   },
   {
     name: 'Rachel Summers',
@@ -986,12 +1001,14 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
   },
   {
     name: 'Sauron',
-    teams: 'Savage Land (W, atak); Controller (3P)',
-    status: 'unknown',
-    source: 'nowa postać (zapowiedź 28.10); źródła shardów nie podano',
+    teams: 'Savage Land (W, atak); Controller',
+    status: 'event',
+    source:
+      'Od 20.11, 22:00: Mutant Hunger Milestone — odblokowanie 1★ za darmo; Savage Land Pocket Dimension od 20.11 (5 postaci Savage Land, 8 węzłów, reguły Wojny) — 20/30/40/50 shardów (Easy/Normal/Hard/Omega, nie sumują się); oferty w sklepie',
     confidence: 'OFF',
-    next: 'sprawdź w grze przyciskiem „Find”',
-    url: 'https://marvelstrikeforce.com/en/',
+    next: 'końce Mutant Hunger i Pocket Dimension nieznane — szacuję ok. 11.12, potem „sprawdź w grze”',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-13-26',
+    until: '2026-12-11',
   },
   {
     name: 'Scarlet Witch (Zombie)',
@@ -1032,6 +1049,16 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
     source: 'Venture Orb; Spotlight Raid Orb; Character Store (Age of Annihilus)',
     confidence: '3P',
     url: 'https://www.marvel.church/hellfire-club/',
+  },
+  {
+    name: 'Sentry',
+    teams: 'Fantastic Four (MCU) — etap 6 (C)',
+    status: 'permanentUnverified',
+    source:
+      'Echoes of Sentry City (od 17.11) w rotacji Echoes (Dystopia → Sentry City → Abyss); odblokowanie od 4★ (wcześniej 5★)',
+    confidence: 'OFF',
+    next: 'kolejne Echoes of Sentry City za ok. 6 tygodni (szac., rotacja trzech bossów)',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-13-26',
   },
   {
     name: 'Sersi',
@@ -1122,9 +1149,10 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
     name: 'Spider-Woman (Julia)',
     teams: 'Amazing Avengers (R)',
     status: 'orb',
-    source: 'Basic/Premium/Mega Orbs (od 10.10.2026); Elite Red Star Orb, gdy wyróżniona',
+    source:
+      'Basic/Premium/Mega Orbs (od 10.10.2026); od 13.11 wyróżniona w Character Store (zamiast Toxina)',
     confidence: 'OFF',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-9-26',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-13-26',
   },
   {
     name: 'Steel Serpent',
@@ -1207,11 +1235,11 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
     teams: 'brak drużyny w tabeli (BW)',
     status: 'event',
     source:
-      'Battleworld: Fallen Asgard (kontynent 4): runy co ok. 2 tygodnie (run 2 od 13.10.2026), do 5 orbów po 4–14 shardów + nagrody za bossa i VP; od 23.10 zapowiedziane większe nagrody w jego shardach; odblokowanie na 5★',
+      'Battleworld: Fallen Asgard — runy co ok. 2 tygodnie (potwierdzone 10.11 i 24.11): orby, nagrody za bossa i VP (więcej shardów na wyższych poziomach); polecane drużyny: Timeless Eternals, Iron Raiders, Daring Warriors; odblokowanie na 5★',
     confidence: 'OFF',
-    next: 'kolejne runy ok. 10.11 i 24.11 (szac.); po listopadzie „sprawdź w grze”',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-9-24-26',
-    until: '2026-11-30',
+    next: 'kolejny run najpewniej ok. 8.12 (szac., rytm dwutygodniowy)',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-20-26',
+    until: '2026-12-14',
   },
   {
     name: 'The Hood',
@@ -1233,13 +1261,12 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
   {
     name: 'Thena',
     teams: 'Timeless Eternals (W)',
-    status: 'event',
+    status: 'orb',
     source:
-      'AI Takeover Orbs (od 9.10.2026); na premierę 21.08.2026 orb w sklepie internetowym, oferta łańcuchowa i darmowe odbiory',
+      'Od 13.11 w orbach Basic, Premium i Mega; promocje Red Stars i Diamentów w sklepie Dreadmarks. Wcześniej kampania A.I. Takeover (od 9.10)',
     confidence: 'OFF',
-    next: 'koniec kampanii nieznany — szacuję ok. 4 tygodnie od 9.10, potem „sprawdź w grze”',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-2-26',
-    until: '2026-11-06',
+    next: 'stale w orbach (losowo)',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-13-26',
   },
   {
     name: 'Tigra',
@@ -1262,10 +1289,11 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
     name: 'Toxin',
     teams: 'Symbiote Six (A); Phoenix Force (C), obrona etapu 3 w Crucible S25',
     status: 'orb',
-    source: 'featured slot w Character Store zakończony 16.10; zostają orby Basic/Premium/Mega',
+    source:
+      'Orby Basic/Premium/Mega; wyróżnienie w Character Store przeszło 13.11 na Spider-Woman (Julia)',
     confidence: 'OFF',
     next: 'kolejne wyróżnienie nieznane',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-9-26',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-13-26',
   },
   {
     name: 'Ultimus',
@@ -1288,11 +1316,12 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
     name: 'Ulysses Klaue',
     teams: 'Iron Raiders (R)',
     status: 'event',
-    source: 'AI Takeover Orbs (od 9.10.2026)',
+    source:
+      'Savage Land Expedition Orbs z kampanii Savage Land (od 6.11; też Jeff the Land Shark); wcześniej A.I. Takeover Orbs',
     confidence: 'OFF',
-    next: 'koniec kampanii nieznany — szacuję ok. 4 tygodnie od 9.10, potem „sprawdź w grze”; w orbach lub sklepie ok. stycznia 2027 (szac.)',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-2-26',
-    until: '2026-11-06',
+    next: 'koniec kampanii Savage Land nieznany — szacuję ok. 11.12, potem „sprawdź w grze”',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-6-26',
+    until: '2026-12-11',
   },
   {
     name: 'Venom',
@@ -1347,14 +1376,12 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
   {
     name: 'Wasp (Janet)',
     teams: 'West Coast Avengers (W)',
-    status: 'event',
+    status: 'permanentUnverified',
     source:
-      'Chapter Battle Passy: #4, ostatni, od 2.11, 22:00 — 45 shardów za darmo, +160 w Premium (razem 205); wcześniej #3 od 19.10 (łącznie darmowo 4★ + 4 RS, Premium 7★ + 1 Diament). Wpis o nowym sezonie Wojny (5.11) zapowiada shardy Wasp (Janet) w nagrodach — szczegółów nie znaleziono',
+      'War Tech: od 8.11 (sezon Savage Showdown) nagroda shardami w Wojnie zamiast Jeffa the Land Sharka; wcześniej Chapter Battle Passy #1–#4',
     confidence: 'OFF',
-    next: 'po #4 źródło się kończy; koniec #4 ok. 16.11 (szac., rytm dwutygodniowy); zapowiedziano oferty dla spóźnionych',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-30-26',
-    until: '2026-11-16',
-    afterUntil: 'unavailable',
+    next: 'nagroda War Tech na rozdział — sprawdź przyciskiem „Find”, gdy zmieni się rozdział',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-05-26',
   },
   {
     name: 'Whiplash',
@@ -1384,12 +1411,14 @@ export const CHARACTER_SOURCES: CharacterSource[] = [
   {
     name: 'X-23',
     teams: 'Savage Land (W, atak); Brawler (3P)',
-    status: 'unknown',
+    status: 'event',
     source:
-      'ulepszona (z głosowania graczy) do Savage Land; źródła shardów nie podano. Wymagana w kampanii Savage Land od 6.11 (M1 bez wymagań, M2–M5: GT5 → GT10)',
+      'Savage Land Pocket Dimension od 20.11 (5 postaci Savage Land, 8 węzłów, reguły Wojny) — 50/100/150/200 shardów (Easy/Normal/Hard/Omega, nie sumują się). Kampania Savage Land od 6.11 wymaga X-23 (GT5 → GT10)',
     confidence: 'OFF',
-    next: 'ulepszona do Savage Land — sprawdź przyciskiem „Find”',
-    url: 'https://marvelstrikeforce.com/en/updates/blog-update-10-30-26',
+    next: 'stałego źródła nie podano — po Pocket Dimension sprawdź przyciskiem „Find”',
+    url: 'https://marvelstrikeforce.com/en/updates/blog-update-11-13-26',
+    until: '2026-12-11',
+    afterUntil: 'unknown',
   },
   {
     name: 'Yellowjacket',

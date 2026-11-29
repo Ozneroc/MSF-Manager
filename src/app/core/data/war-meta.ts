@@ -7,14 +7,16 @@
  *
  * Team names refer to `KNOWN_META`; `members` slots use the same "A|B" syntax.
  */
-export const WAR_META_AS_OF = '12 listopada 2026';
+export const WAR_META_AS_OF = '29 listopada 2026';
 
 /** What is known about the War season now running (shown above the War plan). */
 export const WAR_SEASON_NOTE =
-  'Sezon „Savage Showdown” — nowe reguły Wojny od 8.11, nowe koszty War Tech Mods, shardy Wasp ' +
-  '(Janet) w nagrodach (wpis z 5.11); treści reguł nie udało się odczytać — sprawdź pokoje w grze. ' +
-  'Od 8.11 do końca rozdziału: Sabretooth (Breaker) z 3 sojusznikami Menace nakłada 2 Exhausted ' +
-  'na wrogiego Blue Marvela (po Ultimate) i Xaviera (po Special), Menace ma Revive Once.';
+  'Sezon „Savage Showdown” (od 8.11): w obronie +20% głównych statystyk dla Iron Raiders i Eternals ' +
+  '(pokój); globalnie West Coast Avengers w swojej turze zamieniają Offense Down. Menace: gdy ' +
+  'Sabretooth (Breaker) ma 3 sojuszników Menace, wrogi Blue Marvel (po Ultimate) i Xavier (po ' +
+  'Special) dostają 2 Exhausted, Menace — Revive Once, Xavier nie może Mind Control, a wrogowie z ' +
+  'Exhausted nie zdejmują negatywów i nie obniżają Max Health. Barracks: wszyscy na start Offense Up. ' +
+  'War Tech: tańsze tiery 1–2 (500 War Tokens), Wasp (Janet) w nagrodach.';
 
 /** Community punch-up: how much stronger the attacker may be outmatched (▲) or must be (▼). */
 export type Punch = '▲▲▲' | '▲▲' | '▲' | '⊜' | '▼' | '▼▼' | '▼▼▼';
@@ -79,7 +81,7 @@ const BLOG = 'https://marvelstrikeforce.com/en/updates';
 export const WAR_TEAM_STATUS: Record<string, WarTeamStatus> = {
   'Timeless Eternals': {
     trend: 'holds',
-    note: 'Nadal najnowsza obrona; Gilgamesh odpiera Offense Up, Speed Up, Deathproof i Barrier, więc na papierze trzyma się też przeciw Menace.',
+    note: 'Nadal najnowsza obrona, a sezon Savage Showdown daje Eternals w obronie +20% głównych statystyk; Gilgamesh odpiera Offense Up, Speed Up, Deathproof i Barrier, więc na papierze trzyma się też przeciw Menace.',
     confidence: 'OFF/3P, SZAC.',
   },
   Brimstone: {
@@ -104,7 +106,7 @@ export const WAR_TEAM_STATUS: Record<string, WarTeamStatus> = {
   },
   'Savage Land': {
     trend: 'new',
-    note: 'Ka-Zar od 6.11; reklamowana jako „top-tier”, celuje w Symbiote Six z Knullem; według 3P premie działają też w obronie. Brak wyników walk.',
+    note: 'Komplet do zdobycia za darmo od 20.11 (Mutant Hunger: Ka-Zar i Sauron na 1★, Mighty Tower: Cyclops, Pocket Dimension z shardami X-23); celuje w Symbiote Six z Knullem; według 3P premie działają też w obronie. Brak wyników walk.',
     confidence: 'OFF/3P',
   },
   Nightreavers: {

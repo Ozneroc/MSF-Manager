@@ -8,8 +8,9 @@ import { TeamTab } from '../models';
  * again 19 October 2026 — tiers unchanged, Nightreavers added — 2 November 2026: the new
  * War offense squads Menace and Savage Land added (rated before release, see comments) — and
  * 4 November 2026: squads unchanged, Crucible stage 6 corrected, Menace and Savage Land roles,
- * line-ups from the guides, Winter Guard and Shadow Conclave added — and 12 November 2026: no
- * new squads or tier changes found (War season "Savage Showdown" from 8.11, rules unread). Research
+ * line-ups from the guides, Winter Guard and Shadow Conclave added — 12 November 2026: no
+ * new squads or tier changes found — and 29 November 2026 from the official posts: Iron Raiders
+ * also War defense (season room rule), line-up advice moved to `team-guides.ts`. Research
  * came from search snippets — the guides themselves were not reachable —
  * so treat tiers as a well-informed estimate. It is NOT live data and goes stale as new teams
  * release — edit freely.
@@ -37,12 +38,12 @@ export interface KnownTeam {
   traits?: string[];
   /** Alliance War: where the sources say it belongs (absent = either). */
   war?: 'offense' | 'defense';
-  /** Line-up advice from the sources (who goes where). */
+  /** Line-up advice (who goes where); the team's guide in `team-guides.ts` is preferred. */
   lineup?: string;
   source: string;
 }
 
-export const KNOWN_META_AS_OF = '12 listopada 2026';
+export const KNOWN_META_AS_OF = '29 listopada 2026';
 
 const CHURCH = 'https://www.marvel.church';
 const BLOG = 'https://marvelstrikeforce.com/en/updates';
@@ -76,8 +77,6 @@ export const KNOWN_META: KnownTeam[] = [
       'Human Torch|Professor Xavier|Nightcrawler',
       'The Thing|Thing|Mephisto|Odin|Quasar',
     ],
-    lineup:
-      'Franklin rusza pierwszy, Invisible Woman (MCU) druga; ISO-8: Skirmisher na Franklinie, Striker na Invisible Woman (MCU).',
     source: `${CHURCH}/fantastic-four-mcu/`,
   },
   {
@@ -100,8 +99,6 @@ export const KNOWN_META: KnownTeam[] = [
     // July 2024 team; endgame players swap Silver Surfer / Ultimus for Mythics. Gladiator and
     // Thanos (Endgame) are the must-haves. The two guides disagree on the line-up.
     members: ['Gorr', 'Ultimus', 'Silver Surfer', 'Thanos (Endgame)', 'Gladiator'],
-    lineup:
-      'Gorr w rogu, Silver Surfer w środku, Thanos (Endgame) między nimi, Ultimus obok Gladiatora (marvel.church); Theria: Gladiator – Ultimus – Silver Surfer – Thanos (Endgame) – Gorr.',
     source: `${CHURCH}/annihilators/`,
   },
   // --- Alliance War ---
@@ -130,7 +127,6 @@ export const KNOWN_META: KnownTeam[] = [
     tier: 'S',
     // Offense: strong punch-up into Hellfire Club and Accursed, punch-down into Shadow Conclave.
     // As a defense it is targeted by Nightreavers, West Coast Avengers and Shadow Conclave.
-    lineup: 'Daimon Hellstrom zawsze pierwszy — otwórz jego Ultimate.',
     members: [
       'Daimon Hellstrom|Hellstrom',
       'Living Mummy',
@@ -268,7 +264,8 @@ export const KNOWN_META: KnownTeam[] = [
     members: ['Sylvie', 'Thanos', 'High Evolutionary', 'Executioner', 'Malekith'],
     source: `${BLOG}/powers-gather-in-shadow`,
   },
-  // --- Cosmic Crucible (Season 25 from 14.10.2026, rule "Artificial Dread") ---
+  // --- Cosmic Crucible (Season 25 from 14.10.2026, rule "Artificial Dread"). Season 26 sets
+  // defenses from 2.12 (rule "Doom Bot Fireworks"; stage rules known, team advice not yet) ---
   {
     name: 'A.I. Avengers',
     modes: ['crucible'],
@@ -387,9 +384,12 @@ export const KNOWN_META: KnownTeam[] = [
   // --- Raids: Trepidation (one raid since July 2026; Boss Raid on Wed/Sat) ---
   {
     name: 'Iron Raiders',
-    modes: ['raids'],
+    modes: ['raids', 'war'],
     tier: 'S',
-    // Took Hellfire Club's lane (2 final nodes) and the shared boss.
+    war: 'defense',
+    // Took Hellfire Club's lane (2 final nodes) and the shared boss. War: the Savage Showdown
+    // season (from 8.11) gives defending Iron Raiders +20% primary stats (room rule, OFF); also
+    // recommended against The Destroyer in Fallen Asgard.
     members: ['Iron Monger', 'Ulysses Klaue|Klaw', 'Whiplash', 'Crossbones', 'Yellowjacket'],
     source: `${BLOG}/blog-update-9-17-26`,
   },

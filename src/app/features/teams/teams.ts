@@ -19,6 +19,7 @@ import { formatTimeLeft } from '../../core/state/event.utils';
 import { EventSquads, describeRequirements, eventSquads } from '../../core/state/requirements';
 import { RosterStore } from '../../core/state/roster.store';
 import { KNOWN_META, KNOWN_META_AS_OF } from '../../core/data/known-meta';
+import { TeamGuidePanel } from '../squads/team-guide/team-guide';
 import {
   KnownTeamFits,
   MAX_MISSING,
@@ -55,7 +56,14 @@ interface TodoRow {
 
 @Component({
   selector: 'app-teams',
-  imports: [NgTemplateOutlet, RouterLink, CompactNumberPipe, CharacterAvatar, ProgressBar],
+  imports: [
+    NgTemplateOutlet,
+    RouterLink,
+    CompactNumberPipe,
+    CharacterAvatar,
+    ProgressBar,
+    TeamGuidePanel,
+  ],
   templateUrl: './teams.html',
   styleUrl: './teams.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

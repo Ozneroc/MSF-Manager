@@ -92,6 +92,9 @@
       </p>
     }
   }
+  @if (full()) {
+    <app-team-guide [name]="option().name" />
+  }
   <ng-content />
   @if (compact()) {
     <button type="button" class="more tiny" (click)="open.set(!open())">
