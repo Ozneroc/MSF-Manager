@@ -92,7 +92,10 @@ export class TeamGuidePanel {
 
   protected readonly guide = computed(() => guideFor(this.name()));
   protected readonly slots = computed(() =>
-    (this.guide()?.positions ?? []).map((p, i) => `${i + 1}. ${p.split('|')[0]}`).join(' – '),
+    (this.guide()?.positions ?? [])
+      .map((p, i) => (p === '*' ? '' : `${i + 1}. ${p.split('|')[0]}`))
+      .filter(Boolean)
+      .join(' – '),
   );
   protected readonly roles = computed(() => entries(this.guide()?.roles));
   protected readonly iso = computed(() => entries(this.guide()?.iso));

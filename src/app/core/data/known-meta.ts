@@ -116,7 +116,6 @@ export const KNOWN_META: KnownTeam[] = [
     modes: ['war'],
     tier: 'S',
     war: 'offense',
-    lineup: 'Tigra (Protector) w rogu, War Machine obok niej.',
     // Offense; counters Shadow Conclave and Winter Guard.
     members: ['Wasp (Janet)', 'Hawkeye', 'Tigra', 'Mockingbird', 'War Machine'],
     source: `${BLOG}/blog-update-9-14-26`,
@@ -203,7 +202,6 @@ export const KNOWN_META: KnownTeam[] = [
     // pre-rework members last. From 8.11 a temporary War rule (Sabretooth + 3 Menace allies)
     // favours it until the chapter ends. Roles: Sabretooth and Toad Controllers, Blob, Silver
     // Samurai and Stryfe Protectors; Toad draws almost all its power from Blob. No positions given.
-    lineup: 'Toad tylko z Blobem; nie łącz Sabretootha z Mephisto (traci Exhausted).',
     members: ['Sabretooth (Breaker)', 'Blob', 'Toad', 'Silver Samurai', 'Stryfe'],
     source: `${BLOG}/blog-update-10-27-26`,
   },
@@ -217,7 +215,6 @@ export const KNOWN_META: KnownTeam[] = [
     // with upgraded Rogue and X-23. The five is confirmed by marvel.church (roles of all five)
     // and the datamined SAVAGE LAND trait. marvel.church says the War bonuses work on defense
     // too; kept as offense because the official text is about tearing into defenses.
-    lineup: 'Rogue i X-23 obok siebie (osłaniają nowe postacie); Sauron rusza pierwszy.',
     members: ['Ka-Zar', 'Sauron', 'Cyclops (Mighty)', 'Rogue', 'X-23'],
     source: `${CHURCH}/savage-land/`,
   },

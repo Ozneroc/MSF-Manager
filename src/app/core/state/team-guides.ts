@@ -18,21 +18,28 @@ export function guideFor(name: string | undefined, guides?: TeamGuide[]): TeamGu
   return BY_NAME.get(traitKey(name));
 }
 
+/** A slot the guide leaves open ("*"): any of the remaining members goes there. */
+export const ANY_SLOT = '*';
+
 /**
- * The squad in the guide's slot order (slots 1…n from `positions`, the rest after them), when
- * the squad has the characters the positions name; otherwise undefined.
+ * The squad in the guide's slot order: named slots get their characters, open slots ("*") and
+ * the slots of missing characters take the remaining members in order. Undefined when the squad
+ * lacks the characters the positions name (partial positions: all of them; full: at least four).
  */
 export function byPositions(
   members: RosterEntry[],
   positions: string[] | undefined,
 ): RosterEntry[] | undefined {
   if (!positions?.length) return undefined;
+  const named = positions.filter((p) => p !== ANY_SLOT);
   const picked = positions.map((p) => {
+    if (p === ANY_SLOT) return undefined;
     const options = p.split('|').map((o) => nameKey(o.trim()));
     return members.find((m) => options.includes(nameKey(m.name)));
   });
   const found = picked.filter((m): m is RosterEntry => !!m);
-  // Partial positions (e.g. "corner + next to it") must all be there; full ones at least four.
-  if (found.length < Math.min(positions.length, 4)) return undefined;
-  return [...found, ...members.filter((m) => !found.includes(m))];
+  if (found.length < Math.min(named.length, 4)) return undefined;
+  const rest = members.filter((m) => !found.includes(m));
+  const slots = picked.map((m) => m ?? rest.shift());
+  return [...slots, ...rest].filter((m): m is RosterEntry => !!m);
 }

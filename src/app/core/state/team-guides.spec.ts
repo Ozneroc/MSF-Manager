@@ -42,6 +42,13 @@ describe('team guides', () => {
     ]);
   });
 
+  it('fills open slots with the remaining members, keeping named slots in place', () => {
+    const squad = ['Sunspot', 'Warlock', 'Magik', 'Cannonball', 'Wolfsbane'].map(e);
+    expect(
+      byPositions(squad, ['Cannonball', '*', 'Wolfsbane', '*', 'Warlock'])?.map((m) => m.name),
+    ).toEqual(['Cannonball', 'Sunspot', 'Wolfsbane', 'Magik', 'Warlock']);
+  });
+
   it('ignores positions the squad does not have', () => {
     const squad = ['Hawkeye', 'Mockingbird', 'Tigra'].map(e);
     expect(byPositions(squad, ['Tigra', 'War Machine'])).toBeUndefined();
@@ -52,7 +59,7 @@ describe('team guides', () => {
     const known = new Set(KNOWN_META.map((k) => k.name));
     for (const g of TEAM_GUIDES) {
       // Positions name members of the team; sources are dated.
-      for (const p of g.positions ?? []) {
+      for (const p of (g.positions ?? []).filter((x) => x !== '*')) {
         expect(p.split('|').some((o) => g.members.includes(o))).toBe(true);
       }
       expect(g.sources.length).toBeGreaterThan(0);

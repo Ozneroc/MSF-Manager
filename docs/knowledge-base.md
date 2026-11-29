@@ -203,7 +203,17 @@ Tylko to, co przed nami (stan 29.11); minione wpisy niżej, w „Minione”.
 
 Bez nowego rajdu (nadal Trepidation). Crucible S25 zastąpi S26 (obrony od 2.12).
 
-## Składy (stan 4.11.2026)
+## Składy (stan 4.11.2026; baza drużyn 29.11.2026)
+
+**Baza drużyn** — [`team-guides.ts`](../src/app/core/data/team-guides.ts) (29.11.2026, 26 drużyn):
+jak działa, role, ustawienie (sloty 1–5 tylko ze źródła; `*` = slot dowolny), ISO-8, kogo bije,
+słabości, skąd postacie, źródła z datą i pewnością. Z oficjalnych wpisów (OFF): Savage Land,
+Menace, Nightreavers, West Coast Avengers, A.I. Avengers, Iron Raiders, Timeless Eternals,
+Amazing Avengers; z raportów (3P): Symbiote Six, FF (MCU), Annihilators, Brimstone, Winter Guard,
+Shadow Conclave, Hellfire Club, Undying, Accursed, Exalted X-Men, Dread, Secret Warriors; ze
+skrawków marvel.church (3P, 29.11; sloty): Daring Warriors, Omen, Absolute A-Force, Phoenix Force,
+New Mutants, Immortal Weapon. Aplikacja pokazuje to jako „Poradnik drużyny”, a sloty i rady
+ustawienia stosuje przy proponowanych składach. Poniżej skrót z raportu z 4.11 (szczegóły i nowsze fakty — w bazie drużyn).
 
 Pełne tabele, źródła i uzasadnienia: raport [„Składy i postacie MSF listopad”](../reports/Składy%20i%20postacie%20MSF%20listopad.md).
 Meta zmieniła się tylko w ataku w Wojnie; Arena, Crucible S25, Trepidation i DD jak w październiku.
