@@ -1,9 +1,10 @@
-.form {
-  margin-bottom: 16px;
+.rule-head {
+  margin-top: 0;
+}
 
-  h2 {
-    margin-bottom: 12px;
-  }
+.form,
+.totals {
+  margin-bottom: 36px;
 }
 
 .form-row {
@@ -13,59 +14,39 @@
   gap: 10px;
 
   > select {
-    flex: 1 1 240px;
+    flex: 1 1 260px;
   }
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 0.75rem;
-  color: var(--c-text-muted);
-}
+  gap: 3px;
+  font-size: 0.79rem;
+  font-stretch: 75%;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
 
-.primary {
-  border: 0;
-  background: var(--c-accent);
-  color: #fff;
-  font-weight: 600;
-
-  &:hover {
-    background: var(--c-accent);
-    filter: brightness(1.1);
+  select {
+    font-size: 1rem;
+    font-stretch: 100%;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
   }
 }
 
 .totals {
-  margin-bottom: 16px;
-
-  h2 {
-    margin-bottom: 10px;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
-  }
-
   th,
   td {
-    padding: 6px 8px;
     text-align: right;
-    border-bottom: 1px solid var(--c-border);
   }
 
   th:first-child,
   td:first-child {
     text-align: left;
-  }
-
-  th {
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--c-text-muted);
   }
 }
 
@@ -81,28 +62,20 @@
 }
 
 .missing {
-  color: var(--c-accent);
-  font-weight: 600;
+  color: var(--magenta-ink);
+  font-weight: 700;
 }
 
 .ok {
   margin: 0;
-  color: var(--c-success);
-}
-
-.section-title {
-  margin: 8px 0 12px;
-  color: var(--c-text-muted);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 600;
 }
 
 .goals {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 12px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 28px 32px;
+  margin-bottom: 12px;
 }
 
 .goal {
@@ -111,7 +84,7 @@
   gap: 12px;
 
   &.ready {
-    border-color: var(--c-success);
+    border-top: 3px solid var(--magenta);
   }
 }
 
@@ -126,72 +99,44 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  font-size: 0.93rem;
 
   a {
+    font-size: 1rem;
     font-weight: 700;
     text-decoration: none;
   }
-
-  span {
-    font-size: 0.8rem;
-  }
 }
 
-.badge {
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 0.7rem;
+.goal-rank {
+  color: var(--magenta-ink);
   font-weight: 700;
-
-  &.ready {
-    background: rgb(62 207 142 / 0.2);
-    color: var(--c-success);
-  }
-
-  &.done {
-    background: var(--c-surface-3);
-    color: var(--c-text-muted);
-  }
 }
 
 .stop {
   display: flex;
   flex-direction: column;
-  gap: 2px;
   padding: 8px 10px;
-  border-radius: var(--radius);
-  background: rgb(62 207 142 / 0.12);
-  color: var(--c-success);
-  font-weight: 600;
-  font-size: 0.85rem;
+  background: var(--tint-cyan);
+  color: var(--cyan-ink);
+  font-weight: 700;
 }
 
-.dev {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.85rem;
-
-  .row {
-    display: flex;
-    justify-content: space-between;
-  }
-}
-
+.dev,
 .shards {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+  font-size: 0.93rem;
 
   .row {
     display: flex;
     justify-content: space-between;
-    font-size: 0.85rem;
   }
 }
 
 .small {
-  font-size: 0.75rem;
+  font-size: 0.86rem;
 }
 
 .steps {
@@ -202,22 +147,21 @@
 }
 
 .materials {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.85rem;
+  font-size: 0.93rem;
 
   li {
     display: flex;
     justify-content: space-between;
-    color: var(--c-text-muted);
+    padding: 3px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-2);
 
     &.short span:last-child {
-      color: var(--c-accent);
-      font-weight: 600;
+      color: var(--magenta-ink);
+      font-weight: 700;
     }
   }
 }
@@ -226,20 +170,9 @@
   display: flex;
   gap: 8px;
   margin-top: auto;
-
-  button {
-    padding: 4px 10px;
-    font-size: 0.8rem;
-  }
 }
 
 .next-ready {
-  color: var(--c-success);
-  font-weight: 600;
-}
-
-.goal-rank {
-  font-size: 0.72rem;
+  color: var(--magenta-ink);
   font-weight: 700;
-  color: var(--c-accent);
 }

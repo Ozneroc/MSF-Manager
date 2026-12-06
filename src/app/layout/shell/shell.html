@@ -1,76 +1,97 @@
-<aside class="sidebar" [class.open]="menuOpen()">
-  <a class="brand" routerLink="/dashboard" (click)="menuOpen.set(false)">
-    <span class="logo">MSF</span>
-    <span class="brand-name">Assistant</span>
+<header class="masthead">
+  <a class="brand" routerLink="/dashboard">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="brand-name">MSF Assistant</span>
   </a>
 
-  <nav>
+  <nav class="sections" [attr.aria-label]="'Sezioni' | t">
     @for (item of nav; track item.path) {
-      <a [routerLink]="item.path" routerLinkActive="active" (click)="menuOpen.set(false)">
-        <span class="icon" aria-hidden="true">{{ item.icon }}</span>
-        <span>{{ item.label }}</span>
+      <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+        {{ item.label | t }}
       </a>
     }
   </nav>
 
-  <p class="footer">
-    @if (auth.mode() === 'api') {
-      Połączono z MSF API
-    } @else {
-      Tryb demo · dane testowe
+  <div class="session">
+    @if (auth.mode() === 'demo') {
+      <span class="tag" data-tone="time" [title]="'Modalità demo · dati di prova' | t">Demo</span>
     }
-  </p>
-</aside>
 
-@if (menuOpen()) {
-  <button class="backdrop" aria-label="Zamknij menu" (click)="menuOpen.set(false)"></button>
-}
+    <div class="lang" role="group" [attr.aria-label]="'Lingua: italiano / English' | t">
+      <button type="button" [attr.aria-pressed]="lang() === 'it'" (click)="setLang('it')">
+        IT
+      </button>
+      <button type="button" [attr.aria-pressed]="lang() === 'en'" (click)="setLang('en')">
+        EN
+      </button>
+    </div>
 
-<div class="main">
-  <header class="topbar">
-    <button class="menu-btn" aria-label="Menu" (click)="menuOpen.set(!menuOpen())">☰</button>
-    <div class="spacer"></div>
     <button
       type="button"
-      class="session-btn"
-      title="Pobierz świeże dane"
-      aria-label="Odśwież"
+      class="icon-btn"
+      [title]="themeLabel()"
+      [attr.aria-label]="themeLabel()"
+      (click)="cycleTheme()"
+    >
+      <app-icon [name]="themeIcon()" />
+    </button>
+
+    <button
+      type="button"
+      [title]="'Scarica dati aggiornati' | t"
+      [attr.aria-label]="'Aggiorna' | t"
       (click)="refresh()"
     >
-      ⟳<span class="label"> Odśwież</span>
+      <app-icon name="refresh" /><span class="label">{{ 'Aggiorna' | t }}</span>
     </button>
+
     @if (auth.mode() === 'demo') {
-      <span class="demo-badge">Demo</span>
-      <button type="button" class="session-btn" (click)="login()">
-        Zaloguj<span class="label"> kontem Scopely</span>
+      <button type="button" class="primary" (click)="login()">
+        <app-icon name="login" /><span
+          >{{ 'Accedi' | t }}<span class="label"> {{ 'con account Scopely' | t }}</span></span
+        >
       </button>
     }
+
     @if (player.card(); as card) {
       <div class="commander">
-        <div class="commander-text">
+        <span class="commander-text">
           <span class="commander-name">{{ card.name }}</span>
           <span class="commander-meta">
-            Poz. {{ card.level?.completedTier ?? '–' }} · TCP {{ card.tcp | compactNumber }}
+            {{ 'Liv.' | t }} {{ card.level?.completedTier ?? '–' }} · TCP
+            {{ card.tcp | compactNumber }}
           </span>
-        </div>
+        </span>
         @if (card.icon) {
           <img class="commander-avatar" [src]="card.icon" alt="" />
-        } @else {
-          <span class="commander-avatar" aria-hidden="true">{{ (card.name || '?')[0] }}</span>
         }
       </div>
     }
+
     <button
       type="button"
-      class="session-btn"
-      [attr.aria-label]="auth.mode() === 'api' ? 'Wyloguj' : 'Wyjdź z demo'"
+      class="icon-btn"
+      [title]="auth.mode() === 'api' ? ('Esci' | t) : ('Esci dalla demo' | t)"
+      [attr.aria-label]="auth.mode() === 'api' ? ('Esci' | t) : ('Esci dalla demo' | t)"
       (click)="logout()"
     >
-      ⎋<span class="label"> {{ auth.mode() === 'api' ? 'Wyloguj' : 'Wyjdź z demo' }}</span>
+      <app-icon name="logout" />
     </button>
-  </header>
+  </div>
+</header>
 
-  <main class="content">
-    <router-outlet />
-  </main>
-</div>
+<main class="content">
+  <router-outlet />
+</main>
+
+<footer class="colophon">
+  <span>
+    @if (auth.mode() === 'api') {
+      {{ 'Connesso a MSF API' | t }}
+    } @else {
+      {{ 'Modalità demo · dati di prova' | t }}
+    }
+  </span>
+  <a href="/privacy.html">{{ 'Informativa sulla privacy' | t }}</a>
+  <a href="/tos.html">{{ "Termini d'uso" | t }}</a>
+</footer>

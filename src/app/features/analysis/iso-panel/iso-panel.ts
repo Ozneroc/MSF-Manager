@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import { IsoAdvice } from '../../../core/state/insights';
 import { ISO_CLASS_LABELS } from '../../../core/state/roster.mapper';
 import { RosterEntry } from '../../../core/models';
+import { TPipe } from '../../../core/i18n/t.pipe';
 
 /** ISO-8 classes that differ from what most players pick, and ISO-8 levels lagging behind. */
 @Component({
   selector: 'app-iso-panel',
-  imports: [RouterLink],
+  imports: [TPipe, RouterLink],
   templateUrl: './iso-panel.html',
   styleUrl: '../analysis-panel.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

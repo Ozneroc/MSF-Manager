@@ -1,0 +1,59 @@
+<div class="plot" role="list" [attr.aria-label]="caption()">
+  @for (d of data(); track d.key) {
+    <a
+      role="listitem"
+      class="slot"
+      [routerLink]="d.link ?? null"
+      [attr.tabindex]="d.link ? null : 0"
+      [attr.aria-label]="d.label + ': ' + format()(d.value) + (d.detail ? ' · ' + d.detail : '')"
+      (pointerenter)="show(d, $event)"
+      (pointerleave)="hide()"
+      (focus)="show(d, $event)"
+      (blur)="hide()"
+    >
+      <span class="name">{{ d.label }}</span>
+      <span class="track">
+        <span class="bar" [class.zero]="!d.value" [style.--v]="d.value / max()"></span>
+        @if (orientation() === 'row' || capLabels() === 'all' || d.key === peak()) {
+          <span class="value">{{ format()(d.value) }}</span>
+        }
+      </span>
+    </a>
+  }
+</div>
+
+@if (tip(); as tip) {
+  <div class="tip" aria-hidden="true" [style.left.px]="tip.x" [style.top.px]="tip.y">
+    <strong>{{ format()(tip.datum.value) }}</strong>
+    <span>{{ tip.datum.label }}</span>
+    @if (tip.datum.detail) {
+      <span>{{ tip.datum.detail }}</span>
+    }
+  </div>
+}
+
+<details class="table-view">
+  <summary>{{ 'Tabella' | t }}</summary>
+  <table>
+    <thead>
+      <tr>
+        <th>{{ nameHeader() }}</th>
+        <th class="num">{{ valueHeader() }}</th>
+        @if (hasDetail()) {
+          <th></th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (d of data(); track d.key) {
+        <tr>
+          <td>{{ d.label }}</td>
+          <td class="num">{{ format()(d.value) }}</td>
+          @if (hasDetail()) {
+            <td class="muted">{{ d.detail }}</td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</details>

@@ -1,10 +1,11 @@
 <header class="page-header">
   <div>
-    <h1>Kluczowe postacie</h1>
+    <h1>{{ 'Personaggi chiave' | t }}</h1>
     <p>
-      Postacie uniwersalne, które poradniki dokładają do wielu składów — jedna inwestycja działa w
-      kilku trybach. Kolejność jak w rankingu opłacalności z Farmienia: tanie ulepszenia przed
-      zbieraniem shardów.
+      {{
+        'Personaggi versatili che le guide aggiungono a molte squadre — un solo investimento rende in più modalità. Ordine come nella classifica di convenienza del Farming: potenziamenti economici prima della raccolta di shard.'
+          | t
+      }}
     </p>
   </div>
 </header>
@@ -26,7 +27,7 @@
               [yellow]="row.entry.yellowStars"
               [red]="row.entry.redStars"
               [diamonds]="row.entry.diamonds"
-              style="--star-size: 0.65rem"
+              style="--star-size: 9px"
             />
           }
         } @else {
@@ -36,41 +37,46 @@
       <span class="status">{{ statusLabel(row) }}</span>
     </header>
 
-    <p class="why">{{ row.key.why }}</p>
+    <p class="why">{{ row.key.why | t }}</p>
     <p class="muted small">
       {{ modes(row) }}
       @if (row.teams.length) {
-        · w drużynach: {{ row.teams.join(', ') }}
+        · {{ 'nei team:' | t }} {{ row.teams.join(', ') }}
       }
     </p>
 
     @if (row.recommendation; as rec) {
       <p class="rank small">
-        <strong>#{{ rec.rank }}</strong> w rankingu opłacalności · {{ action(row) }}
+        <strong>#{{ rec.rank }}</strong> {{ 'nella classifica di convenienza' | t }} ·
+        {{ action(row) }}
       </p>
     }
 
     @if (row.power; as p) {
       @if (row.entry?.unlocked) {
         <div class="row small">
-          <span>{{ p.current | compactNumber }} / maks. {{ p.target | compactNumber }}</span>
+          <span
+            >{{ p.current | compactNumber }} / {{ 'max' | t }} {{ p.target | compactNumber }}</span
+          >
           <strong>{{ (p.share * 100).toFixed(0) }}%</strong>
         </div>
-        <app-progress-bar [value]="p.share" [max]="1" style="--bar-color: var(--c-success)" />
+        <app-progress-bar [value]="p.share" [max]="1" />
         @if (p.upgrades.length && row.status === 'developing') {
-          <span class="muted small">Brakuje: {{ p.upgrades.join(' · ') }}</span>
+          <span class="muted small">{{ 'Mancano:' | t }} {{ p.upgrades.join(' · ') }}</span>
         }
       }
     }
 
     <footer class="key-foot">
-      <a class="source" [href]="row.key.source" target="_blank" rel="noopener">źródło ↗</a>
+      <a class="source" [href]="row.key.source" target="_blank" rel="noopener">{{
+        'fonte ↗' | t
+      }}</a>
       @if (worthFarming(row)) {
         @if (inFarming(row)) {
-          <a routerLink="/farming" class="farmed">W farmieniu ✓</a>
+          <a routerLink="/farming" class="ok">{{ 'Nel farming ✓' | t }}</a>
         } @else if (row.entry) {
           <button type="button" (click)="farm(row)">
-            {{ row.entry.unlocked ? 'Farmuj' : 'Farmuj odblokowanie' }}
+            {{ row.entry.unlocked ? ('Farma' | t) : ('Farma lo sblocco' | t) }}
           </button>
         }
       }
@@ -79,17 +85,21 @@
 </ng-template>
 
 @if (store.status() === 'loaded') {
-  <h2 class="section-title">Warto rozwijać ({{ todo().length }})</h2>
+  <h2 class="section-title">{{ 'Da sviluppare' | t }} ({{ todo().length }})</h2>
   <div class="grid">
     @for (row of todo(); track row.key.name) {
       <ng-container *ngTemplateOutlet="card; context: { $implicit: row }" />
     } @empty {
-      <p class="muted">Wszystkie kluczowe postacie, które masz, są już optymalnie rozwinięte.</p>
+      <p class="muted">
+        {{ 'Tutti i personaggi chiave che hai sono già sviluppati al meglio.' | t }}
+      </p>
     }
   </div>
 
   @if (done().length) {
-    <h2 class="section-title">Gotowe — możesz przestać farmić ({{ done().length }})</h2>
+    <h2 class="section-title">
+      {{ 'Pronti — puoi smettere di farmare' | t }} ({{ done().length }})
+    </h2>
     <div class="grid">
       @for (row of done(); track row.key.name) {
         <ng-container *ngTemplateOutlet="card; context: { $implicit: row }" />
@@ -99,7 +109,10 @@
 
   @if (unknown().length) {
     <p class="muted note">
-      Nie znaleziono w danych gry (inna pisownia albo brak postaci w danych — nazwy są w
+      {{
+        'Non trovati nei dati di gioco (grafia diversa o personaggio assente nei dati — i nomi sono in'
+          | t
+      }}
       <code>core/data/key-characters.ts</code>):
       @for (row of unknown(); track row.key.name; let last = $last) {
         {{ displayName(row) }}{{ last ? '.' : ',' }}
@@ -107,7 +120,7 @@
     </p>
   }
 } @else if (store.status() === 'error') {
-  <p class="state-message">Nie udało się wczytać rosteru.</p>
+  <p class="state-message">{{ 'Impossibile caricare il roster.' | t }}</p>
 } @else {
-  <p class="state-message">Wczytywanie…</p>
+  <p class="state-message">{{ 'Caricamento…' | t }}</p>
 }

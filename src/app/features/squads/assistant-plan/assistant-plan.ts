@@ -5,11 +5,13 @@ import { FarmingStore } from '../../../core/state/farming.store';
 import { FarmProposal, Proposal } from '../../../core/state/squad-assistant';
 import { PlanView, SquadsStore } from '../../../core/state/squads.store';
 import { SquadCard } from '../squad-card/squad-card';
+import { Icon } from '../../../shared/ui/icon';
+import { TPipe } from '../../../core/i18n/t.pipe';
 
 /** One plan of the assistant: squads to save now, and squads worth farming towards. */
 @Component({
   selector: 'app-assistant-plan',
-  imports: [RouterLink, SquadCard],
+  imports: [Icon, TPipe, RouterLink, SquadCard],
   templateUrl: './assistant-plan.html',
   styleUrl: './assistant-plan.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

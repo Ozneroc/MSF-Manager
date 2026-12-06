@@ -32,6 +32,7 @@ import {
   resolveName,
   rosterByName,
 } from './teams-calc';
+import { t, translated } from '../i18n/i18n';
 
 /**
  * Effort in abstract units. Shards are the scarcest resource (few farmable nodes, most
@@ -96,11 +97,11 @@ const GAP_WEIGHTS = { gear: 0.6, abilities: 0.25, levels: 0.15 };
  */
 export type RecommendationKind = 'upgrade' | 'stars' | 'unlock';
 
-export const RECOMMENDATION_LABELS: Record<RecommendationKind, string> = {
-  upgrade: 'Ulepszenia',
-  stars: 'Shardy',
-  unlock: 'Odblokowanie',
-};
+export const RECOMMENDATION_LABELS: Record<RecommendationKind, string> = translated({
+  upgrade: 'Potenziamenti',
+  stars: 'Shard',
+  unlock: 'Sblocco',
+});
 
 /** A known team the character is part of, and how usable the rest of it already is. */
 export interface TeamContext {
@@ -160,7 +161,7 @@ export interface Recommendation {
   power?: MemberPower;
   /** Shards still to collect for 7★ after the ones in the inventory. */
   shardsMissing: number;
-  /** Steps of an upgrade action, e.g. "G15→G16", "umiejętności +5". */
+  /** Steps of an upgrade action, e.g. "G15→G16", "abilità +5". */
   upgrades: string[];
   /** Difficulty of the highest gear tier in an upgrade action. */
   gearDifficulty?: Difficulty;
@@ -575,7 +576,7 @@ function upgradeSteps(
   let difficulty: Difficulty | undefined;
   if (target.level > entry.level) {
     effort += EFFORT.levels;
-    upgrades.push(`poz. ${entry.level}→${target.level}`);
+    upgrades.push(`${t('liv.')} ${entry.level}→${target.level}`);
   }
   if (target.gear > entry.gearTier) {
     effort += gearCost(profile, entry.gearTier, target.gear);
@@ -594,8 +595,8 @@ function upgradeSteps(
       : abilities.levels * EFFORT.abilityLevelUnknown;
     upgrades.push(
       abilities.missingShare > 0
-        ? `umiejętności +${abilities.levels} (brakuje materiałów)`
-        : `umiejętności +${abilities.levels}`,
+        ? t('abilità +{n} (mancano materiali)', { n: abilities.levels })
+        : t('abilità +{n}', { n: abilities.levels }),
     );
   }
   return { effort, upgrades, gearDifficulty: difficulty };
@@ -634,45 +635,50 @@ function abilityNeeds(
 }
 
 /**
- * "Fokus · skompletuje Amazing Avengers, Symbiote Six (reszta gotowa)" — the best two teams.
+ * "Focus · completa Amazing Avengers, Symbiote Six (resto pronto)" — the best two teams.
  */
 export function teamsSummary(rec: Recommendation, limit = 2): string {
-  const parts = rec.teams.slice(0, limit).map((t) => {
-    if (t.completes) return `skompletuje ${t.name}`;
-    if (t.nearlyCompletes) return `${t.name} (po nim brakuje jeszcze 1)`;
-    if (t.ownedOthers < t.others) {
-      return `${t.name} (masz ${t.ownedOthers}/${t.others} pozostałych)`;
+  const parts = rec.teams.slice(0, limit).map((team) => {
+    if (team.completes) return t('completa {name}', { name: team.name });
+    if (team.nearlyCompletes) return t('{name} (dopo ne manca ancora 1)', { name: team.name });
+    if (team.ownedOthers < team.others) {
+      return t('{name} (hai {a}/{b} degli altri)', {
+        name: team.name,
+        a: team.ownedOthers,
+        b: team.others,
+      });
     }
-    return t.doneOthers === t.others
-      ? `${t.name} (reszta rozwinięta)`
-      : `${t.name} (reszta gotowa)`;
+    return team.doneOthers === team.others
+      ? t('{name} (resto sviluppato)', { name: team.name })
+      : t('{name} (resto pronto)', { name: team.name });
   });
   const more = rec.teams.length - limit;
   if (more > 0) parts.push(`+${more}`);
-  if (rec.key) parts.push('postać kluczowa');
+  if (rec.key) parts.push(t('personaggio chiave'));
   const text = parts.join(', ');
-  return rec.focus ? `Fokus · ${text}` : text;
+  return rec.focus ? `Focus · ${text}` : text;
 }
 
-/** What to do, e.g. "G15→G16 · umiejętności +4" or "Brakuje 35 shardów do 7★". */
+/** What to do, e.g. "G15→G16 · abilità +4" or "Mancano 35 shard per 7★". */
 export function actionSummary(rec: Recommendation): string {
   switch (rec.kind) {
     case 'upgrade': {
       const steps = rec.upgrades.join(' · ');
-      return rec.entry.yellowStars < MAX_YELLOW_STARS ? `${steps} — bez shardów` : steps;
+      return rec.entry.yellowStars < MAX_YELLOW_STARS ? `${steps} — ${t('senza shard')}` : steps;
     }
     case 'stars':
       return rec.shardsMissing > 0
-        ? `Brakuje ${rec.shardsMissing} shardów do 7★`
-        : 'Masz shardy do 7★ — awansuj';
+        ? t('Mancano {n} shard per 7★', { n: rec.shardsMissing })
+        : t('Hai gli shard per 7★ — promuovi');
     case 'unlock': {
       const unlock = rec.unlock;
-      if (!unlock) return `Odblokuj i dobij do 7★: brakuje ${rec.shardsMissing} shardów`;
+      if (!unlock) return t('Sblocca e porta a 7★: mancano {n} shard', { n: rec.shardsMissing });
       const rest = rec.shardsMissing - unlock.missing;
-      const then = rest > 0 ? `, potem ${rest} do 7★` : '';
+      const then = rest > 0 ? t(', poi {n} per 7★', { n: rest }) : '';
       return unlock.missing === 0
-        ? `Masz shardy na odblokowanie (${unlock.stars}★)${then}`
-        : `Do odblokowania (${unlock.stars}★) brakuje ${unlock.missing} shardów${then}`;
+        ? t('Hai gli shard per lo sblocco ({n}★)', { n: unlock.stars }) + then
+        : t('Per lo sblocco ({n}★) mancano {m} shard', { n: unlock.stars, m: unlock.missing }) +
+            then;
     }
   }
 }

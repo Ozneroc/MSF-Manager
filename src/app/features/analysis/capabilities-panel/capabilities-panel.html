@@ -1,33 +1,34 @@
 <section class="card panel">
-  <h2>Mechaniki w Twoim rosterze</h2>
+  <h2>{{ 'Meccaniche nel tuo roster' | t }}</h2>
   <p class="muted tiny">
-    Odczytane ze słów w opisach umiejętności Twoich {{ poolSize() }} najsilniejszych postaci (np.
-    „Taunt”, „Heal”, „Cleanse”). Wzmianka nie zawsze znaczy, że postać daje efekt sojusznikom — to
-    profil, nie gwarancja.
+    {{
+      "Ricavate dalle parole nelle descrizioni delle abilità dei tuoi {n} personaggi più forti (es. «Taunt», «Heal», «Cleanse»). Una menzione non significa sempre che il personaggio dia l'effetto agli alleati — è un profilo, non una garanzia."
+        | t: { n: poolSize() }
+    }}
   </p>
   @if (scarce().length) {
-    <h3>Rzadkie u Ciebie</h3>
+    <h3>{{ 'Rare nel tuo roster' | t }}</h3>
     <ul>
       @for (c of scarce(); track c.id) {
         <li>
-          <strong class="warn">{{ c.label }}</strong
+          <strong class="warn">{{ c.label | t }}</strong
           >&nbsp;<span class="muted">({{ groups[c.group] }}):</span>
           @for (e of c.characters; track e.id; let last = $last) {
             <a [routerLink]="['/roster', e.id]">{{ e.name }}</a
             >{{ last ? '' : ',' }}
           } @empty {
-            <span class="muted">żadna</span>
+            <span class="muted">{{ 'nessuno' | t }}</span>
           }
         </li>
       }
     </ul>
   }
-  <h3>Pozostałe</h3>
+  <h3>{{ 'Altre' | t }}</h3>
   <ul>
     @for (c of common(); track c.id) {
       <li>
-        <strong>{{ c.label }}</strong>
-        <span class="muted">· {{ c.characters.length }} postaci, np.</span>
+        <strong>{{ c.label | t }}</strong>
+        <span class="muted">· {{ '{n} personaggi, es.' | t: { n: c.characters.length } }}</span>
         @for (e of c.characters.slice(0, 3); track e.id; let last = $last) {
           <a [routerLink]="['/roster', e.id]">{{ e.name }}</a
           >{{ last ? '' : ',' }}

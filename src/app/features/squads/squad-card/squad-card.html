@@ -10,7 +10,7 @@
       }
     </div>
     <span class="muted small">
-      {{ option().power | compactNumber }} · synergia {{ synergyPct() }}%
+      {{ option().power | compactNumber }} · {{ 'sinergia' | t }} {{ synergyPct() }}%
     </span>
   </header>
 
@@ -34,9 +34,9 @@
     }
     @for (name of option().missing; track name) {
       <li class="member missing" [title]="name">
-        <span class="lock-icon">🔒</span>
+        <span class="blank" aria-hidden="true"></span>
         <span class="member-name">{{ name }}</span>
-        <span class="tiny muted">brak</span>
+        <span class="tiny">{{ 'manca' | t }}</span>
       </li>
     }
   </ol>
@@ -45,10 +45,10 @@
     <p class="small why">{{ why() }}</p>
   }
   @if (lineupShort() && !full()) {
-    <p class="small lineup-note">Ustawienie: {{ lineupShort() }}</p>
+    <p class="small lineup-note">{{ 'Schieramento:' | t }} {{ lineupShort() }}</p>
   }
   @if (profile()?.gaps?.length && !full()) {
-    <p class="tiny gaps">brak: {{ profile()!.gaps.join(', ') }}</p>
+    <p class="tiny gaps">{{ 'manca:' | t }} {{ profile()!.gaps.join(', ') }}</p>
   }
 
   @if (full()) {
@@ -58,7 +58,9 @@
         <span class="chip">{{ origin }}</span>
       }
       @if (option().source) {
-        <a class="chip" [href]="option().source" target="_blank" rel="noopener">źródło ↗</a>
+        <a class="chip" [href]="option().source" target="_blank" rel="noopener">{{
+          'fonte ↗' | t
+        }}</a>
       }
     </span>
     @if (profile(); as p) {
@@ -67,7 +69,7 @@
           <span class="chip" [title]="c.by">{{ c.label }}</span>
         }
         @if (p.gaps.length) {
-          <span class="gaps">brak: {{ p.gaps.join(', ') }}</span>
+          <span class="gaps">{{ 'manca:' | t }} {{ p.gaps.join(', ') }}</span>
         }
       </p>
     }
@@ -79,7 +81,7 @@
       </ul>
     }
     @if (lineup(); as l) {
-      <p class="small order lineup-note">Ustawienie: {{ l.note }}</p>
+      <p class="small order lineup-note">{{ 'Schieramento:' | t }} {{ l.note }}</p>
       @if (l.reason) {
         <p class="tiny muted order">{{ l.reason }}</p>
       }
@@ -87,7 +89,8 @@
       <p class="tiny muted order">
         {{ orderLabel() }}
         @if (option().positional.length) {
-          · {{ option().positional.join(', ') }}: umiejętność działa na sąsiadów — ustaw w środku
+          · {{ option().positional.join(', ') }}:
+          {{ "l'abilità agisce sui vicini — mettili al centro" | t }}
         }
       </p>
     }
@@ -97,8 +100,13 @@
   }
   <ng-content />
   @if (compact()) {
-    <button type="button" class="more tiny" (click)="open.set(!open())">
-      {{ open() ? 'Mniej ▴' : 'Szczegóły ▾' }}
+    <button
+      type="button"
+      class="more tiny"
+      [attr.aria-expanded]="open()"
+      (click)="open.set(!open())"
+    >
+      {{ open() ? ('Meno' | t) : ('Dettagli' | t) }}<app-icon name="chevron" />
     </button>
   }
 </article>

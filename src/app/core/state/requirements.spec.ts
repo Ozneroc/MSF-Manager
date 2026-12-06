@@ -34,11 +34,11 @@ describe('requirements', () => {
     expect(checkRequirements(byId('A'), MUTANT_6)).toMatchObject({ fits: true, shortfalls: [] });
     expect(checkRequirements(byId('F'), MUTANT_6)).toMatchObject({
       fits: true,
-      shortfalls: ['5★ (wym. 6★)'],
+      shortfalls: ['5★ (serve 6★)'],
       minYellow: 6,
     });
     expect(checkRequirements(byId('G'), MUTANT_6).fits).toBe(false);
-    expect(checkRequirements(byId('L'), MUTANT_6).shortfalls).toEqual(['zablokowana']);
+    expect(checkRequirements(byId('L'), MUTANT_6).shortfalls).toEqual(['bloccato']);
     const legendary: Requirements = { anyCharacterFilters: [{ allTraits: ['Legendary'] }] };
     expect(checkRequirements(byId('C'), legendary).fits).toBe(true);
     const noVillains: Requirements = {
@@ -73,6 +73,6 @@ describe('requirements', () => {
   it('describes requirements when the API gives no description', () => {
     expect(describeRequirements(MUTANT_6)).toBe('Mutant · min. 6★');
     expect(describeRequirements({ description: 'Tylko X' })).toBe('Tylko X');
-    expect(describeRequirements(undefined)).toBe('Bez wymagań — dowolne postacie.');
+    expect(describeRequirements(undefined)).toBe('Nessun requisito — qualsiasi personaggio.');
   });
 });

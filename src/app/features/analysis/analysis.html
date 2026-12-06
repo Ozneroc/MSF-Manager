@@ -1,23 +1,28 @@
 <header class="page-header">
   <div>
-    <h1>Analiza postaci</h1>
+    <h1>{{ 'Analisi dei personaggi' | t }}</h1>
     <p>
-      Twoje {{ poolSize }} najsilniejszych postaci: ile mocy jeszcze w nich drzemie, jakie mechaniki
-      wnoszą, czy ISO-8 i umiejętności są rozwijane tak jak u większości graczy.
+      {{
+        'I tuoi {n} personaggi più forti: quanta potenza hanno ancora da esprimere, quali meccaniche portano, se ISO-8 e abilità sono sviluppati come fa la maggior parte dei giocatori.'
+          | t: { n: poolSize }
+      }}
     </p>
   </div>
 </header>
 
 @if (status() === 'error') {
-  <p class="state-message">Nie udało się wczytać rosteru.</p>
+  <p class="state-message">{{ 'Impossibile caricare il roster.' | t }}</p>
 } @else if (status() !== 'loaded') {
-  <p class="state-message">Wczytuję roster…</p>
+  <p class="state-message">{{ 'Caricamento roster…' | t }}</p>
 } @else {
   <app-potential-panel [summary]="summary()" />
 
   @if (kitsStatus() === 'error') {
     <p class="muted small">
-      Opisy umiejętności i dane o wyborach graczy są niedostępne — sekcje poniżej będą puste.
+      {{
+        'Descrizioni delle abilità e dati sulle scelte dei giocatori non disponibili — le sezioni qui sotto saranno vuote.'
+          | t
+      }}
     </p>
   }
   <div class="columns">

@@ -1,3 +1,4 @@
+import { t } from '../i18n/i18n';
 import { Inventory, shardsBetween } from './farming-calc';
 import { RosterEntry, UpgradeData } from '../models';
 import { shardsToMax, unlockCost } from './advisor';
@@ -15,6 +16,8 @@ export interface Arrangement {
   basis: 'community' | 'saved' | 'meta' | 'kits';
   /** What the order is based on, for the player. */
   note: string;
+  /** Nothing in the kits depends on the slot: any order works. */
+  free?: boolean;
   /** Why such an order helps (for the details), when it follows a general rule. */
   reason?: string;
 }
@@ -90,8 +93,8 @@ export function memberNeeds(entry: RosterEntry, ctx: ReadinessContext): MemberNe
         entry,
         kind: 'unlock',
         text: u.missing
-          ? `odblokuj — masz ${u.owned}/${u.needed} shardów`
-          : 'odblokuj — masz shardy',
+          ? t('sblocca — hai {a}/{b} shard', { a: u.owned, b: u.needed })
+          : t('sblocca — hai gli shard'),
       },
     ];
   }
@@ -105,7 +108,11 @@ export function memberNeeds(entry: RosterEntry, ctx: ReadinessContext): MemberNe
       kind: 'stars',
       text:
         `${entry.yellowStars}★→${minStars}★` +
-        (missing === undefined ? '' : missing ? `, brakuje ${missing} shardów` : ', masz shardy'),
+        (missing === undefined
+          ? ''
+          : missing
+            ? t(', mancano {n} shard', { n: missing })
+            : t(', hai gli shard')),
     });
   }
   if (ctx.frontier && entry.gearTier < ctx.frontier - GEAR_SLACK) {
@@ -202,7 +209,7 @@ function needsFor(option: SquadOption, needsOf: (e: RosterEntry) => MemberNeed[]
       .map((name) => ({
         name,
         kind: 'unknown' as const,
-        text: 'brak w danych gry — sprawdź nazwę',
+        text: t('assente nei dati di gioco — verifica il nome'),
       })),
   ];
 }
@@ -232,7 +239,7 @@ export function assistantProposals(input: Omit<AssistantInput, 'needsOf'>, limit
 export function arrange(option: SquadOption, synergy: SynergyIndex): Arrangement {
   const members = option.members;
   if (option.order === 'community') {
-    return { members, basis: 'community', note: 'Kolejność jak u większości graczy.' };
+    return { members, basis: 'community', note: t('Ordine come la maggior parte dei giocatori.') };
   }
   // The team's guide: slots 1–5 when it gives them, else its line-up advice.
   const guide = guideFor(option.name);
@@ -242,28 +249,34 @@ export function arrange(option: SquadOption, synergy: SynergyIndex): Arrangement
     return {
       members: ordered ?? members,
       basis: 'meta',
-      note: `Według poradnika: ${advice ?? 'kolejność z poradnika drużyny.'}`,
+      note: t('Secondo la guida: {advice}', {
+        advice: advice ? t(advice) : t('ordine dalla guida del team.'),
+      }),
     };
   }
   const center = members.find((m) => synergy.positional(m.id));
   if (!center && option.order === 'saved') {
-    return { members, basis: 'saved', note: 'Twoja kolejność z gry.' };
+    return { members, basis: 'saved', note: t('Il tuo ordine dal gioco.') };
   }
   const tank = byPower(members.filter((m) => m !== center && hasRole(m, 'Protector')))[0];
   if (!center && !tank) {
     return {
       members,
       basis: option.order === 'meta' ? 'meta' : 'kits',
-      note: 'Nic w umiejętnościach tych postaci nie zależy od pozycji — ustaw dowolnie.',
+      note: t(
+        'Nulla nelle abilità di questi personaggi dipende dalla posizione — disponili liberamente.',
+      ),
+      free: true,
     };
   }
   return center ? aroundCenter(members, center, tank, synergy) : tankInCorner(members, tank!);
 }
 
 /** Splash attacks hit the target and its neighbours; a corner has only one neighbour. */
-const TANK_REASON =
-  'Ataki obszarowe trafiają cel i jego sąsiadów. Protector zwykle ściąga na siebie ataki (Taunt), ' +
-  'a w rogu ma tylko jednego sąsiada — to wniosek z mechaniki gry, nie rada z poradnika.';
+const TANK_REASON = () =>
+  t(
+    'Gli attacchi ad area colpiscono il bersaglio e i suoi vicini. Il Protector di solito attira gli attacchi (Taunt), e in un angolo ha un solo vicino — è una deduzione dalle meccaniche di gioco, non un consiglio delle guide.',
+  );
 
 function aroundCenter(
   members: RosterEntry[],
@@ -284,10 +297,10 @@ function aroundCenter(
     members: lineup,
     basis: 'kits',
     note:
-      `${center.name} ma umiejętność działającą na sąsiadów — w środku` +
-      (partners.length ? `, obok ${partners.join(' i ')}.` : '.') +
-      (tank ? ` ${tank.name} (Protector) w rogu.` : ''),
-    reason: tank ? TANK_REASON : undefined,
+      t("{name} ha un'abilità che agisce sui vicini — al centro", { name: center.name }) +
+      (partners.length ? t(', accanto {names}.', { names: partners.join(t(' e ')) }) : '.') +
+      (tank ? ' ' + t('{name} (Protector) in un angolo.', { name: tank.name }) : ''),
+    reason: tank ? TANK_REASON() : undefined,
   };
 }
 
@@ -311,10 +324,12 @@ function tankInCorner(members: RosterEntry[], tank: RosterEntry): Arrangement {
     members: lineup,
     basis: 'kits',
     note:
-      `${tank.name} (Protector) w rogu` +
-      (sturdy ? `, obok ${sturdy.name}` : '') +
-      (far && hasRole(far, 'Support') ? `; ${far.name} (Support) na drugim końcu.` : '.'),
-    reason: TANK_REASON,
+      t('{name} (Protector) in un angolo', { name: tank.name }) +
+      (sturdy ? t(', accanto {names}', { names: sturdy.name }) : '') +
+      (far && hasRole(far, 'Support')
+        ? t("; {name} (Support) all'altra estremità.", { name: far.name })
+        : '.'),
+    reason: TANK_REASON(),
   };
 }
 

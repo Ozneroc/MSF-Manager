@@ -1,10 +1,12 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DOCUMENT, inject, input, signal } from '@angular/core';
 import { AuthService } from '../../core/auth/auth.service';
+import { lang, setLang } from '../../core/i18n/i18n';
+import { TPipe } from '../../core/i18n/t.pipe';
+import { LDatePipe } from '../../core/i18n/ldate.pipe';
 
 @Component({
   selector: 'app-login',
-  imports: [DatePipe],
+  imports: [LDatePipe, TPipe],
   templateUrl: './login.html',
   styleUrl: './login.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,6 +21,11 @@ export class Login {
 
   protected readonly redirecting = signal(false);
   protected readonly lastEnd = this.auth.lastSessionEnd;
+  protected readonly lang = lang;
+
+  protected toggleLang(): void {
+    setLang(this.lang() === 'it' ? 'en' : 'it');
+  }
 
   protected login(): void {
     this.redirecting.set(true);

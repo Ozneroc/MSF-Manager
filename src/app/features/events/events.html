@@ -1,78 +1,137 @@
 <header class="page-header">
   <div>
-    <h1>Eventy</h1>
+    <h1>{{ 'Eventi' | t }}</h1>
     <p>
-      Trwające i nadchodzące wydarzenia w grze z Twoim postępem — także te, do których się jeszcze
-      nie kwalifikujesz — i shardy, które dają.
+      {{
+        'Eventi in corso e in arrivo con i tuoi progressi — anche quelli per cui non sei ancora idoneo — e gli shard che danno.'
+          | t
+      }}
     </p>
   </div>
 </header>
 
 @if (store.status() === 'loaded') {
-  <h2 class="section-title">Trwające</h2>
-  <div class="grid">
-    @for (event of store.activeEvents(); track event.id) {
-      <article class="card event">
-        <div class="event-head">
-          <span class="chip">{{ typeLabels[event.type] ?? event.type }}</span>
-          <span class="muted time">⏱ {{ timeLeft(event.endTime) }}</span>
-        </div>
-        <h3>{{ event.name }}</h3>
-        @if (event.subName) {
-          <p class="muted sub">{{ event.subName }}</p>
-        }
-        @if (event.details) {
-          <p class="details">{{ event.details }}</p>
-        }
-        @if (!qualifies(event.id)) {
-          <p class="muted small">Nie kwalifikujesz się (jeszcze) — event z danych gry.</p>
-        }
-        @if (shards().get(event.id); as list) {
-          <p class="shards small">Shardy: {{ list.join(' · ') }}</p>
-        }
-        @if (progressOf(event); as p) {
-          <div class="progress">
-            <div class="progress-row">
-              <span>Próg {{ p.completedTier }} → {{ p.goalTier }}</span>
-              @if (p.rank) {
-                <span class="muted">Ranking #{{ p.rank }}</span>
-              }
-            </div>
-            <app-progress-bar [value]="p.points ?? 0" [max]="p.goal ?? 0" />
-            <span class="muted small">
-              {{ p.points | compactNumber: 'full' }} / {{ p.goal | compactNumber: 'full' }} pkt
-            </span>
-          </div>
-        }
-      </article>
-    } @empty {
-      <p class="muted">Brak trwających eventów.</p>
+  <nav class="segmented" [attr.aria-label]="'Tipo di evento' | t">
+    <button
+      type="button"
+      [attr.aria-pressed]="shown().length === groups().length"
+      (click)="pick('all')"
+    >
+      {{ 'Tutti' | t }} <span class="count">{{ total() }}</span>
+    </button>
+    @for (g of groups(); track g.id) {
+      <button
+        type="button"
+        [attr.aria-pressed]="shown().length === 1 && filter() === g.id"
+        (click)="pick(g.id)"
+      >
+        {{ g.label }} <span class="count">{{ g.active.length + g.upcoming.length }}</span>
+      </button>
     }
-  </div>
+  </nav>
 
-  <h2 class="section-title">Nadchodzące</h2>
-  <div class="grid">
-    @for (event of store.upcomingEvents(); track event.id) {
-      <article class="card event upcoming">
-        <div class="event-head">
-          <span class="chip">{{ typeLabels[event.type] ?? event.type }}</span>
-          <span class="muted time">za {{ timeLeft(event.startTime) }}</span>
-        </div>
-        <h3>{{ event.name }}</h3>
-        <p class="muted small">
-          {{ event.startTime * 1000 | date: 'd MMM, HH:mm' }} –
-          {{ event.endTime * 1000 | date: 'd MMM, HH:mm' }}
-        </p>
-        @if (shards().get(event.id); as list) {
-          <p class="shards small">Shardy: {{ list.join(' · ') }}</p>
+  @for (g of shown(); track g.id) {
+    <section class="group">
+      <h2 class="rule-head">
+        {{ g.label }}
+        <span class="head-count">
+          @if (g.active.length) {
+            {{ '{n} in corso' | t: { n: g.active.length } }}
+          }
+          @if (g.active.length && g.upcoming.length) {
+            ·
+          }
+          @if (g.upcoming.length) {
+            {{ '{n} in arrivo' | t: { n: g.upcoming.length } }}
+          }
+        </span>
+      </h2>
+
+      @for (event of g.active; track event.id) {
+        <article class="row">
+          <div class="main">
+            <h3>
+              {{ event.name }}
+              @if (g.mixed) {
+                <span class="chip">{{ typeLabels[event.type] ?? event.type }}</span>
+              }
+            </h3>
+            @if (event.subName) {
+              <p class="sub">{{ event.subName }}</p>
+            }
+            @if (event.details) {
+              <p class="details" [title]="event.details">{{ event.details }}</p>
+            }
+            @if (!qualifies(event.id)) {
+              <span class="tag" data-tone="quiet">{{ 'Non sei ancora idoneo' | t }}</span>
+            }
+          </div>
+
+          <div class="progress">
+            @if (progressOf(event); as p) {
+              <div class="progress-row">
+                <span>{{ 'Soglia' | t }} {{ p.completedTier }} → {{ p.goalTier }}</span>
+                @if (p.rank) {
+                  <span class="muted">#{{ p.rank }}</span>
+                }
+              </div>
+              <app-progress-bar [value]="p.points ?? 0" [max]="p.goal ?? 0" />
+              <span class="muted small">
+                {{ p.points | compactNumber: 'full' }} / {{ p.goal | compactNumber: 'full' }}
+                {{ 'punti' | t }}
+              </span>
+            }
+          </div>
+
+          <p class="shards">
+            @if (shards().get(event.id); as list) {
+              @for (s of list; track $index) {
+                <span>{{ s }}</span>
+              }
+            }
+          </p>
+
+          <span class="time"><app-icon name="clock" />{{ timeLeft(event.endTime) }}</span>
+        </article>
+      }
+
+      @if (g.upcoming.length) {
+        <h3 class="cap upcoming-head">{{ 'In arrivo' | t }}</h3>
+        @for (event of g.upcoming; track event.id) {
+          <article class="row upcoming">
+            <div class="main">
+              <h3>
+                {{ event.name }}
+                @if (g.mixed) {
+                  <span class="chip">{{ typeLabels[event.type] ?? event.type }}</span>
+                }
+              </h3>
+            </div>
+            <p class="progress small muted">
+              {{ event.startTime * 1000 | ldate: 'd MMM, HH:mm' }} –
+              {{ event.endTime * 1000 | ldate: 'd MMM, HH:mm' }}
+            </p>
+            <p class="shards">
+              @if (shards().get(event.id); as list) {
+                @for (s of list; track $index) {
+                  <span>{{ s }}</span>
+                }
+              }
+            </p>
+            <span class="time">
+              <span class="tag" data-tone="time">{{
+                'tra {t}' | t: { t: timeLeft(event.startTime) }
+              }}</span>
+            </span>
+          </article>
         }
-      </article>
-    } @empty {
-      <p class="muted">Brak zaplanowanych eventów.</p>
-    }
-  </div>
+      }
+    </section>
+  } @empty {
+    <p class="muted">{{ 'Nessun evento in corso o in programma.' | t }}</p>
+  }
 } @else if (store.status() === 'error') {
-  <p class="state-message">Nie udało się wczytać eventów.</p>
+  <p class="state-message">{{ 'Impossibile caricare gli eventi.' | t }}</p>
 } @else {
-  <p class="state-message">Wczytywanie…</p>
+  <p class="state-message">{{ 'Caricamento…' | t }}</p>
 }

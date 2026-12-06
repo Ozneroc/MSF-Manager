@@ -1,11 +1,11 @@
 .back {
   display: inline-block;
-  margin-bottom: 16px;
-  color: var(--c-text-muted);
+  margin-bottom: 14px;
+  color: var(--ink-2);
   text-decoration: none;
 
   &:hover {
-    color: var(--c-text);
+    color: var(--ink);
   }
 }
 
@@ -13,8 +13,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
-  margin-bottom: 16px;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--ink);
 }
 
 .hero-main {
@@ -22,7 +24,13 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  min-width: 200px;
+  min-width: 220px;
+}
+
+.locked {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .hero-power {
@@ -31,8 +39,9 @@
   align-items: flex-end;
 
   strong {
-    font-size: 1.8rem;
-    font-variant-numeric: tabular-nums;
+    font-size: 2.3rem;
+    font-stretch: 90%;
+    line-height: 1.1;
   }
 }
 
@@ -42,27 +51,49 @@
   gap: 4px;
 }
 
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  grid-template-areas: 'main side';
+  gap: 32px;
+}
+
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
 .dev {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+  }
 
   p {
     margin: 0;
   }
 
-  button {
+  button,
+  a {
     align-self: flex-start;
-  }
-
-  &[data-status='optimal'],
-  &[data-status='maxed'] {
-    border-color: rgb(62 207 142 / 0.5);
-
-    .dev-label {
-      color: var(--c-success);
-    }
   }
 }
 
@@ -75,70 +106,78 @@
 }
 
 .dev-label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--c-warning);
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--yellow-ink);
+
+  [data-status='optimal'] &,
+  [data-status='maxed'] & {
+    color: var(--cyan-ink);
+  }
+}
+
+.dev-row strong {
+  font-size: 1.15rem;
 }
 
 .small {
-  font-size: 0.85rem;
+  font-size: 0.93rem;
 }
 
 .panels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 16px;
-
-  h2 {
-    margin-bottom: 14px;
-  }
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 28px;
 
   h3 {
-    margin: 18px 0 10px;
-    font-size: 0.9rem;
-    color: var(--c-text-muted);
+    margin: 18px 0 8px;
   }
 }
 
 .facts {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 10px 20px;
   margin: 0;
 
+  dt,
+  dd {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
   dt {
-    color: var(--c-text-muted);
+    padding-right: 20px;
+    color: var(--ink-2);
   }
 
   dd {
     margin: 0;
-    font-weight: 600;
+    font-weight: 700;
   }
 }
 
 .slots {
   display: grid;
-  grid-template-columns: repeat(2, 40px);
-  grid-template-rows: repeat(3, 40px);
+  grid-template-columns: repeat(2, 36px);
+  grid-template-rows: repeat(3, 36px);
   grid-auto-flow: column;
-  gap: 6px;
+  gap: 3px;
 }
 
+/* An empty slot is left unprinted. */
 .slot {
-  border-radius: 6px;
-  border: 1px dashed var(--c-border);
-  background: var(--c-surface-2);
+  box-shadow: inset 0 0 0 1px var(--ink-3);
 
   &.on {
-    border: 1px solid var(--c-success);
-    background: rgb(62 207 142 / 0.25);
+    background: var(--cyan);
+    box-shadow: none;
   }
 }
 
 .abilities {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -147,18 +186,16 @@
 .ability-row {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .sources {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 16px;
 
   h2 {
     margin: 0 0 4px;
-    font-size: 1rem;
   }
 
   p {
@@ -166,12 +203,11 @@
   }
 
   .offer {
-    color: var(--c-success);
-    font-weight: 600;
-    font-size: 0.85rem;
+    color: var(--cyan-ink);
+    font-weight: 700;
 
     &.upcoming {
-      color: var(--c-warning);
+      color: var(--yellow-ink);
     }
   }
 }
@@ -179,4 +215,11 @@
 .drops {
   margin: 4px 0;
   padding-left: 18px;
+}
+
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'main' 'side';
+  }
 }

@@ -1,3 +1,4 @@
+import { t } from '../i18n/i18n';
 import { CharacterFilter, Requirements, RosterEntry } from '../models';
 import { ISO_CLASS_LABELS, normalizeTrait, traitKey } from './roster.mapper';
 
@@ -6,7 +7,7 @@ export const DEFAULT_SQUAD_SIZE = 5;
 export interface FilterCheck {
   /** Traits / allowed characters match (the character belongs in this event at all). */
   fits: boolean;
-  /** Unmet stat minimums, e.g. "5★ (wym. 6★)". Empty when the character qualifies. */
+  /** Unmet stat minimums, e.g. "5★ (serve 6★)". Empty when the character qualifies. */
   shortfalls: string[];
   /** Yellow stars the filter asks for, used to suggest a farming goal. */
   minYellow?: number;
@@ -33,25 +34,27 @@ export function checkFilter(entry: RosterEntry, filter: CharacterFilter): Filter
     (!filter.anyCharacters?.length || filter.anyCharacters.includes(entry.id));
 
   const shortfalls: string[] = [];
-  if (!entry.unlocked) shortfalls.push('zablokowana');
+  if (!entry.unlocked) shortfalls.push(t('bloccato'));
   else {
     const red = entry.redStars + entry.diamonds;
     if (filter.level && entry.level < filter.level) {
-      shortfalls.push(`poz. ${entry.level} (wym. ${filter.level})`);
+      shortfalls.push(t('liv. {a} (serve {b})', { a: entry.level, b: filter.level }));
     }
     if (filter.activeYellow && entry.yellowStars < filter.activeYellow) {
-      shortfalls.push(`${entry.yellowStars}★ (wym. ${filter.activeYellow}★)`);
+      shortfalls.push(t('{a}★ (serve {b}★)', { a: entry.yellowStars, b: filter.activeYellow }));
     }
     if (filter.activeRed && red < filter.activeRed) {
-      shortfalls.push(`${red} czerw. (wym. ${filter.activeRed})`);
+      shortfalls.push(t('{a} rosse (serve {b})', { a: red, b: filter.activeRed }));
     }
     if (filter.gearTier && entry.gearTier < filter.gearTier) {
-      shortfalls.push(`G${entry.gearTier} (wym. G${filter.gearTier})`);
+      shortfalls.push(t('G{a} (serve G{b})', { a: entry.gearTier, b: filter.gearTier }));
     }
     if (filter.iso8Class && entry.iso.active !== filter.iso8Class) {
-      shortfalls.push(`ISO-8: wym. ${ISO_CLASS_LABELS[filter.iso8Class]}`);
+      shortfalls.push(t('ISO-8: serve {cls}', { cls: ISO_CLASS_LABELS[filter.iso8Class] }));
     } else if (filter.iso8ClassLevel && entry.iso.level < filter.iso8ClassLevel) {
-      shortfalls.push(`ISO-8 poz. ${entry.iso.level} (wym. ${filter.iso8ClassLevel})`);
+      shortfalls.push(
+        t('ISO-8 liv. {a} (serve {b})', { a: entry.iso.level, b: filter.iso8ClassLevel }),
+      );
     }
   }
   return { fits, shortfalls, minYellow: filter.activeYellow };
@@ -110,22 +113,22 @@ export function eventSquads(
 export function describeRequirements(req: Requirements | undefined): string {
   if (req?.description) return req.description;
   const filters = req?.anyCharacterFilters ?? [];
-  if (!filters.length) return 'Bez wymagań — dowolne postacie.';
+  if (!filters.length) return t('Nessun requisito — qualsiasi personaggio.');
   return filters
     .map((f) => {
       const parts: string[] = [];
-      const names = (t: CharacterFilter['allTraits']) =>
-        (t ?? []).map((x) => normalizeTrait(x).name).join(', ');
+      const names = (traits: CharacterFilter['allTraits']) =>
+        (traits ?? []).map((x) => normalizeTrait(x).name).join(', ');
       if (f.allTraits?.length) parts.push(names(f.allTraits));
-      if (f.anyTraits?.length) parts.push(`jedna z: ${names(f.anyTraits)}`);
-      if (f.exceptTraits?.length) parts.push(`bez: ${names(f.exceptTraits)}`);
+      if (f.anyTraits?.length) parts.push(t('uno tra: {list}', { list: names(f.anyTraits) }));
+      if (f.exceptTraits?.length) parts.push(t('senza: {list}', { list: names(f.exceptTraits) }));
       if (f.activeYellow) parts.push(`min. ${f.activeYellow}★`);
       if (f.gearTier) parts.push(`min. G${f.gearTier}`);
-      if (f.level) parts.push(`min. poz. ${f.level}`);
-      if (f.activeRed) parts.push(`min. ${f.activeRed} czerw.`);
-      return parts.join(' · ') || 'dowolne';
+      if (f.level) parts.push(t('min. liv. {n}', { n: f.level }));
+      if (f.activeRed) parts.push(t('min. {n} rosse', { n: f.activeRed }));
+      return parts.join(' · ') || t('qualsiasi');
     })
-    .join(' albo ');
+    .join(t(' oppure '));
 }
 
 function sum(members: RosterEntry[]): number {

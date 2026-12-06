@@ -2,71 +2,123 @@
   display: block;
 }
 
-.card-link {
-  display: flex;
-  flex-direction: column;
+.row {
+  display: grid;
+  grid-template-columns: var(--roster-cols);
+  align-items: center;
   gap: 12px;
-  height: 100%;
-  padding: 14px;
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-lg);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
   text-decoration: none;
-  transition:
-    border-color 0.15s,
-    transform 0.15s;
 
   &:hover {
-    border-color: var(--c-accent);
-    transform: translateY(-2px);
+    background: var(--paper-2);
   }
 
+  app-character-avatar {
+    --avatar-size: 32px;
+  }
+
+  /* Locked: printed without ink. */
   &.locked {
-    opacity: 0.55;
+    color: var(--ink-3);
+
+    app-character-avatar {
+      filter: grayscale(1);
+      opacity: 0.45;
+    }
   }
-}
-
-.top {
-  display: flex;
-  gap: 12px;
-}
-
-.head {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  min-width: 0;
 }
 
 .name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
   font-weight: 700;
+}
+
+.fav {
+  display: inline-flex;
+  color: var(--magenta);
+  --icon-size: 13px;
+}
+
+.num {
+  text-align: right;
+}
+
+.power {
+  font-weight: 700;
+}
+
+.lockline {
+  grid-column: span 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  --icon-size: 14px;
+}
+
+.shards {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+
+  strong {
+    font-weight: 600;
+  }
+
+  .to {
+    color: var(--ink-2);
+    font-size: 0.79rem;
+  }
+
+  /* Enough shards in the inventory: promote or unlock now. */
+  &.ready strong {
+    color: var(--cyan-ink);
+    font-weight: 800;
+  }
+}
+
+.source {
+  min-width: 0;
+}
+
+.traits {
   overflow: hidden;
+  color: var(--ink-2);
+  font-size: 0.86rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.fav {
-  color: var(--c-accent);
-  font-size: 0.8rem;
-}
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: 32px minmax(0, 1fr) auto auto auto;
+  }
 
-.stats {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+  .traits,
+  .lvl,
+  app-star-rating {
+    display: none;
+  }
 
-.power {
-  font-size: 1.15rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  margin-right: auto;
-}
+  .lockline {
+    grid-column: span 2;
+  }
 
-.traits {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: auto;
+  .shards {
+    min-width: 44px;
+  }
+
+  /* Phones: the source becomes a second line under the name. */
+  .source {
+    grid-column: 2 / -1;
+    margin-top: -4px;
+  }
+
+  .source:has(.muted) {
+    display: none;
+  }
 }

@@ -1,3 +1,4 @@
+import { locale, t } from '../i18n/i18n';
 import { Bracket, EventInfo, forEachRewardItem } from '../models';
 
 /** Shards of one character an event can award (summed over all its reward tiers). */
@@ -80,15 +81,17 @@ function bracketsOf(event: EventInfo): Bracket[] {
   ];
 }
 
-/** "Event „Fear Tower”: +120 shardów (do 18.10)" / "… od 20.10" for upcoming ones. */
+/** "Evento «Fear Tower»: +120 shard (fino al 18/10)" / "… dal 20/10" for upcoming ones. */
 export function offerSummary(offer: ShardOffer): string {
   const date = (sec: number) =>
-    new Date(sec * 1000).toLocaleDateString('pl-PL', { day: 'numeric', month: 'numeric' });
+    new Date(sec * 1000).toLocaleDateString(locale(), { day: 'numeric', month: 'numeric' });
   const name = offer.event.name ?? offer.event.id;
   const parts = [];
-  if (offer.guaranteed) parts.push(`+${offer.guaranteed} shardów`);
-  if (offer.premium) parts.push(`+${offer.premium} w wersji premium`);
-  if (offer.possible) parts.push(`do ${offer.possible} losowo`);
-  const when = offer.live ? `do ${date(offer.event.endTime)}` : `od ${date(offer.event.startTime)}`;
-  return `Event „${name}”: ${parts.join(', ')} (${when})`;
+  if (offer.guaranteed) parts.push(t('+{n} shard', { n: offer.guaranteed }));
+  if (offer.premium) parts.push(t('+{n} nella versione premium', { n: offer.premium }));
+  if (offer.possible) parts.push(t('fino a {n} casuali', { n: offer.possible }));
+  const when = offer.live
+    ? t('fino al {d}', { d: date(offer.event.endTime) })
+    : t('dal {d}', { d: date(offer.event.startTime) });
+  return t('Evento «{name}»: {what} ({when})', { name, what: parts.join(', '), when });
 }

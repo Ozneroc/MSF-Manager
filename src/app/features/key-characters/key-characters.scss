@@ -1,35 +1,14 @@
-.section-title {
-  margin: 8px 0 12px;
-  color: var(--c-text-muted);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 12px;
-  margin-bottom: 28px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 28px 32px;
+  margin-bottom: 12px;
 }
 
 .key {
   display: flex;
   flex-direction: column;
   gap: 8px;
-
-  &[data-status='optimal'],
-  &[data-status='maxed'] {
-    border-color: rgb(62 207 142 / 0.5);
-
-    .status {
-      color: var(--c-success);
-    }
-  }
-
-  &[data-status='locked'] .status {
-    color: var(--c-accent);
-  }
 }
 
 .key-head {
@@ -46,27 +25,39 @@
   min-width: 0;
 
   a {
+    font-size: 1.07rem;
     font-weight: 700;
     text-decoration: none;
   }
 }
 
 .status {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--c-warning);
+  font-size: 0.79rem;
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: 0.05em;
   text-align: right;
+  text-transform: uppercase;
+  color: var(--yellow-ink);
+
+  [data-status='optimal'] &,
+  [data-status='maxed'] & {
+    color: var(--cyan-ink);
+  }
+
+  [data-status='locked'] & {
+    color: var(--magenta-ink);
+  }
 }
 
 .why {
+  max-width: 65ch;
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.4;
 }
 
 .small {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.93rem;
 }
 
 .row {
@@ -80,33 +71,22 @@
   justify-content: space-between;
   margin-top: auto;
   padding-top: 4px;
-
-  button {
-    padding: 4px 12px;
-    font-size: 0.8rem;
-  }
 }
 
 .source {
-  font-size: 0.75rem;
-  color: var(--c-text-muted);
-  text-decoration: none;
+  font-size: 0.93rem;
+  color: var(--ink-2);
 }
 
-.farmed {
-  color: var(--c-success);
-  font-size: 0.8rem;
-  text-decoration: none;
+.ok {
+  font-size: 0.93rem;
+  font-weight: 600;
 }
 
 .note {
-  font-size: 0.85rem;
+  font-size: 0.93rem;
 }
 
-.rank {
-  color: var(--c-text);
-
-  strong {
-    color: var(--c-accent);
-  }
+.rank strong {
+  color: var(--magenta-ink);
 }

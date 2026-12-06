@@ -10,17 +10,17 @@
       <div class="goal-title">
         <a [routerLink]="['/roster', plan.entry.id]">{{ plan.entry.name }}</a>
         @if (rankOf(plan.entry.id); as rank) {
-          <span class="goal-rank">#{{ rank }} w rankingu</span>
+          <span class="goal-rank">#{{ rank }} {{ 'in classifica' | t }}</span>
         }
         <span class="muted">
-          {{ plan.entry.unlocked ? plan.entry.yellowStars + '★' : 'zablokowana' }} →
+          {{ plan.entry.unlocked ? plan.entry.yellowStars + '★' : ('bloccato' | t) }} →
           {{ plan.goal.targetYellow }}★
         </span>
       </div>
       @if (plan.reached) {
-        <span class="badge done">Cel osiągnięty</span>
+        <span class="tag" data-tone="quiet">{{ 'Obiettivo raggiunto' | t }}</span>
       } @else if (plan.affordable) {
-        <span class="badge ready">Gotowe do ulepszenia</span>
+        <span class="tag" data-tone="act">{{ 'Pronto per il potenziamento' | t }}</span>
       }
     </header>
 
@@ -29,18 +29,18 @@
         <div class="stop">
           <span>✓ {{ statusLabels[d.status] }}</span>
           <span class="muted small">
-            {{ (d.share * 100).toFixed(0) }}% maksymalnej mocy na Twoim poziomie
+            {{ '{p}% della potenza massima al tuo livello' | t: { p: (d.share * 100).toFixed(0) } }}
           </span>
         </div>
       } @else if (d.status === 'developing') {
         <div class="dev">
           <div class="row">
-            <span>Rozwój</span>
-            <span>{{ (d.share * 100).toFixed(0) }}% maks.</span>
+            <span>{{ 'Sviluppo' | t }}</span>
+            <span>{{ '{p}% del max' | t: { p: (d.share * 100).toFixed(0) } }}</span>
           </div>
-          <app-progress-bar [value]="d.share" [max]="1" style="--bar-color: var(--c-success)" />
+          <app-progress-bar [value]="d.share" [max]="1" />
           @if (d.upgrades.length) {
-            <span class="muted small">Brakuje: {{ d.upgrades.join(' · ') }}</span>
+            <span class="muted small">{{ 'Mancano:' | t }} {{ d.upgrades.join(' · ') }}</span>
           }
         </div>
       }
@@ -49,7 +49,7 @@
     @if (plan.shards.needed > 0) {
       <div class="shards">
         <div class="row">
-          <span>Shardy</span>
+          <span>Shard</span>
           <span>
             {{ plan.shards.owned | compactNumber: 'full' }} /
             {{ plan.shards.needed | compactNumber: 'full' }}
@@ -57,20 +57,28 @@
         </div>
         <app-progress-bar [value]="plan.shards.owned" [max]="plan.shards.needed" />
         @if (plan.shards.missing > 0) {
-          <span class="missing small">Brakuje {{ plan.shards.missing }} shardów</span>
+          <span class="missing small">{{
+            'Mancano {n} shard' | t: { n: plan.shards.missing }
+          }}</span>
         }
         @if (plan.nextStar; as next) {
           <span class="small" [class.next-ready]="next.ready" [class.muted]="!next.ready">
             @if (next.ready) {
-              ✓ Możesz już
-              {{ plan.entry.unlocked ? 'awansować na ' + next.stars + '★' : 'odblokować' }}
+              ✓
+              {{
+                plan.entry.unlocked
+                  ? ('Puoi già salire a {n}★' | t: { n: next.stars })
+                  : ('Puoi già sbloccarlo' | t)
+              }}
             } @else {
-              Do {{ next.stars }}★: {{ next.owned }} / {{ next.needed }}
+              {{ 'Per' | t }} {{ next.stars }}★: {{ next.owned }} / {{ next.needed }}
             }
           </span>
         }
         @if (!plan.shards.tracked) {
-          <span class="muted small">Nie znam ID shardów tej postaci — stan nieznany.</span>
+          <span class="muted small">{{
+            'ID degli shard di questo personaggio sconosciuto — stato ignoto.' | t
+          }}</span>
         }
       </div>
     }
@@ -78,11 +86,11 @@
     @if (plan.gear || plan.level) {
       <p class="small steps">
         @if (plan.level; as l) {
-          <span>Poziom {{ l.from }}→{{ l.to }}</span>
+          <span>{{ 'Livello' | t }} {{ l.from }}→{{ l.to }}</span>
         }
         @if (plan.gear; as g) {
           <span>Gear G{{ g.from }}→G{{ g.to }}</span>
-          <span class="muted">(materiałów gearu jeszcze nie liczę)</span>
+          <span class="muted">({{ 'i materiali del gear non li calcolo ancora' | t }})</span>
         }
       </p>
     }
@@ -99,16 +107,23 @@
     }
 
     <footer class="goal-actions">
-      <button type="button" (click)="edit(plan.goal.characterId)">Edytuj</button>
-      <button type="button" (click)="store.removeGoal(plan.goal.characterId)">Usuń</button>
+      <button type="button" (click)="edit(plan.goal.characterId)">{{ 'Modifica' | t }}</button>
+      <button type="button" (click)="store.removeGoal(plan.goal.characterId)">
+        {{ 'Rimuovi' | t }}
+      </button>
     </footer>
   </article>
 </ng-template>
 
 <header class="page-header">
   <div>
-    <h1>Farmienie</h1>
-    <p>Ustaw cele dla postaci. Policzę, ile shardów i materiałów brakuje do nich w inwentarzu.</p>
+    <h1>Farming</h1>
+    <p>
+      {{
+        "Imposta obiettivi per i personaggi. Calcolo quanti shard e materiali mancano nell'inventario."
+          | t
+      }}
+    </p>
   </div>
 </header>
 
@@ -122,21 +137,25 @@
   <app-team-completions />
 }
 
-<section class="card form">
-  <h2>Nowy cel</h2>
+<section class="form">
+  <h2 class="rule-head">{{ 'Nuovo obiettivo' | t }}</h2>
   <div class="form-row">
-    <select aria-label="Postać" [value]="selectedId()" (change)="select($any($event.target).value)">
-      <option value="">Wybierz postać…</option>
+    <select
+      [attr.aria-label]="'Personaggio' | t"
+      [value]="selectedId()"
+      (change)="select($any($event.target).value)"
+    >
+      <option value="">{{ 'Scegli personaggio…' | t }}</option>
       @for (c of characters(); track c.id) {
         <option [value]="c.id">
-          {{ c.name }} {{ c.unlocked ? '· ' + c.yellowStars + '★' : '· zablokowana' }}
+          {{ c.name }} {{ c.unlocked ? '· ' + c.yellowStars + '★' : '· ' + ('bloccato' | t) }}
         </option>
       }
     </select>
 
     @if (selected(); as s) {
       <label class="field">
-        <span>Gwiazdki</span>
+        <span>{{ 'Stelle' | t }}</span>
         <select [value]="targetYellow()" (change)="targetYellow.set(+$any($event.target).value)">
           @for (n of yellowOptions(); track n) {
             <option [value]="n">{{ n }}★</option>
@@ -160,27 +179,29 @@
         }
       }
 
-      <button type="button" class="primary" (click)="save()">Zapisz cel</button>
+      <button type="button" class="primary" (click)="save()">{{ 'Salva obiettivo' | t }}</button>
     }
   </div>
 </section>
 
 @switch (store.status()) {
   @case ('error') {
-    <p class="state-message">Nie udało się wczytać inwentarza lub danych ulepszeń.</p>
+    <p class="state-message">
+      {{ "Impossibile caricare l'inventario o i dati dei potenziamenti." | t }}
+    </p>
   }
   @case ('loaded') {
     @if (store.plans().length) {
-      <section class="card totals">
-        <h2>Brakuje łącznie</h2>
+      <section class="totals">
+        <h2 class="rule-head">{{ 'Mancano in totale' | t }}</h2>
         @if (missingTotals().length) {
           <table>
             <thead>
               <tr>
-                <th>Materiał</th>
-                <th>Potrzeba</th>
-                <th>Masz</th>
-                <th>Brakuje</th>
+                <th>{{ 'Materiale' | t }}</th>
+                <th>{{ 'Servono' | t }}</th>
+                <th>{{ 'Hai' | t }}</th>
+                <th>{{ 'Mancano' | t }}</th>
               </tr>
             </thead>
             <tbody>
@@ -200,13 +221,15 @@
             </tbody>
           </table>
         } @else {
-          <p class="ok">Masz wszystkie materiały na zapisane cele (bez shardów). ✓</p>
+          <p class="ok">
+            {{ 'Hai tutti i materiali per gli obiettivi salvati (shard esclusi). ✓' | t }}
+          </p>
         }
       </section>
 
       @for (group of groups(); track group.id) {
         @if (group.plans.length) {
-          <h2 class="section-title">{{ group.label }} ({{ group.plans.length }})</h2>
+          <h2 class="section-title">{{ group.label | t }} ({{ group.plans.length }})</h2>
           <section class="goals">
             @for (plan of group.plans; track plan.goal.characterId) {
               <ng-container *ngTemplateOutlet="goalCard; context: { $implicit: plan }" />
@@ -215,10 +238,12 @@
         }
       }
     } @else {
-      <p class="state-message">Nie masz jeszcze celów. Wybierz postać powyżej.</p>
+      <p class="state-message">
+        {{ 'Non hai ancora obiettivi. Scegli un personaggio qui sopra.' | t }}
+      </p>
     }
   }
   @default {
-    <p class="state-message">Wczytywanie inwentarza…</p>
+    <p class="state-message">{{ 'Caricamento inventario…' | t }}</p>
   }
 }

@@ -8,13 +8,14 @@ import { MODE_LABELS } from '../../../core/state/game-rules';
 import { CharacterAvatar } from '../../../shared/ui/character-avatar';
 import { ProgressBar } from '../../../shared/ui/progress-bar';
 import { SourceLine } from '../../../shared/ui/source-line';
+import { TPipe } from '../../../core/i18n/t.pipe';
 
 const PREVIEW = 4;
 
 /** Known teams one or two unlocks away from complete, with the shards it takes. */
 @Component({
   selector: 'app-team-completions',
-  imports: [RouterLink, CharacterAvatar, ProgressBar, SourceLine],
+  imports: [TPipe, RouterLink, CharacterAvatar, ProgressBar, SourceLine],
   templateUrl: './team-completions.html',
   styleUrl: './team-completions.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -7,6 +7,9 @@ import { BenchMember, RosterTeam, rosterTeams } from '../../../core/state/roster
 import { SQUAD_TABS, SquadsStore } from '../../../core/state/squads.store';
 import { SquadCard } from '../squad-card/squad-card';
 import { MODE_LABELS } from '../squad-labels';
+import { t, tPlural } from '../../../core/i18n/i18n';
+import { Icon } from '../../../shared/ui/icon';
+import { TPipe } from '../../../core/i18n/t.pipe';
 
 const EXCLUSIVE_KEY = 'msf.rosterTeams.exclusive';
 const SKIP_FROM_KEY = 'msf.rosterTeams.skipFrom';
@@ -20,13 +23,13 @@ const NAMES_SHOWN = 4;
 /**
  * Every team (trait) the player can build from the roster, mode by mode aside: the best five
  * by power, kit synergy and essential mechanics, the bench and why, fillers when the team is
- * short, and the line-up. "Bez powtórzeń" builds them all at once, one character per team.
+ * short, and the line-up. "Senza ripetere" builds them all at once, one character per team.
  * The same character may play in squads of several modes, so saved squads are only marked by
  * default; the player can leave out one mode's squads (or every mode's).
  */
 @Component({
   selector: 'app-roster-teams',
-  imports: [SquadCard],
+  imports: [Icon, TPipe, SquadCard],
   templateUrl: './roster-teams.html',
   styleUrl: './roster-teams.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,11 +44,14 @@ export class RosterTeams {
   protected readonly savedStatus = this.squads.savedStatus;
   protected readonly exclusive = signal(readFlag(EXCLUSIVE_KEY, false));
   protected readonly skipFrom = signal<SkipFrom>(readSkipFrom());
-  protected readonly skipOptions: { id: SkipFrom; label: string }[] = [
-    { id: 'none', label: 'nie pomijaj (tylko zaznacz)' },
-    ...SQUAD_TABS.map((t) => ({ id: t, label: `ze składów: ${MODE_LABELS[t]}` })),
-    { id: 'all', label: 'ze składów wszystkich trybów' },
-  ];
+  protected readonly skipOptions = computed<{ id: SkipFrom; label: string }[]>(() => [
+    { id: 'none', label: t('non escludere (solo segnala)') },
+    ...SQUAD_TABS.map((tab) => ({
+      id: tab,
+      label: t('dalle squadre: {mode}', { mode: MODE_LABELS[tab] }),
+    })),
+    { id: 'all', label: t('dalle squadre di tutte le modalità') },
+  ]);
   /** Characters left out of the proposals (in the chosen mode's saved squads). */
   protected readonly taken = computed<ReadonlySet<string> | undefined>(() => {
     const from = this.skipFrom();
@@ -110,7 +116,7 @@ export class RosterTeams {
     }
   }
 
-  /** "Toxin (Arena, Raidy)" for members of the five already in the player's squads. */
+  /** "Toxin (Arena, Raid)" for members of the five already in the player's squads. */
   protected inSquadsText(team: RosterTeam): string {
     const byTab = this.squads.squadMembers();
     return team.option.members
@@ -128,14 +134,14 @@ export class RosterTeams {
     this.squads.reloadSaved();
   }
 
-  /** "1 postać", "3 postacie", "12 postaci". */
+  /** "1 personaggio", "12 personaggi". */
   protected characters(n: number): string {
-    return plural(n, 'postać', 'postacie', 'postaci');
+    return tPlural(n, '{n} personaggio', '{n} personaggi');
   }
 
-  /** "1 drużyna", "3 drużyny", "12 drużyn". */
+  /** "1 team", "12 team". */
   protected teamsCount(n: number): string {
-    return plural(n, 'drużyna', 'drużyny', 'drużyn');
+    return tPlural(n, '{n} team', '{n} team');
   }
 
   protected more(): void {
@@ -154,17 +160,12 @@ export class RosterTeams {
       .join('; ');
   }
 
-  /** "za Hydra Sniper, −3%" — what it would replace and what the swap costs. */
+  /** "al posto di Hydra Sniper, −3%" — what it would replace and what the swap costs. */
   protected swapText(b: BenchMember): string {
     const pct = Math.round(b.loss * 100);
-    const cost = pct > 0 ? `−${pct}%` : 'prawie bez straty';
-    return b.replaces ? `za ${b.replaces.name}, ${cost}` : cost;
+    const cost = pct > 0 ? `−${pct}%` : t('quasi senza perdita');
+    return b.replaces ? t('al posto di {name}, {cost}', { name: b.replaces.name, cost }) : cost;
   }
-}
-
-function plural(n: number, one: string, few: string, many: string): string {
-  const isFew = n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
-  return `${n} ${n === 1 ? one : isFew ? few : many}`;
 }
 
 function readSkipFrom(): SkipFrom {

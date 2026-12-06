@@ -12,7 +12,7 @@ export function mockEvents(nowMs: number): EventInfo[] {
       type: 'milestone',
       name: 'Spider-Verse Rising',
       subName: 'Solo milestone',
-      details: 'Zdobywaj punkty, ulepszając postacie Spider-Verse.',
+      details: 'Guadagna punti potenziando i personaggi Spider-Verse.',
       startTime: now - 2 * DAY,
       endTime: now + 3 * DAY + 5 * HOUR,
       milestone: {
@@ -30,7 +30,7 @@ export function mockEvents(nowMs: number): EventInfo[] {
       id: 'mock-blitz-mutant',
       type: 'blitz',
       name: 'Mutant Blitz',
-      subName: 'Wymagane: Mutant, min. 6★',
+      subName: 'Richiesti: Mutant, min. 6★',
       startTime: now - 6 * HOUR,
       endTime: now + 1 * DAY + 18 * HOUR,
       blitz: {
@@ -68,7 +68,7 @@ export function mockEvents(nowMs: number): EventInfo[] {
       id: 'mock-tower-wakanda',
       type: 'tower',
       name: 'Survival Tower: Wakanda',
-      subName: 'Wymagane: Wakandan, min. 6★',
+      subName: 'Richiesti: Wakandan, min. 6★',
       startTime: now - 1 * DAY,
       endTime: now + 6 * DAY,
       tower: {
@@ -84,7 +84,7 @@ export function mockEvents(nowMs: number): EventInfo[] {
       id: 'mock-blitz-heroes',
       type: 'blitz',
       name: 'Hero Blitz',
-      subName: 'Wymagane: Hero, min. G15',
+      subName: 'Richiesti: Hero, min. G15',
       startTime: now + 1 * DAY,
       endTime: now + 3 * DAY,
       blitz: {
@@ -97,8 +97,8 @@ export function mockEvents(nowMs: number): EventInfo[] {
       id: 'mock-milestone-phoenix',
       type: 'milestone',
       name: 'Phoenix Rising',
-      subName: 'Solo milestone — nagrody: shardy Magneto (Phoenix Force)',
-      details: 'Punkty za walki postaciami Phoenix Force.',
+      subName: 'Solo milestone — premi: shard di Magneto (Phoenix Force)',
+      details: 'Punti per le battaglie con i personaggi Phoenix Force.',
       startTime: now - 1 * DAY,
       endTime: now + 4 * DAY,
       milestone: {
@@ -125,7 +125,7 @@ export function mockEvents(nowMs: number): EventInfo[] {
       id: 'mock-legendary-odin',
       type: 'episodic',
       name: 'Legendary: Odin',
-      subName: 'Nadchodzi — odblokowanie Odina',
+      subName: 'In arrivo — sblocco di Odin',
       startTime: now + 3 * DAY,
       endTime: now + 10 * DAY,
       milestone: {

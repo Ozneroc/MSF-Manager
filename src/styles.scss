@@ -1,41 +1,112 @@
-/* Global theme tokens and base element styles. Component styles stay local. */
+/*
+ * Press Proof: the app's global system. Four process inks carry data roles —
+ * cyan = owned / progress / ready, magenta = the action to take, yellow = time and attention,
+ * key = text and rules. Overprints (C+Y, C+M, M+Y) give the few extra hues the game needs.
+ * Light "newsprint" by default, dark "plate room" by system preference or the theme toggle.
+ * Component styles stay local; this file holds tokens and shared element vocabulary.
+ */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@mixin newsprint {
+  color-scheme: light;
+  --paper: #f3f4f1;
+  --paper-2: #e9ebe6;
+  --paper-3: #dcdfd8;
+  --ink: #16181d;
+  --ink-2: #4a4f59;
+  --ink-3: #666b74;
+  --rule: #cdd0c9;
+  --cyan: #0093c9;
+  --cyan-ink: #006a92;
+  --magenta: #d6006f;
+  --magenta-ink: #b8005f;
+  --yellow: #f2c500;
+  --yellow-ink: #7a5f00;
+  --on-ink: #f3f4f1;
+  --red: #e0302a;
+  --green: #2f9a4c;
+  --violet: #5d3fa6;
+  --tint-cyan: color-mix(in srgb, var(--cyan) 14%, var(--paper));
+  --tint-magenta: color-mix(in srgb, var(--magenta) 10%, var(--paper));
+  --tint-yellow: color-mix(in srgb, var(--yellow) 22%, var(--paper));
+}
+
+@mixin plate-room {
+  color-scheme: dark;
+  --paper: #121317;
+  --paper-2: #1b1d22;
+  --paper-3: #262930;
+  --ink: #e8e9eb;
+  --ink-2: #a9adb6;
+  --ink-3: #868b95;
+  --rule: #31343c;
+  --cyan: #2fb4e6;
+  --cyan-ink: #5cc6ee;
+  --magenta: #d6006f;
+  --magenta-ink: #ff6eb0;
+  --yellow: #ffd230;
+  --yellow-ink: #ffd230;
+  --on-ink: #121317;
+  --red: #ff5a4f;
+  --green: #4cc06b;
+  --violet: #9a7cf0;
+  --tint-cyan: color-mix(in srgb, var(--cyan) 16%, var(--paper));
+  --tint-magenta: color-mix(in srgb, var(--magenta) 14%, var(--paper));
+  --tint-yellow: color-mix(in srgb, var(--yellow) 14%, var(--paper));
+}
 
 :root {
-  color-scheme: dark;
+  @include newsprint;
 
-  --c-bg: #0b0d17;
-  --c-surface: #131628;
-  --c-surface-2: #1b1f36;
-  --c-surface-3: #262b48;
-  --c-border: #262b45;
-  --c-text: #e6e8f2;
-  --c-text-muted: #8c92b4;
-  --c-accent: #e2363d;
-  --c-accent-soft: rgb(226 54 61 / 0.16);
-  --c-success: #3ecf8e;
-  --c-warning: #f5a524;
+  --font: 'Archivo', system-ui, sans-serif;
+  --radius: 3px;
+  --gutter: 24px;
+  --page-pad: 32px;
 
-  --c-star-off: #343a5c;
-  --c-star-yellow: #ffc83d;
-  --c-star-red: #ff4b4b;
-  --c-diamond: #7fd8ff;
+  /* Game data colours: star rows, diamonds, origins and gear bands, all from the four inks. */
+  --star-yellow: var(--yellow);
+  --star-red: var(--red);
+  --star-off: var(--rule);
+  --diamond: var(--cyan);
+  --origin-bio: #2f8a47;
+  --origin-mutant: #9c7600;
+  --origin-mystic: #5d3fa6;
+  --origin-skill: #c2461a;
+  --origin-tech: #00759f;
+}
 
-  --c-origin-bio: #2f9e5a;
-  --c-origin-mutant: #c9a227;
-  --c-origin-mystic: #8b4fd1;
-  --c-origin-skill: #d1702c;
-  --c-origin-tech: #2f7fd1;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include plate-room;
+  }
+}
 
-  --c-gear-1: #8fd17a;
-  --c-gear-5: #5fa8ff;
-  --c-gear-9: #b07cff;
-  --c-gear-13: #ffa94d;
-  --c-gear-17: #4fd1c5;
-  --c-gear-20: #ff6b9a;
-
-  --radius: 8px;
-  --radius-lg: 12px;
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+:root[data-theme='dark'] {
+  @include plate-room;
 }
 
 *,
@@ -44,34 +115,78 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 14px;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--paper-3) var(--paper);
+}
+
 html,
 body {
   margin: 0;
-  background: var(--c-bg);
-  color: var(--c-text);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font);
-  font-size: 15px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--yellow);
+  color: #16181d;
+}
+
+:focus-visible {
+  outline: 2px solid var(--magenta);
+  outline-offset: 2px;
 }
 
 h1,
 h2,
 h3 {
   margin: 0;
-  line-height: 1.2;
+  font-stretch: 85%;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 1.6rem;
+  font-size: 2rem;
 }
 
 h2 {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
   color: inherit;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
 }
+
+code {
+  font-size: 0.92em;
+  padding: 0 3px;
+  background: var(--paper-2);
+}
+
+/* Controls: standard buttons, inputs and selects in key ink. */
 
 button,
 input,
@@ -81,67 +196,361 @@ select {
 }
 
 button {
-  cursor: pointer;
-  padding: 8px 14px;
-  border: 1px solid var(--c-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--ink);
   border-radius: var(--radius);
-  background: var(--c-surface-2);
+  background: transparent;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+
+  &:hover:not(:disabled) {
+    background: var(--paper-2);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Pressed stays solid ink under the pointer too. */
+  &.active,
+  &[aria-pressed='true'],
+  &.active:hover:not(:disabled),
+  &[aria-pressed='true']:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  &.primary {
+    border-color: var(--magenta);
+    background: var(--magenta);
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: var(--magenta-ink);
+    }
+  }
+
+  &.quiet,
+  &.link-btn,
+  &.link {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    color: var(--magenta-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover:not(:disabled) {
+      background: none;
+      color: var(--ink);
+    }
+  }
+}
+
+input:not([type='checkbox'], [type='radio']),
+select {
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--ink-3);
+  border-radius: var(--radius);
+  background: var(--paper);
+  caret-color: var(--magenta);
 
   &:hover {
-    background: var(--c-surface-3);
+    border-color: var(--ink);
+  }
+
+  &::placeholder {
+    color: var(--ink-3);
   }
 }
 
-input,
-select {
-  padding: 8px 12px;
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius);
-  background: var(--c-surface-2);
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--magenta);
+  width: 16px;
+  height: 16px;
+}
 
-  &:focus {
-    outline: 2px solid var(--c-accent);
-    outline-offset: -1px;
+/* Segmented control: joined buttons, the pressed one inked solid. */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+
+  button {
+    margin: 0 -1px -1px 0;
+    border-radius: 0;
+
+    &:first-child {
+      border-radius: var(--radius) 0 0 var(--radius);
+    }
+
+    &:last-child {
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+  }
+
+  .count {
+    margin-left: 2px;
+    opacity: 0.7;
+    font-weight: 500;
+  }
+
+  /* On phones the control scrolls sideways instead of breaking into rows. */
+  @media (max-width: 640px) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 0 4px;
+    scrollbar-width: none;
+
+    button {
+      flex-shrink: 0;
+    }
   }
 }
+
+details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Page furniture */
 
 .page-header {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
+  gap: 12px 24px;
   margin-bottom: 20px;
 
   p {
-    margin: 4px 0 0;
-    color: var(--c-text-muted);
+    max-width: 78ch;
+    margin: 6px 0 0;
+    color: var(--ink-2);
   }
 }
 
+/* A block of the proof sheet: a key rule on top, no box. */
 .card {
-  padding: 16px;
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-lg);
+  min-width: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink);
+}
+
+/* A section heading set on a 2px key rule. */
+.section-title,
+.rule-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 32px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 1.15rem;
+  font-stretch: 85%;
+  font-weight: 800;
+}
+
+/* A ruled strip of figures (app-stat-tile cells divided by hairlines). */
+.figures {
+  --cols: 6;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  margin-bottom: 24px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+
+  > * {
+    border-left: 1px solid var(--rule);
+  }
+
+  > :first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  @media (max-width: 1100px) {
+    --cols: 3;
+
+    > :nth-child(3n + 1) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    > :nth-child(n + 4) {
+      border-top: 1px solid var(--rule);
+    }
+  }
+
+  @media (max-width: 640px) {
+    --cols: 2;
+
+    > :nth-child(n) {
+      border-left: 1px solid var(--rule);
+      padding-left: 14px;
+      border-top: 0;
+    }
+
+    > :nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    > :nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+  }
+}
+
+/* A potential panel with three figures keeps three columns. */
+.figures:has(> :nth-child(3):last-child) {
+  --cols: 3;
+}
+
+/* Condensed caps label: table heads, group names, figure labels. */
+.cap {
+  font-size: 0.79rem;
+  font-stretch: 75%;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
 }
 
 .chip {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--c-surface-3);
-  color: var(--c-text-muted);
-  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  color: var(--ink-2);
+  font-size: 0.79rem;
+  line-height: 1.35;
   white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Action tag: one ink each. */
+.tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  font-size: 0.79rem;
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &[data-tone='act'] {
+    background: var(--magenta);
+    box-shadow: none;
+    color: #fff;
+  }
+
+  &[data-tone='ok'] {
+    background: var(--cyan);
+    box-shadow: none;
+    color: #16181d;
+  }
+
+  &[data-tone='time'] {
+    background: var(--yellow);
+    box-shadow: none;
+    color: #16181d;
+  }
+
+  &[data-tone='key'] {
+    background: var(--ink);
+    box-shadow: none;
+    color: var(--on-ink);
+  }
+
+  &[data-tone='quiet'] {
+    box-shadow: inset 0 0 0 1px var(--rule);
+    color: var(--ink-2);
+  }
+}
+
+/* Tones for text. */
+.ok {
+  color: var(--cyan-ink);
+}
+
+.warn {
+  color: var(--yellow-ink);
+}
+
+.act {
+  color: var(--magenta-ink);
 }
 
 .muted {
-  color: var(--c-text-muted);
+  color: var(--ink-2);
+}
+
+.small {
+  font-size: 0.93rem;
+}
+
+.tiny {
+  font-size: 0.86rem;
 }
 
 .state-message {
   padding: 48px 16px;
   text-align: center;
-  color: var(--c-text-muted);
+  color: var(--ink-2);
+}
+
+/* Ruled data tables: fixed columns, tabular figures, condensed heads. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 8px 10px 6px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.79rem;
+  font-stretch: 75%;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
 }

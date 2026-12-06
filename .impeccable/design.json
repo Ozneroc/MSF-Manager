@@ -1,0 +1,676 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T16:31:02+00:00",
+  "title": "Design System: MSF Assistant",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Newsprint",
+        "canonical": "oklch(96.6% 0.004 121.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828380",
+          "#a4a5a3",
+          "#c9c9c7",
+          "#eeefed"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Newsprint Shade",
+        "canonical": "oklch(93.7% 0.007 124.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242523",
+          "#41423f",
+          "#60625e",
+          "#81837f",
+          "#a4a6a2",
+          "#c8cac6",
+          "#eeefec"
+        ]
+      },
+      "paper-3": {
+        "role": "neutral",
+        "displayName": "Newsprint Deep",
+        "canonical": "oklch(89.9% 0.010 125.7)",
+        "tonalRamp": [
+          "#0b0c09",
+          "#242622",
+          "#41433f",
+          "#60625d",
+          "#81837d",
+          "#a4a6a0",
+          "#c8cac5",
+          "#edefeb"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Key Ink",
+        "canonical": "oklch(20.9% 0.010 268.2)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242528",
+          "#404246",
+          "#5f6167",
+          "#808289",
+          "#a2a5ab",
+          "#c7c9ce",
+          "#edeef3"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Key Ink 70",
+        "canonical": "oklch(42.7% 0.018 264.4)",
+        "tonalRamp": [
+          "#090b0f",
+          "#22252a",
+          "#3e4249",
+          "#5d616a",
+          "#7d828d",
+          "#a0a5af",
+          "#c5c9d2",
+          "#ebeff6"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Key Ink 55",
+        "canonical": "oklch(52.7% 0.015 262.3)",
+        "tonalRamp": [
+          "#090b0e",
+          "#23252a",
+          "#3f4248",
+          "#5d6169",
+          "#7d838c",
+          "#a1a5ae",
+          "#c5c9d1",
+          "#ebeff5"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(85.3% 0.010 125.7)",
+        "tonalRamp": [
+          "#0b0c09",
+          "#242622",
+          "#41433e",
+          "#60625d",
+          "#81837d",
+          "#a4a6a0",
+          "#c8cac5",
+          "#edefeb"
+        ]
+      },
+      "cyan": {
+        "role": "secondary",
+        "displayName": "Process Cyan",
+        "canonical": "oklch(62.5% 0.130 233.5)",
+        "tonalRamp": [
+          "#000d20",
+          "#002a45",
+          "#00496d",
+          "#006a97",
+          "#008ec3",
+          "#54b0e0",
+          "#89d4fd",
+          "#bbf8ff"
+        ]
+      },
+      "cyan-ink": {
+        "role": "secondary",
+        "displayName": "Cyan Ink",
+        "canonical": "oklch(49.4% 0.102 233.4)",
+        "tonalRamp": [
+          "#000d1c",
+          "#00293e",
+          "#054864",
+          "#1e698c",
+          "#388cb5",
+          "#6aafd4",
+          "#99d2f2",
+          "#c7f6ff"
+        ]
+      },
+      "magenta": {
+        "role": "primary",
+        "displayName": "Process Magenta",
+        "canonical": "oklch(56.7% 0.229 0.8)",
+        "tonalRamp": [
+          "#280009",
+          "#530021",
+          "#81003d",
+          "#b2005b",
+          "#e4257b",
+          "#ff659e",
+          "#ff97c3",
+          "#ffc7e9"
+        ]
+      },
+      "magenta-ink": {
+        "role": "primary",
+        "displayName": "Magenta Ink",
+        "canonical": "oklch(50.6% 0.205 0.6)",
+        "tonalRamp": [
+          "#260009",
+          "#4f0022",
+          "#7b023e",
+          "#ab1e5c",
+          "#db3a7c",
+          "#fa6f9f",
+          "#ff9ec4",
+          "#ffccea"
+        ]
+      },
+      "yellow": {
+        "role": "tertiary",
+        "displayName": "Process Yellow",
+        "canonical": "oklch(83.9% 0.172 92.1)",
+        "tonalRamp": [
+          "#170700",
+          "#372000",
+          "#5a3d00",
+          "#805b00",
+          "#a77c00",
+          "#c6a102",
+          "#e6c763",
+          "#ffed9e"
+        ]
+      },
+      "yellow-ink": {
+        "role": "tertiary",
+        "displayName": "Yellow Ink",
+        "canonical": "oklch(49.9% 0.102 89.3)",
+        "tonalRamp": [
+          "#130900",
+          "#312300",
+          "#523f03",
+          "#755e1a",
+          "#9a7f32",
+          "#bba363",
+          "#dcc792",
+          "#ffedc1"
+        ]
+      },
+      "on-magenta": {
+        "role": "neutral",
+        "displayName": "White on Magenta",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "red": {
+        "role": "data",
+        "displayName": "Overprint Red",
+        "canonical": "oklch(59.1% 0.212 28.0)",
+        "tonalRamp": [
+          "#290000",
+          "#530000",
+          "#820003",
+          "#b31b19",
+          "#e53830",
+          "#ff7061",
+          "#ff9f90",
+          "#ffcebf"
+        ]
+      },
+      "green": {
+        "role": "data",
+        "displayName": "Overprint Green",
+        "canonical": "oklch(60.7% 0.150 148.6)",
+        "tonalRamp": [
+          "#001200",
+          "#003006",
+          "#00511c",
+          "#157533",
+          "#309a4c",
+          "#67bb77",
+          "#97dda2",
+          "#c6ffce"
+        ]
+      },
+      "violet": {
+        "role": "data",
+        "displayName": "Overprint Violet",
+        "canonical": "oklch(45.8% 0.158 292.4)",
+        "tonalRamp": [
+          "#0e0227",
+          "#28174f",
+          "#45327a",
+          "#654ea8",
+          "#876dd7",
+          "#a894f2",
+          "#cbbbff",
+          "#f0e4ff"
+        ]
+      },
+      "plate-paper": {
+        "role": "neutral",
+        "displayName": "Plate Room",
+        "canonical": "oklch(18.7% 0.008 274.5)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#242528",
+          "#414245",
+          "#606165",
+          "#818287",
+          "#a3a5aa",
+          "#c8c9cd",
+          "#edeef2"
+        ]
+      },
+      "plate-paper-2": {
+        "role": "neutral",
+        "displayName": "Plate Room Shade",
+        "canonical": "oklch(23.1% 0.010 268.2)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242528",
+          "#404246",
+          "#5f6166",
+          "#808289",
+          "#a3a5ab",
+          "#c7c9ce",
+          "#edeef3"
+        ]
+      },
+      "plate-paper-3": {
+        "role": "neutral",
+        "displayName": "Plate Room Deep",
+        "canonical": "oklch(28.1% 0.014 267.1)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232529",
+          "#3f4248",
+          "#5e6168",
+          "#7f828b",
+          "#a2a5ad",
+          "#c6c9d0",
+          "#eceef4"
+        ]
+      },
+      "plate-ink": {
+        "role": "neutral",
+        "displayName": "Plate Ink",
+        "canonical": "oklch(93.4% 0.003 264.5)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a4a5a7",
+          "#c8c9ca",
+          "#eeeef0"
+        ]
+      },
+      "plate-ink-2": {
+        "role": "neutral",
+        "displayName": "Plate Ink 70",
+        "canonical": "oklch(74.7% 0.014 266.7)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232529",
+          "#3f4248",
+          "#5e6168",
+          "#7f828b",
+          "#a2a5ad",
+          "#c6c9d0",
+          "#eceef4"
+        ]
+      },
+      "plate-ink-3": {
+        "role": "neutral",
+        "displayName": "Plate Ink 55",
+        "canonical": "oklch(63.6% 0.016 264.5)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252a",
+          "#3f4249",
+          "#5d6169",
+          "#7e828c",
+          "#a1a5ae",
+          "#c5c9d1",
+          "#ebeef5"
+        ]
+      },
+      "plate-rule": {
+        "role": "neutral",
+        "displayName": "Plate Hairline",
+        "canonical": "oklch(32.5% 0.015 269.2)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252a",
+          "#3f4248",
+          "#5e6169",
+          "#7f828b",
+          "#a2a5ad",
+          "#c6c9d0",
+          "#eceef5"
+        ]
+      },
+      "plate-cyan": {
+        "role": "secondary",
+        "displayName": "Plate Cyan",
+        "canonical": "oklch(72.3% 0.130 228.9)",
+        "tonalRamp": [
+          "#000e1f",
+          "#002b43",
+          "#004a6a",
+          "#006c94",
+          "#008fbf",
+          "#4cb2dd",
+          "#85d5fa",
+          "#b8f9ff"
+        ]
+      },
+      "plate-cyan-ink": {
+        "role": "secondary",
+        "displayName": "Plate Cyan Ink",
+        "canonical": "oklch(78.0% 0.112 225.8)",
+        "tonalRamp": [
+          "#000e1c",
+          "#002b3e",
+          "#004a63",
+          "#006c8c",
+          "#158fb5",
+          "#5bb2d3",
+          "#8ed5f2",
+          "#bff9ff"
+        ]
+      },
+      "plate-magenta-ink": {
+        "role": "primary",
+        "displayName": "Plate Magenta Ink",
+        "canonical": "oklch(73.3% 0.188 354.3)",
+        "tonalRamp": [
+          "#23000d",
+          "#4a0028",
+          "#751247",
+          "#a32b67",
+          "#d24589",
+          "#f075ab",
+          "#ffa2cf",
+          "#ffd0f3"
+        ]
+      },
+      "plate-yellow": {
+        "role": "tertiary",
+        "displayName": "Plate Yellow",
+        "canonical": "oklch(87.8% 0.169 91.9)",
+        "tonalRamp": [
+          "#170700",
+          "#372000",
+          "#5a3d00",
+          "#805b00",
+          "#a77c00",
+          "#c6a10f",
+          "#e6c765",
+          "#ffeda0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title (h1), one per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles on a 2px key rule."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Stat-tile values in the figures strip."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3, team and group names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and table cells; 14px root."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Secondary lines, chart names and values."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Source lines, hints, colophon, tooltips."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Condensed caps: table heads, figure labels, group heads."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Action tags only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "outline-key",
+        "value": "inset 0 0 0 1.5px var(--ink)",
+        "purpose": "Printed outline of a default tag; not elevation."
+      },
+      {
+        "name": "outline-hairline",
+        "value": "inset 0 0 0 1px var(--rule)",
+        "purpose": "Empty step-wedge cells and quiet tags."
+      },
+      {
+        "name": "outline-missing",
+        "value": "inset 0 0 0 1px var(--ink-3)",
+        "purpose": "Unprinted colour-bar patch for a missing member."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "120ms ease-out",
+        "purpose": "Background/colour change on buttons and chart bars."
+      },
+      {
+        "name": "ink-in",
+        "value": "160ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Colour-bar patches ink in once on first render (opacity 0.35 and scaleX 0.4 to rest)."
+      },
+      {
+        "name": "reduced",
+        "value": "1ms",
+        "purpose": "prefers-reduced-motion collapses every animation and transition."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "masthead-two-row",
+        "value": "1000px"
+      },
+      {
+        "name": "figures-three",
+        "value": "1100px"
+      },
+      {
+        "name": "labels-hidden",
+        "value": "1360px"
+      },
+      {
+        "name": "content-max",
+        "value": "1440px"
+      }
+    ],
+    "themes": {
+      "light": "newsprint (default)",
+      "dark": "plate-room via prefers-color-scheme: dark unless data-theme='light'; forced by data-theme='dark'",
+      "toggle": "src/app/core/theme.ts cycles auto, light, dark and stores msf.theme"
+    }
+  },
+  "components": [
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Key-ink outline button for ordinary commands; hover fills newsprint shade.",
+      "html": "<button class=\"ds-btn\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5\"/></svg>Aggiorna</button>",
+      "css": ".ds-btn{font-family:Archivo,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:5px 12px;border:1px solid var(--ink,#16181d);border-radius:var(--radius,3px);background:transparent;color:var(--ink,#16181d);font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;transition:background-color 120ms ease-out,color 120ms ease-out}.ds-btn:hover{background:var(--paper-2,#e9ebe6)}.ds-btn:focus-visible{outline:2px solid var(--magenta,#d6006f);outline-offset:2px}.ds-btn:active{background:var(--ink,#16181d);color:var(--on-ink,#f3f4f1)}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid magenta: the one action to take in a region.",
+      "html": "<button class=\"ds-btn-primary\">Accedi con account Scopely</button>",
+      "css": ".ds-btn-primary{font-family:Archivo,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:5px 12px;border:1px solid var(--magenta,#d6006f);border-radius:var(--radius,3px);background:var(--magenta,#d6006f);color:#fff;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;transition:background-color 120ms ease-out}.ds-btn-primary:hover{background:var(--magenta-ink,#b8005f)}.ds-btn-primary:focus-visible{outline:2px solid var(--magenta,#d6006f);outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "button-pressed",
+      "description": "Joined key-ink buttons; the pressed choice is inked solid.",
+      "html": "<div class=\"ds-seg\" role=\"group\"><button aria-pressed=\"true\">IT</button><button aria-pressed=\"false\">EN</button></div>",
+      "css": ".ds-seg{display:flex}.ds-seg button{font-family:Archivo,system-ui,sans-serif;min-height:32px;min-width:34px;padding:5px 8px;border:1px solid var(--ink,#16181d);background:transparent;color:var(--ink,#16181d);font-size:14px;font-weight:600;cursor:pointer;border-radius:0}.ds-seg button:first-child{border-radius:3px 0 0 3px}.ds-seg button:last-child{margin-left:-1px;border-radius:0 3px 3px 0}.ds-seg button:hover{background:var(--paper-2,#e9ebe6)}.ds-seg button[aria-pressed=true]{background:var(--ink,#16181d);color:var(--on-ink,#f3f4f1)}.ds-seg button:focus-visible{outline:2px solid var(--magenta,#d6006f);outline-offset:2px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Paper field with an ink-3 border and a magenta caret.",
+      "html": "<input class=\"ds-input\" placeholder=\"Cerca personaggio\">",
+      "css": ".ds-input{font-family:Archivo,system-ui,sans-serif;min-height:32px;padding:5px 10px;border:1px solid var(--ink-3,#666b74);border-radius:3px;background:var(--paper,#f3f4f1);color:var(--ink,#16181d);font-size:14px;caret-color:var(--magenta,#d6006f)}.ds-input::placeholder{color:var(--ink-3,#666b74)}.ds-input:hover{border-color:var(--ink,#16181d)}.ds-input:focus-visible{outline:2px solid var(--magenta,#d6006f);outline-offset:2px}"
+    },
+    {
+      "name": "Section Tabs",
+      "kind": "nav",
+      "refersTo": "section-tab-active",
+      "description": "Masthead navigation over a 2px key rule; active tab underlined in magenta.",
+      "html": "<nav class=\"ds-nav\"><a class=\"active\" href=\"#\">Bacheca</a><a href=\"#\">Roster</a><a href=\"#\">Eventi</a><a href=\"#\">Squadre</a><a href=\"#\">Sviluppo</a><a href=\"#\">Grafici</a></nav>",
+      "css": ".ds-nav{font-family:Archivo,system-ui,sans-serif;display:flex;gap:2px;height:56px;border-bottom:2px solid var(--ink,#16181d);background:var(--paper,#f3f4f1)}.ds-nav a{display:flex;align-items:center;padding:0 12px;margin-bottom:-2px;border-bottom:3px solid transparent;color:var(--ink-2,#4a4f59);font-size:14px;font-weight:600;text-decoration:none}.ds-nav a:hover{color:var(--ink,#16181d)}.ds-nav a.active{color:var(--ink,#16181d);border-color:var(--magenta,#d6006f)}.ds-nav a:focus-visible{outline:2px solid var(--magenta,#d6006f);outline-offset:2px}"
+    },
+    {
+      "name": "Action Tags",
+      "kind": "chip",
+      "refersTo": "tag-act",
+      "description": "Condensed caps tags, one ink each: act, ok, time, key, quiet.",
+      "html": "<span class=\"ds-tag\" data-tone=\"act\">Promuovi ora</span> <span class=\"ds-tag\">Potenzia</span> <span class=\"ds-tag\" data-tone=\"ok\">Pronto</span> <span class=\"ds-tag\" data-tone=\"time\">Demo</span> <span class=\"ds-tag\" data-tone=\"quiet\">Info</span>",
+      "css": ".ds-tag{font-family:Archivo,system-ui,sans-serif;display:inline-block;padding:2px 6px;border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--ink,#16181d);color:var(--ink,#16181d);font-size:11px;font-stretch:75%;font-weight:800;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;white-space:nowrap}.ds-tag[data-tone=act]{background:var(--magenta,#d6006f);box-shadow:none;color:#fff}.ds-tag[data-tone=ok]{background:var(--cyan,#0093c9);box-shadow:none;color:#16181d}.ds-tag[data-tone=time]{background:var(--yellow,#f2c500);box-shadow:none;color:#16181d}.ds-tag[data-tone=quiet]{box-shadow:inset 0 0 0 1px var(--rule,#cdd0c9);color:var(--ink-2,#4a4f59)}"
+    },
+    {
+      "name": "Step Wedge",
+      "kind": "custom",
+      "description": "Ten-cell progress on one shared scale; inked cyan, partial last cell, unprinted outlines for the rest.",
+      "html": "<div class=\"ds-wedge\" role=\"progressbar\" aria-valuenow=\"64\" aria-valuemax=\"100\"><i style=\"--f:1\"></i><i style=\"--f:1\"></i><i style=\"--f:1\"></i><i style=\"--f:1\"></i><i style=\"--f:1\"></i><i style=\"--f:1\"></i><i style=\"--f:.4\"></i><i class=\"e\"></i><i class=\"e\"></i><i class=\"e\"></i></div>",
+      "css": ".ds-wedge{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:10px;width:160px}.ds-wedge i{position:relative;background:color-mix(in srgb,var(--cyan,#0093c9) 18%,var(--paper,#f3f4f1))}.ds-wedge i::after{content:'';position:absolute;inset:0 auto 0 0;width:calc(var(--f,0)*100%);background:var(--cyan,#0093c9)}.ds-wedge i.e{background:none;box-shadow:inset 0 0 0 1px var(--rule,#cdd0c9)}"
+    },
+    {
+      "name": "Team Colour Bar",
+      "kind": "custom",
+      "description": "One patch per member: cyan density = readiness, solid when done, unprinted outline when missing.",
+      "html": "<div class=\"ds-cbar\" role=\"list\"><i role=\"listitem\" style=\"--d:100\"></i><i role=\"listitem\" style=\"--d:70\"></i><i role=\"listitem\" style=\"--d:46\"></i><i role=\"listitem\" style=\"--d:28\"></i><i role=\"listitem\" class=\"m\"></i></div>",
+      "css": ".ds-cbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;height:24px;width:320px}.ds-cbar i{background:color-mix(in srgb,var(--cyan,#0093c9) calc(var(--d)*1%),var(--paper,#f3f4f1));transform-origin:left;animation:ds-ink 160ms cubic-bezier(.16,1,.3,1)}.ds-cbar i.m{background:none;box-shadow:inset 0 0 0 1px var(--ink-3,#666b74);animation:none}@keyframes ds-ink{from{opacity:.35;transform:scaleX(.4)}}@media (prefers-reduced-motion:reduce){.ds-cbar i{animation:none}}"
+    },
+    {
+      "name": "Figures Strip",
+      "kind": "card",
+      "refersTo": "stat-tile",
+      "description": "Stat tiles in a ruled grid: key rule on top, hairlines between.",
+      "html": "<div class=\"ds-figs\"><div><span class=\"l\">TCP</span><span class=\"v\">8,73 Mln</span><span class=\"h\">Total collection power</span></div><div><span class=\"l\">Personaggi</span><span class=\"v\">31 / 38</span><span class=\"h\">12 al massimo delle stelle</span></div><div><span class=\"l\">Arena</span><span class=\"v\">#52</span><span class=\"h\">Migliore: #14</span></div></div>",
+      "css": ".ds-figs{font-family:Archivo,system-ui,sans-serif;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink,#16181d);border-bottom:1px solid var(--rule,#cdd0c9);color:var(--ink,#16181d);font-variant-numeric:tabular-nums}.ds-figs>div{display:flex;flex-direction:column;gap:2px;padding:10px 14px 12px;border-left:1px solid var(--rule,#cdd0c9)}.ds-figs>div:first-child{border-left:0;padding-left:0}.ds-figs .l{font-size:11px;font-stretch:75%;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2,#4a4f59)}.ds-figs .v{font-size:26px;font-stretch:90%;font-weight:700;letter-spacing:-.01em;line-height:1.15}.ds-figs .h{font-size:12px;color:var(--ink-2,#4a4f59)}"
+    },
+    {
+      "name": "Ruled Table",
+      "kind": "custom",
+      "refersTo": "table-head",
+      "description": "Condensed caps heads over a key rule, hairline rows, tabular figures.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>#</th><th>Personaggio</th><th>Shard</th></tr></thead><tbody><tr><td>1</td><td>Blade</td><td>65/50</td></tr><tr><td>2</td><td>Blue Marvel</td><td>70/50</td></tr></tbody></table>",
+      "css": ".ds-table{font-family:Archivo,system-ui,sans-serif;width:100%;border-collapse:collapse;font-size:14px;color:var(--ink,#16181d);font-variant-numeric:tabular-nums}.ds-table th{padding:8px 10px 6px;border-bottom:1px solid var(--ink,#16181d);font-size:11px;font-stretch:75%;font-weight:700;letter-spacing:.06em;text-align:left;text-transform:uppercase;color:var(--ink-2,#4a4f59)}.ds-table td{padding:8px 10px;border-bottom:1px solid var(--rule,#cdd0c9)}.ds-table tbody tr:hover td{background:var(--paper-2,#e9ebe6)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Press Proof",
+    "overview": "Every character and team is proofed like a comic page on press. The page is newsprint stock; key ink sets the text and the rules; the three process inks are not decoration but data roles, so a reader can tell what a mark means from its colour alone. Cyan is what the player owns, what has progressed, what is ready. Magenta is the one action to take. Yellow is time: events, deadlines, the demo, anything that needs attention. Nothing is guessed: a missing character prints as bare paper inside an outline, never as a dimmed guess.\n\nThe surface is dense and ruled, a proof sheet rather than a dashboard of cards. Regions are divided by a 2px key rule on top and hairlines between rows; there are no boxes, no drop shadows, no gradients and no glow. Archivo's width axis does the typographic work: condensed caps for labels and heads, normal width for running text, tabular figures everywhere so columns never move. By day the stock is cool newsprint; by night it is the plate room, near-black with the same inks brightened for legibility. The theme follows the system preference unless the player pins it from the masthead.\n\nThe system refuses the dark-navy gamer dashboard with a red accent and cards everywhere. Game terms stay in English; the interface speaks Italian and English through the same layout, so no label may depend on a fixed text length.",
+    "keyCharacteristics": [
+      "Four process inks as data roles: cyan owned/progress, magenta action, yellow time/demo, key ink text and rules.",
+      "Ruled proof sheet: 2px key rules head sections, 1px key rule tops blocks, hairlines divide rows.",
+      "Archivo variable (wdth 62–125): condensed caps labels, normal-width text, tabular figures throughout.",
+      "Two signature instruments: the ten-cell step wedge (progress) and the five-patch team colour bar (readiness).",
+      "Unprinted outlines for missing or empty, never greyed fills.",
+      "Flat: depth comes from ink density and rules, never from shadow."
+    ],
+    "rules": [
+      {
+        "name": "The Ink Means Something Rule",
+        "body": "Every use of cyan, magenta or yellow carries its data role. If a mark is not owned/progress, action, or time, it is key ink or paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Action Rule",
+        "body": "Magenta marks the action to take. A screen shows magenta on the primary button, on action tags and on the active tab, not on headings, borders or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Solid Ink Takes Dark Type Rule",
+        "body": "Text on solid cyan or yellow is the light-theme ink (#16181d) in both themes; text on solid magenta is white in both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Columns Never Move Rule",
+        "body": "Tabular figures are on globally (`font-variant-numeric: tabular-nums`). A change restyles a row; it never reflows the grid.",
+        "section": "typography"
+      },
+      {
+        "name": "The Width Is the Voice Rule",
+        "body": "Hierarchy comes from Archivo's width and weight, not from new families or a size ladder. Labels go condensed and small; never set long text condensed.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Scale Rule",
+        "body": "Every comparison on a page shares one scale: all step wedges on a page measure the same quantity, all bars in a chart share one baseline. Rows with no shared measure carry no wedge (the dashboard \"today\" rows mix shard counts with level and gear upgrades, so they show none).",
+        "section": "layout"
+      },
+      {
+        "name": "The Ink, Not Air Rule",
+        "body": "Nothing lifts off the page. If a region needs separation, give it a rule; if a mark needs emphasis, give it ink.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** give every ink a data role: cyan for owned/progress/ready, magenta for the action, yellow for time and attention, key ink for text and rules.",
+      "**Do** head sections with a 2px key rule and top blocks with a 1px key rule; divide rows with hairlines.",
+      "**Do** use the ten-cell step wedge for progress, with one shared scale per page; leave rows without a shared measure unwedged.",
+      "**Do** print missing or empty as an unprinted outline (ink-3 or hairline ring) with no fill.",
+      "**Do** set labels and table heads in Archivo condensed caps (0.79rem, 75% width, 0.06em) and keep tabular figures on.",
+      "**Do** keep charts single-series cyan, with a tooltip and a table view.",
+      "**Do** use the authored line icons (24×24, 1.8 stroke) with a visible or accessible label.",
+      "**Do** honour both themes: test every new surface on newsprint and in the plate room."
+    ],
+    "donts": [
+      "**Don't** use drop shadows, gradients or glows; inset outlines are the only box-shadow.",
+      "**Don't** wrap content in filled or bordered cards; a block is a rule on top.",
+      "**Don't** use magenta, cyan or yellow decoratively or for headings.",
+      "**Don't** use red, green, violet or the origin colours for interface state; they belong to game data.",
+      "**Don't** let a change reflow a table: restyle the row, keep columns fixed.",
+      "**Don't** label a value twice (a figure's label plus a unit word repeating it).",
+      "**Don't** introduce a second typeface; vary Archivo's width and weight instead."
+    ]
+  }
+}

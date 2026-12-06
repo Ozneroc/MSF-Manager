@@ -20,6 +20,7 @@ import { AbilityOrderPanel } from './ability-order-panel/ability-order-panel';
 import { CapabilitiesPanel } from './capabilities-panel/capabilities-panel';
 import { IsoPanel } from './iso-panel/iso-panel';
 import { PotentialPanel } from './potential-panel/potential-panel';
+import { TPipe } from '../../core/i18n/t.pipe';
 
 /** ISO-8 and ability-order checks look at the strongest characters only. */
 const TOP = 30;
@@ -28,7 +29,7 @@ const ORDERS_SHOWN = 10;
 /** Roster-wide analyses of the strongest characters: potential, mechanics, ISO-8, abilities. */
 @Component({
   selector: 'app-analysis',
-  imports: [PotentialPanel, CapabilitiesPanel, IsoPanel, AbilityOrderPanel],
+  imports: [TPipe, PotentialPanel, CapabilitiesPanel, IsoPanel, AbilityOrderPanel],
   templateUrl: './analysis.html',
   styleUrl: './analysis.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,21 +1,24 @@
 <header class="page-header">
   <div>
-    <h1>Drużyny z mety</h1>
+    <h1>{{ 'Team dalla meta' | t }}</h1>
     <p>
       @if (source() === 'known') {
-        Drużyny polecane obecnie przez poradniki społeczności, porównane z Twoim rosterem.
+        {{
+          'Team consigliati attualmente dalle guide della community, confrontati con il tuo roster.'
+            | t
+        }}
       } @else {
-        Najczęściej ustawiane składy wśród graczy, dopasowane do Twojego rosteru.
+        {{ 'Le squadre più schierate dai giocatori, adattate al tuo roster.' | t }}
       }
-      Pomijam drużyny, w których brakuje Ci więcej niż {{ maxMissing }} postaci.
+      {{ 'Escludo i team a cui ti mancano più di {n} personaggi.' | t: { n: maxMissing } }}
     </p>
   </div>
 </header>
 
-<nav class="tabs" aria-label="Tryb gry">
+<nav class="segmented" [attr.aria-label]="'Modalità di gioco' | t">
   @for (t of tabs; track t.id) {
-    <button type="button" [class.active]="tab() === t.id" (click)="select(t.id)">
-      {{ t.label }}
+    <button type="button" [attr.aria-pressed]="tab() === t.id" (click)="select(t.id)">
+      {{ t.label | t }}
     </button>
   }
 </nav>
@@ -26,7 +29,9 @@
       <header class="team-head">
         <h3 class="team-name">{{ fit.team.name }}</h3>
         @if (fit.team.source) {
-          <a class="source" [href]="fit.team.source" target="_blank" rel="noopener">źródło ↗</a>
+          <a class="source" [href]="fit.team.source" target="_blank" rel="noopener">{{
+            'fonte ↗' | t
+          }}</a>
         }
       </header>
     }
@@ -49,13 +54,15 @@
             <span class="muted tiny">
               {{ m.entry.power | compactNumber }}
               @if (isDone(fit.team.key, m.id)) {
-                <span class="ok" title="Optymalnie rozwinięta — można przestać farmić">✓</span>
+                <span class="ok" [title]="'Sviluppato al meglio — puoi smettere di farmarlo' | t"
+                  ><app-icon name="check"
+                /></span>
               }
             </span>
           } @else if (m.unknown) {
-            <span class="tiny muted">❓ nierozpoznana</span>
+            <span class="tiny muted"><app-icon name="help" />{{ 'non riconosciuto' | t }}</span>
           } @else {
-            <span class="tiny lock">🔒 brak</span>
+            <span class="tiny lock">{{ 'manca' | t }}</span>
           }
         </a>
       }
@@ -64,37 +71,36 @@
     <div class="meta">
       @if (source() === 'api') {
         <div class="row">
-          <span class="muted">Popularność</span>
+          <span class="muted">{{ 'Popolarità' | t }}</span>
           <span>{{ fit.team.popularity | compactNumber }}</span>
         </div>
         <app-progress-bar [value]="fit.team.share" [max]="1" />
       }
       @if (powerOf(fit.team.key); as p) {
         <div class="row">
-          <span class="muted">Moc</span>
+          <span class="muted">{{ 'Potenza' | t }}</span>
           <span>
             <strong>{{ p.current | compactNumber }}</strong>
-            <span class="muted"> / docelowo {{ p.target | compactNumber }}</span>
+            <span class="muted"> / {{ 'obiettivo' | t }} {{ p.target | compactNumber }}</span>
           </span>
         </div>
-        <app-progress-bar
-          [value]="p.current"
-          [max]="p.target"
-          style="--bar-color: var(--c-success)"
-        />
+        <app-progress-bar [value]="p.current" [max]="p.target" />
         @if (!p.complete) {
-          <span class="muted tiny">Liczę docelową moc…</span>
+          <span class="muted tiny">{{ 'Calcolo la potenza obiettivo…' | t }}</span>
         } @else if (p.optimal && !fit.missing.length) {
           <span class="tiny ok done-note">
-            ✓ Drużyna optymalnie rozwinięta — możesz przestać ją farmić
+            {{ 'Team sviluppato al meglio — puoi smettere di farmarlo' | t }}
             @if (p.missing > 0) {
-              <span class="muted">(do pełnego maksimum {{ p.missing | compactNumber }})</span>
+              <span class="muted"
+                >({{ 'al massimo pieno mancano' | t }} {{ p.missing | compactNumber }})</span
+              >
             }
           </span>
         } @else {
           <span class="tiny">
-            Do optimum brakuje <strong class="gap">{{ p.toOptimal | compactNumber }}</strong> mocy
-            <span class="muted">· do maksimum {{ p.missing | compactNumber }}</span>
+            {{ "All'ottimo mancano" | t }}
+            <strong class="gap">{{ p.toOptimal | compactNumber }}</strong> {{ 'di potenza' | t }}
+            <span class="muted">· {{ 'al massimo' | t }} {{ p.missing | compactNumber }}</span>
           </span>
         }
       }
@@ -105,7 +111,7 @@
         <div class="todo">
           @for (row of rows; track row.member.id) {
             <div class="todo-row">
-              <span class="tag" [class]="row.kind">{{ kindLabels[row.kind] }}</span>
+              <span class="tag" [attr.data-tone]="tones[row.kind]">{{ kindLabels[row.kind] }}</span>
               <div class="grow todo-main">
                 <strong>{{ row.member.name }}</strong>
                 @if (row.power; as mp) {
@@ -113,9 +119,9 @@
                 }
               </div>
               @if (isFarmed(row.member)) {
-                <a routerLink="/farming" class="farmed">W farmieniu ✓</a>
+                <a routerLink="/farming" class="ok farmed">{{ 'Nel farming ✓' | t }}</a>
               } @else if (row.member.entry && row.kind !== 'unknown') {
-                <button type="button" (click)="farm(row.member)">Farmuj</button>
+                <button type="button" (click)="farm(row.member)">{{ 'Farma' | t }}</button>
               }
             </div>
           }
@@ -128,24 +134,28 @@
 
 @switch (status()) {
   @case ('error') {
-    <div class="card state-message">
-      <p>Nie udało się wczytać rosteru.</p>
-      <button type="button" (click)="retry()">Spróbuj ponownie</button>
+    <div class="state-message">
+      <p>{{ 'Impossibile caricare il roster.' | t }}</p>
+      <button type="button" (click)="retry()">{{ 'Riprova' | t }}</button>
     </div>
   }
   @case ('loaded') {
     @if (source() === 'known') {
-      <aside class="card fallback-note">
+      <aside class="fallback-note">
         <p>
-          <strong>Lista z poradników ({{ knownAsOf }}).</strong> Analiza drużyn z MSF API jest
-          niedostępna ({{ state().apiError }}), więc pokazuję drużyny polecane przez poradniki
-          społeczności (głównie marvel.church). To nie są dane na żywo — meta się zmienia.
+          <strong>{{ 'Lista dalle guide ({d}).' | t: { d: asOfLabel(knownAsOf) } }}</strong>
+          {{
+            "L'analisi dei team da MSF API non è disponibile ({error}), quindi mostro i team consigliati dalle guide della community (soprattutto marvel.church). Non sono dati in tempo reale — la meta cambia."
+              | t: { error: (state().apiError | t) }
+          }}
         </p>
-        <button type="button" (click)="retry()">Sprawdź API ponownie</button>
+        <button type="button" (click)="retry()">{{ "Ricontrolla l'API" | t }}</button>
       </aside>
     }
     @if (eventTab()) {
-      <h2 class="section-title">Eventy i ich wymagania ({{ eventPlans().length }})</h2>
+      <h2 class="section-title">
+        {{ 'Eventi e relativi requisiti' | t }} ({{ eventPlans().length }})
+      </h2>
       <div class="events">
         @for (ep of eventPlans(); track ep.event.id) {
           <article class="card event-plan" [class.upcoming]="!ep.active">
@@ -155,20 +165,24 @@
                 <span class="muted tiny">
                   {{
                     ep.active
-                      ? 'Trwa · koniec za ' + timeLeft(ep.event.endTime)
-                      : 'Start za ' + timeLeft(ep.event.startTime)
+                      ? ('In corso · finisce tra {t}' | t: { t: timeLeft(ep.event.endTime) })
+                      : ('Inizia tra {t}' | t: { t: timeLeft(ep.event.startTime) })
                   }}
                 </span>
               </div>
-              <span class="chip">{{ ep.plan.qualifying }} postaci spełnia</span>
+              <span class="chip">{{ '{n} personaggi idonei' | t: { n: ep.plan.qualifying } }}</span>
             </header>
-            <p class="req"><span class="muted">Wymagania:</span> {{ ep.requirements }}</p>
+            <p class="req">
+              <span class="muted">{{ 'Requisiti:' | t }}</span> {{ ep.requirements }}
+            </p>
 
             @for (squad of ep.plan.squads; track $index) {
               <div class="squad">
                 <div class="row">
                   <span class="muted">{{
-                    ep.plan.squads.length > 1 ? 'Drużyna ' + ($index + 1) : 'Najlepszy skład'
+                    ep.plan.squads.length > 1
+                      ? ('Team {n}' | t: { n: $index + 1 })
+                      : ('Squadra migliore' | t)
                   }}</span>
                   <strong>{{ squad.power | compactNumber }}</strong>
                 </div>
@@ -187,12 +201,16 @@
                 </div>
               </div>
             } @empty {
-              <p class="muted tiny">Nie masz jeszcze pełnego składu spełniającego wymagania.</p>
+              <p class="muted tiny">
+                {{ 'Non hai ancora una squadra completa che soddisfi i requisiti.' | t }}
+              </p>
             }
 
             @if (ep.plan.nearMisses.length) {
               <div class="todo">
-                <span class="muted tiny">Pasują do eventu, ale nie spełniają wymagań:</span>
+                <span class="muted tiny">{{
+                  "Adatti all'evento, ma non soddisfano i requisiti:" | t
+                }}</span>
                 @for (nm of ep.plan.nearMisses.slice(0, 6); track nm.entry.id) {
                   <div class="todo-row">
                     <div class="grow todo-main">
@@ -200,10 +218,10 @@
                       <span class="muted tiny">{{ nm.shortfalls.join(' · ') }}</span>
                     </div>
                     @if (isGoal(nm.entry)) {
-                      <a routerLink="/farming" class="farmed">W farmieniu ✓</a>
+                      <a routerLink="/farming" class="ok farmed">{{ 'Nel farming ✓' | t }}</a>
                     } @else if (canFarmFor(nm.entry, nm.minYellow)) {
                       <button type="button" (click)="farmFor(nm.entry, nm.minYellow)">
-                        Farmuj
+                        {{ 'Farma' | t }}
                       </button>
                     }
                   </div>
@@ -213,50 +231,56 @@
           </article>
         } @empty {
           <p class="muted">
-            Brak trwających ani zapowiedzianych eventów tego typu — sprawdź później.
+            {{ 'Nessun evento di questo tipo in corso o annunciato — ricontrolla più tardi.' | t }}
           </p>
         }
       </div>
     }
 
     @if (showTeamLists()) {
-      <h2 class="section-title">Masz cały skład ({{ fits().ready.length }})</h2>
+      <h2 class="section-title">{{ 'Squadra completa' | t }} ({{ fits().ready.length }})</h2>
       <div class="grid">
         @for (fit of fits().ready; track fit.team.key) {
           <ng-container *ngTemplateOutlet="teamCard; context: { $implicit: fit }" />
         } @empty {
-          <p class="muted">Nie masz jeszcze kompletu żadnej z tych drużyn w tym trybie.</p>
+          <p class="muted">
+            {{ 'Non hai ancora completo nessuno di questi team in questa modalità.' | t }}
+          </p>
         }
       </div>
 
-      <h2 class="section-title">Brakuje 1–{{ maxMissing }} postaci ({{ fits().almost.length }})</h2>
+      <h2 class="section-title">
+        {{ 'Mancano 1–{n} personaggi' | t: { n: maxMissing } }} ({{ fits().almost.length }})
+      </h2>
       <div class="grid">
         @for (fit of fits().almost; track fit.team.key) {
           <ng-container *ngTemplateOutlet="teamCard; context: { $implicit: fit }" />
         } @empty {
-          <p class="muted">Brak drużyn bliskich skompletowania.</p>
+          <p class="muted">{{ 'Nessun team vicino al completamento.' | t }}</p>
         }
       </div>
 
       @if (fits().hidden) {
         <p class="muted note">
-          Pominięte drużyny, w których brakuje Ci więcej postaci: {{ fits().hidden }}.
+          {{ 'Team esclusi perché ti mancano più personaggi:' | t }} {{ fits().hidden }}.
         </p>
       }
       @if (fits().unmatched.length) {
         <p class="muted note">
-          Nie udało się zbudować z danych gry: {{ fits().unmatched.join(', ') }}.
+          {{ 'Impossibile costruire dai dati di gioco:' | t }} {{ fits().unmatched.join(', ') }}.
         </p>
       }
     }
     @if (fits().unrecognized.length) {
       <p class="muted note">
-        Postacie z listy, których nazw nie znalazłem w danych gry (do poprawy w
+        {{
+          'Personaggi in lista i cui nomi non ho trovato nei dati di gioco (da correggere in' | t
+        }}
         <code>known-meta.ts</code>): {{ fits().unrecognized.join(', ') }}.
       </p>
     }
   }
   @default {
-    <p class="state-message">Wczytywanie…</p>
+    <p class="state-message">{{ 'Caricamento…' | t }}</p>
   }
 }

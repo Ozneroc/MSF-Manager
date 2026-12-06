@@ -1,3 +1,4 @@
+import { t } from '../../../../core/i18n/i18n';
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { PUNCH_LABELS, Punch } from '../../../../core/data/war-meta';
 import { RosterStore } from '../../../../core/state/roster.store';
@@ -7,11 +8,12 @@ import { DefenseAnswer, TeamFit } from '../../../../core/state/war-plan';
 import { CompactNumberPipe } from '../../../../shared/pipes/compact-number.pipe';
 import { SquadCard } from '../../squad-card/squad-card';
 import { VERDICT_LABELS, substituteReasons } from '../war-labels';
+import { TPipe } from '../../../../core/i18n/t.pipe';
 
 /** For each defense to expect: who to hit first and the counters, the player's best first. */
 @Component({
   selector: 'app-war-counters',
-  imports: [CompactNumberPipe, SquadCard],
+  imports: [TPipe, CompactNumberPipe, SquadCard],
   templateUrl: './war-counters.html',
   styleUrl: './war-counters.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,19 +27,23 @@ export class WarCounters {
   protected readonly verdicts = VERDICT_LABELS;
 
   protected punchTitle(punch: Punch): string {
-    return PUNCH_LABELS[punch];
+    return t(PUNCH_LABELS[punch]);
   }
 
   protected lineup(fit: TeamFit) {
     return arrange(fit.option, this.squads.synergy());
   }
 
-  /** "zamiast Oath: Blade (ta sama rola…)" for each swap. */
+  /** "al posto di Oath: Blade (stesso ruolo…)" for each swap. */
   protected swaps(fit: TeamFit): string {
     const nameOf = (id: string) => this.roster.entry(id)?.name ?? id;
     return fit.swaps
-      .map(
-        (s) => `zamiast ${s.slot.label}: ${s.by.entry.name} (${substituteReasons(s.by, nameOf)})`,
+      .map((s) =>
+        t('al posto di {slot}: {name} ({why})', {
+          slot: s.slot.label,
+          name: s.by.entry.name,
+          why: substituteReasons(s.by, nameOf),
+        }),
       )
       .join(' · ');
   }

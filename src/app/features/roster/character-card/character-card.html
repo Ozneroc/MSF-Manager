@@ -1,33 +1,38 @@
 @let e = entry();
-<a class="card-link" [routerLink]="['/roster', e.id]" [class.locked]="!e.unlocked">
-  <div class="top">
-    <app-character-avatar [name]="e.name" [portrait]="e.portrait" [traits]="e.traits" />
-    <div class="head">
-      <span class="name">
-        {{ e.name }}
-        @if (e.favorite) {
-          <span class="fav" title="Ulubiona">♥</span>
-        }
-      </span>
-      @if (e.unlocked) {
-        <app-star-rating [yellow]="e.yellowStars" [red]="e.redStars" [diamonds]="e.diamonds" />
-      } @else {
-        <span class="muted">🔒 Zablokowana</span>
-      }
-    </div>
-  </div>
-
-  @if (e.unlocked) {
-    <div class="stats">
-      <span class="power">{{ e.power | compactNumber }}</span>
-      <span class="muted">Poz. {{ e.level }}</span>
-      <app-gear-badge [tier]="e.gearTier" />
-    </div>
-  }
-
-  <div class="traits">
-    @for (trait of e.traits; track trait.id) {
-      <span class="chip">{{ trait.name }}</span>
+<a class="row" [routerLink]="['/roster', e.id]" [class.locked]="!e.unlocked">
+  <app-character-avatar [name]="e.name" [portrait]="e.portrait" [traits]="e.traits" />
+  <span class="name">
+    {{ e.name }}
+    @if (e.favorite) {
+      <span class="fav" [title]="'Preferito' | t"><app-icon name="heart" /></span>
     }
-  </div>
+  </span>
+  @if (e.unlocked) {
+    <app-star-rating [yellow]="e.yellowStars" [red]="e.redStars" [diamonds]="e.diamonds" />
+    <span class="num lvl">{{ e.level }}</span>
+    <span><app-gear-badge [tier]="e.gearTier" /></span>
+    <span class="num power">{{ e.power | compactNumber }}</span>
+  } @else {
+    <span class="lockline"><app-icon name="lock" />{{ 'Bloccato' | t }}</span>
+  }
+  <span class="num shards" [class.ready]="next()?.ready" [attr.title]="shardTitle()">
+    @if (next(); as n) {
+      <strong>{{ n.owned }}/{{ n.needed }}</strong
+      ><span class="to">{{ n.stars }}★</span>
+    } @else {
+      <span class="muted">–</span>
+    }
+  </span>
+  <span class="source">
+    @if (source(); as s) {
+      <app-source-line [source]="s" compact />
+    } @else {
+      <span class="muted">–</span>
+    }
+  </span>
+  <span class="traits">
+    @for (trait of e.traits; track trait.id; let last = $last) {
+      {{ trait.name }}{{ last ? '' : ' · ' }}
+    }
+  </span>
 </a>

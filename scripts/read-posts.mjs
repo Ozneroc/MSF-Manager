@@ -46,9 +46,9 @@ if (mode === 'index') {
       const cut = text.indexOf('GAME TOOLS');
       if (cut > 0) text = text.slice(0, cut);
       writeFileSync(`${out}/${slug}.txt`, text);
-      console.log(`${slug}: ${text.length} znaków`);
+      console.log(`${slug}: ${text.length} caratteri`);
     } catch (e) {
-      console.log(`${slug}: błąd ${e.message.slice(0, 100)}`);
+      console.log(`${slug}: errore ${e.message.slice(0, 100)}`);
     }
     await page.waitForTimeout(PAUSE_MS);
   }

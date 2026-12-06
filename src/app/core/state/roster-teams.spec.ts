@@ -110,14 +110,14 @@ describe('rosterTeams', () => {
         modes: ['raids'],
         tier: 'B',
         members: ['H1', 'H2', 'H3', 'H4', 'H5'],
-        lineup: 'H1 w środku.',
+        lineup: 'H1 al centro.',
         source: '',
       },
     ];
     const hydra = rosterTeams({ roster, synergy, known }).teams.find((x) => x.name === 'Hydra')!;
     expect(hydra.option.tier).toBe('B');
     expect(hydra.known).toEqual([{ name: 'Hydra', tier: 'B', modes: ['raids'] }]);
-    expect(hydra.arrangement.note).toBe('Według poradnika: H1 w środku.');
+    expect(hydra.arrangement.note).toBe('Secondo la guida: H1 al centro.');
   });
 });
 
@@ -144,8 +144,8 @@ describe('arrange: positions', () => {
     const s = buildSynergy(squad, []);
     const lineup = arrange(synergySquad(squad, s), s);
     expect(lineup.members.map((m) => m.id)).toEqual(['Tank', 'Bra', 'Bla', 'Con', 'Sup']);
-    expect(lineup.note).toContain('w rogu');
-    expect(lineup.reason).toContain('wniosek z mechaniki');
+    expect(lineup.note).toContain('in un angolo');
+    expect(lineup.reason).toContain('deduzione dalle meccaniche');
   });
 
   it('ignores splash on adjacent enemies (not about the own line-up)', () => {
@@ -154,6 +154,6 @@ describe('arrange: positions', () => {
       { id: 'A', traits: [], texts: { basic: 'Attack primary and adjacent enemies.' } },
     ]);
     expect(s.positional('A')).toBe(false);
-    expect(arrange(synergySquad(squad, s), s).note).toContain('ustaw dowolnie');
+    expect(arrange(synergySquad(squad, s), s).note).toContain('disponili liberamente');
   });
 });

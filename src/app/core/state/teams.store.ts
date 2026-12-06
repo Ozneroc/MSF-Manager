@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { MsfDataSource } from '../data/msf-data-source';
+import { t } from '../i18n/i18n';
 import { LoadStatus, TeamTab } from '../models';
 import { MetaTeam, mergeOrderings } from './teams-calc';
 
@@ -42,7 +43,11 @@ export class TeamsStore {
       next: (orders) => {
         const teams = mergeOrderings(orders);
         if (teams.length) this.patch(tab, { status: 'loaded', source: 'api', teams });
-        else this.useFallback(tab, 'MSF API zwraca pustą analizę drużyn dla tego trybu');
+        else
+          this.useFallback(
+            tab,
+            "MSF API restituisce un'analisi dei team vuota per questa modalità",
+          );
       },
       error: (error: unknown) => {
         const reason = describe(error);
@@ -73,8 +78,10 @@ function describe(error: unknown): string {
     const subcode = error.error?.error?.subcode;
     const detail = subcode ? `${error.status} ${subcode}` : `HTTP ${error.status}`;
     return error.status >= 500
-      ? `serwer MSF API zwraca błąd ${detail} — problem po stronie API w wersji beta`
-      : `błąd ${detail}`;
+      ? t("il server MSF API restituisce l'errore {detail} — problema lato API (in beta)", {
+          detail,
+        })
+      : t('errore {detail}', { detail });
   }
-  return 'nieznany błąd';
+  return t('errore sconosciuto');
 }

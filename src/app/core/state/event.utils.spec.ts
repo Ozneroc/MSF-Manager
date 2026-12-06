@@ -1,4 +1,4 @@
-import { formatTimeLeft } from './event.utils';
+import { eventGroup, formatTimeLeft } from './event.utils';
 
 describe('formatTimeLeft', () => {
   const now = 1_000_000 * 1000;
@@ -13,5 +13,18 @@ describe('formatTimeLeft', () => {
 
   it('never goes negative', () => {
     expect(formatTimeLeft(0, now)).toBe('0m');
+  });
+});
+
+describe('eventGroup', () => {
+  it('puts each type in its family', () => {
+    expect(eventGroup('raidSeason')).toBe('raid');
+    expect(eventGroup('pickYourPoison')).toBe('campaign');
+    expect(eventGroup('milestone')).toBe('milestone');
+  });
+
+  it('falls back to other for passes, bonuses and info', () => {
+    expect(eventGroup('battlePass')).toBe('other');
+    expect(eventGroup('info')).toBe('other');
   });
 });

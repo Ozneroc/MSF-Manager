@@ -6,40 +6,41 @@
 }
 
 h2 {
-  margin: 0;
-  font-size: 1.1rem;
+  margin: 0 0 2px;
+  font-size: 1.15rem;
 }
 
 h3 {
-  margin: 10px 0 0;
-  font-size: 0.95rem;
+  margin: 14px 0 0;
 }
 
 ul {
-  margin: 4px 0 0;
-  padding-left: 18px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 li {
-  margin-bottom: 6px;
-  font-size: 0.85rem;
+  padding: 6px 0 7px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.93rem;
 
   a {
     margin-left: 3px;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
   }
 }
 
 .good {
-  color: var(--c-success, #3ecf8e);
+  color: var(--cyan-ink);
 }
 
 .warn {
-  color: var(--c-warning, #f0b429);
+  color: var(--yellow-ink);
 }
 
 .tiny {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.86rem;
 }

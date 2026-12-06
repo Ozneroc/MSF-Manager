@@ -2,20 +2,22 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
+import { t } from '../../core/i18n/i18n';
+import { TPipe } from '../../core/i18n/t.pipe';
 
 /** OAuth2 redirect target (`/auth/callback`): exchanges the code for tokens. */
 @Component({
   selector: 'app-auth-callback',
-  imports: [RouterLink],
+  imports: [TPipe, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="card box">
       @if (error(); as message) {
-        <h1>Logowanie nie powiodło się</h1>
-        <p class="muted">{{ message }}</p>
-        <a routerLink="/login">← Wróć do logowania</a>
+        <h1>{{ 'Accesso non riuscito' | t }}</h1>
+        <p class="muted">{{ message | t }}</p>
+        <a routerLink="/login">← {{ "Torna all'accesso" | t }}</a>
       } @else {
-        <p>Logowanie…</p>
+        <p>{{ 'Accesso in corso…' | t }}</p>
       }
     </main>
   `,
@@ -67,8 +69,8 @@ function describe(error: unknown): string {
   if (error instanceof HttpErrorResponse) {
     const detail = error.error?.error_description ?? error.error?.error;
     return detail
-      ? `Serwer logowania odrzucił żądanie: ${detail}`
-      : `Błąd połączenia z serwerem logowania (HTTP ${error.status}).`;
+      ? t('Il server di accesso ha rifiutato la richiesta: {detail}', { detail })
+      : t('Errore di connessione al server di accesso (HTTP {status}).', { status: error.status });
   }
-  return error instanceof Error ? error.message : 'Nieznany błąd.';
+  return error instanceof Error ? error.message : t('Errore sconosciuto.');
 }

@@ -5,13 +5,13 @@ import { Shell } from './layout/shell/shell';
 export const routes: Routes = [
   {
     path: 'login',
-    title: 'Logowanie · MSF Assistant',
+    title: 'Accesso · MSF Assistant',
     loadComponent: () => import('./features/login/login').then((m) => m.Login),
   },
   {
     // OAuth2 redirect registered in the MSF Developer Portal.
     path: 'auth/callback',
-    title: 'Logowanie · MSF Assistant',
+    title: 'Accesso · MSF Assistant',
     loadComponent: () =>
       import('./features/auth-callback/auth-callback').then((m) => m.AuthCallback),
   },
@@ -23,7 +23,7 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {
         path: 'dashboard',
-        title: 'Pulpit · MSF Assistant',
+        title: 'Bacheca · MSF Assistant',
         loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
       },
       {
@@ -33,82 +33,88 @@ export const routes: Routes = [
       },
       {
         path: 'roster/:id',
-        title: 'Postać · MSF Assistant',
+        title: 'Personaggio · MSF Assistant',
         loadComponent: () =>
           import('./features/character-detail/character-detail').then((m) => m.CharacterDetail),
       },
       {
         path: 'events',
-        title: 'Eventy · MSF Assistant',
+        title: 'Eventi · MSF Assistant',
         loadComponent: () => import('./features/events/events').then((m) => m.Events),
       },
       {
-        // Składy: the squad assistant, War against the roster, the roster's teams and the meta teams.
+        // Squadre: the squad assistant, War against the roster, the roster's teams and the meta teams.
         path: 'squads',
         loadComponent: () => import('./layout/section/section').then((m) => m.Section),
         data: {
           tabs: [
-            { path: '/squads', label: 'Asystent' },
-            { path: '/squads/war', label: 'Wojna' },
-            { path: '/squads/roster', label: 'Drużyny z rosteru' },
-            { path: '/squads/meta', label: 'Drużyny z mety' },
+            { path: '/squads', label: 'Assistente' },
+            { path: '/squads/war', label: 'Guerra' },
+            { path: '/squads/roster', label: 'Team dal roster' },
+            { path: '/squads/meta', label: 'Team dalla meta' },
           ],
         },
         children: [
           {
             path: '',
-            title: 'Składy · MSF Assistant',
+            title: 'Squadre · MSF Assistant',
             loadComponent: () => import('./features/squads/squads').then((m) => m.Squads),
           },
           {
             path: 'war',
-            title: 'Wojna · MSF Assistant',
+            title: 'Guerra · MSF Assistant',
             loadComponent: () => import('./features/squads/war/war').then((m) => m.War),
           },
           {
             path: 'roster',
-            title: 'Drużyny z rosteru · MSF Assistant',
+            title: 'Team dal roster · MSF Assistant',
             loadComponent: () =>
               import('./features/squads/roster-teams/roster-teams').then((m) => m.RosterTeams),
           },
           {
             path: 'meta',
-            title: 'Drużyny z mety · MSF Assistant',
+            title: 'Team dalla meta · MSF Assistant',
             loadComponent: () => import('./features/teams/teams').then((m) => m.Teams),
           },
         ],
       },
       {
-        // Rozwój: what to farm, key characters and the roster analysis.
+        // Sviluppo: what to farm, key characters and the roster analysis.
         path: 'farming',
         loadComponent: () => import('./layout/section/section').then((m) => m.Section),
         data: {
           tabs: [
-            { path: '/farming', label: 'Farmienie' },
-            { path: '/farming/key', label: 'Kluczowe postacie' },
-            { path: '/farming/analysis', label: 'Analiza' },
+            { path: '/farming', label: 'Farming' },
+            { path: '/farming/key', label: 'Personaggi chiave' },
+            { path: '/farming/analysis', label: 'Analisi' },
           ],
         },
         children: [
           {
             path: '',
-            title: 'Farmienie · MSF Assistant',
+            title: 'Farming · MSF Assistant',
             loadComponent: () => import('./features/farming/farming').then((m) => m.Farming),
           },
           {
             path: 'key',
-            title: 'Kluczowe postacie · MSF Assistant',
+            title: 'Personaggi chiave · MSF Assistant',
             loadComponent: () =>
               import('./features/key-characters/key-characters').then((m) => m.KeyCharacters),
           },
           {
             path: 'analysis',
-            title: 'Analiza · MSF Assistant',
+            title: 'Analisi · MSF Assistant',
             loadComponent: () => import('./features/analysis/analysis').then((m) => m.Analysis),
           },
         ],
       },
+      {
+        path: 'charts',
+        title: 'Grafici · MSF Assistant',
+        loadComponent: () => import('./features/charts/charts').then((m) => m.Charts),
+      },
       // Old addresses (bookmarks, earlier links).
+      { path: 'farming/charts', redirectTo: 'charts' },
       { path: 'teams', redirectTo: 'squads/meta' },
       { path: 'key-characters', redirectTo: 'farming/key' },
       { path: 'analysis', redirectTo: 'farming/analysis' },

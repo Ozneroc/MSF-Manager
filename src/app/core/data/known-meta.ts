@@ -43,7 +43,7 @@ export interface KnownTeam {
   source: string;
 }
 
-export const KNOWN_META_AS_OF = '29 listopada 2026';
+export const KNOWN_META_AS_OF = '29 novembre 2026';
 
 const CHURCH = 'https://www.marvel.church';
 const BLOG = 'https://marvelstrikeforce.com/en/updates';

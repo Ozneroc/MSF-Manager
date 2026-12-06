@@ -6,11 +6,12 @@ import { SynergyLink } from '../../../core/state/synergy';
 import { CompactNumberPipe } from '../../../shared/pipes/compact-number.pipe';
 import { CharacterAvatar } from '../../../shared/ui/character-avatar';
 import { linkText } from '../squad-labels';
+import { TPipe } from '../../../core/i18n/t.pipe';
 
 /** Strong characters without a squad: their best partners and a squad built around each. */
 @Component({
   selector: 'app-loose-characters',
-  imports: [RouterLink, CompactNumberPipe, CharacterAvatar],
+  imports: [TPipe, RouterLink, CompactNumberPipe, CharacterAvatar],
   templateUrl: './loose-characters.html',
   styleUrl: './loose-characters.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

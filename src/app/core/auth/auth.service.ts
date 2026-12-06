@@ -1,5 +1,6 @@
 import { DOCUMENT, DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
+import { t } from '../i18n/i18n';
 import {
   Observable,
   catchError,
@@ -173,7 +174,7 @@ export class AuthService {
     const pending = readJson<PendingLogin>(this.session, PENDING_KEY);
     writeJson(this.session, PENDING_KEY, null);
     if (!pending || !params.code || params.state !== pending.state) {
-      throw new Error('Nieprawidłowa sesja logowania. Spróbuj zalogować się ponownie.');
+      throw new Error(t('Sessione di accesso non valida. Prova ad accedere di nuovo.'));
     }
 
     const body = new HttpParams({
@@ -229,14 +230,20 @@ export class AuthService {
     if (!force && tokens.expiresAt - EXPIRY_SKEW_MS > Date.now()) return of(tokens.accessToken);
     if (!tokens.refreshToken) {
       this.endSession(
-        'token wygasł, a Scopely nie wydał refresh tokenu (zgoda na „offline” w logowaniu?)',
+        t(
+          "token scaduto e Scopely non ha emesso un refresh token (consenso «offline» all'accesso?)",
+        ),
       );
       return of(null);
     }
     return this.refresh(tokens.refreshToken).pipe(
       catchError((error: unknown) => {
         if (!isRejection(error)) return throwError(() => error);
-        this.endSession(`Scopely odrzucił odświeżenie sesji (${describeError(error)})`);
+        this.endSession(
+          t('Scopely ha rifiutato il rinnovo della sessione ({detail})', {
+            detail: describeError(error),
+          }),
+        );
         return of(null);
       }),
     );

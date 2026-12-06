@@ -1,11 +1,11 @@
-<section class="card ranking">
+<section class="ranking">
   <div class="ranking-head">
-    <h2>Co się najbardziej opłaca</h2>
+    <h2 class="rule-head">{{ 'Cosa conviene di più' | t }}</h2>
     <p class="muted small">
-      Przydatność w drużynach z listy (fokus ×2) × moc do zyskania ÷ koszt. Shardy są drogie, a gear
-      wyceniam według Twojego etapu: poziomy, które ma mało Twoich postaci, kosztują wielokrotnie
-      więcej. Ulepszenia celują najwyżej jeden poziom gearu ponad Twój etap. Postacie, którym na
-      Twoim etapie nic już nie brakuje, wypadają z listy.
+      {{
+        'Utilità nei team in lista (focus ×2) × potenza guadagnabile ÷ costo. Gli shard sono cari, e il gear lo valuto in base al tuo livello: i tier che pochi tuoi personaggi hanno costano molto di più. I potenziamenti puntano al massimo a un tier di gear oltre il tuo livello. I personaggi a cui al tuo livello non manca più nulla escono dalla lista.'
+          | t
+      }}
     </p>
   </div>
   @switch (store.status()) {
@@ -18,21 +18,23 @@
               [name]="rec.entry.name"
               [portrait]="rec.entry.portrait"
               [traits]="rec.entry.traits"
-              style="--avatar-size: 40px"
+              style="--avatar-size: 36px"
             />
             <div class="rank-main">
               <div class="rank-title">
                 <a [routerLink]="['/roster', rec.entry.id]">{{ rec.entry.name }}</a>
-                <span class="tag">{{ kindLabels[rec.kind] }}</span>
+                <span class="tag" [attr.data-tone]="rec.kind === 'upgrade' ? null : 'quiet'">{{
+                  kindLabels[rec.kind]
+                }}</span>
                 @if (rec.focus) {
-                  <span class="tag focus-tag">Fokus</span>
+                  <span class="tag" data-tone="key">Focus</span>
                 }
                 @if (rec.entry.unlocked) {
                   <app-star-rating
                     [yellow]="rec.entry.yellowStars"
                     [red]="rec.entry.redStars"
                     [diamonds]="rec.entry.diamonds"
-                    style="--star-size: 0.6rem"
+                    style="--star-size: 9px"
                   />
                 }
               </div>
@@ -40,7 +42,7 @@
               <span class="muted small">
                 {{ teamsOf(rec) }}
                 @if (rec.estimated) {
-                  · szacunek do czasu wczytania maks. mocy
+                  · {{ 'stima finché non si carica la potenza max' | t }}
                 }
               </span>
               @if (rec.offer) {
@@ -56,33 +58,39 @@
               <app-progress-bar
                 [value]="rec.relative"
                 [max]="1"
-                [attr.title]="'Opłacalność względem #1: ' + (rec.relative * 100).toFixed(0) + '%'"
+                [attr.title]="
+                  'Convenienza rispetto al #1: {p}%' | t: { p: (rec.relative * 100).toFixed(0) }
+                "
               />
               @if (inGoals(rec)) {
-                <span class="farmed small">W celach ✓</span>
+                <span class="ok small">{{ 'Negli obiettivi ✓' | t }}</span>
               } @else {
-                <button type="button" (click)="farmRecommended(rec)">Farmuj</button>
+                <button type="button" (click)="farmRecommended(rec)">{{ 'Farma' | t }}</button>
               }
             </div>
           </li>
         } @empty {
           <li class="muted">
-            Nic się teraz nie opłaca — postacie z drużyn z listy są optymalnie rozwinięte albo nie
-            masz jeszcze żadnej drużyny w zasięgu.
+            {{
+              'Ora non conviene nulla — i personaggi dei team in lista sono sviluppati al meglio oppure non hai ancora nessun team a portata.'
+                | t
+            }}
           </li>
         }
       </ol>
       @if (ranking().length > rankingPreview) {
         <button type="button" class="more" (click)="showAll.set(!showAll())">
-          {{ showAll() ? 'Pokaż mniej' : 'Pokaż wszystkie (' + ranking().length + ')' }}
+          {{
+            showAll() ? ('Mostra meno' | t) : ('Mostra tutti ({n})' | t: { n: ranking().length })
+          }}
         </button>
       }
     }
     @case ('error') {
-      <p class="muted">Nie udało się wczytać inwentarza.</p>
+      <p class="muted">{{ "Impossibile caricare l'inventario." | t }}</p>
     }
     @default {
-      <p class="muted">Wczytywanie…</p>
+      <p class="muted">{{ 'Caricamento…' | t }}</p>
     }
   }
 </section>

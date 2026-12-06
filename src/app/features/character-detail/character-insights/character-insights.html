@@ -1,9 +1,9 @@
 @if (mechanics().length || iso().length || order()) {
   <section class="card insights">
-    <h2>Charakterystyka</h2>
+    <h2>{{ 'Caratteristiche' | t }}</h2>
     @if (mechanics().length) {
       <p class="row">
-        <span class="muted">Mechaniki w opisach:</span>
+        <span class="muted">{{ 'Meccaniche nelle descrizioni:' | t }}</span>
         @for (m of mechanics(); track m) {
           <span class="chip">{{ m }}</span>
         }
@@ -11,7 +11,7 @@
     }
     @if (iso().length) {
       <p class="row">
-        <span class="muted">ISO-8 u graczy:</span>
+        <span class="muted">{{ 'ISO-8 tra i giocatori:' | t }}</span>
         @for (c of iso(); track c.label) {
           <span class="chip" [class.mine]="c.mine">{{ c.label }} {{ c.pct }}%</span>
         }
@@ -19,7 +19,7 @@
     }
     @if (order(); as o) {
       <p class="row">
-        <span class="muted">Kolejność umiejętności (T4 u graczy):</span>
+        <span class="muted">{{ 'Ordine abilità (T4 tra i giocatori):' | t }}</span>
         @for (s of o.steps; track s.key) {
           <span class="chip" [class.next]="s.key === o.next.key">
             {{ abilityLabels[s.key] }} {{ s.level }}/{{ s.max }} · {{ pct(s.adoption) }}%

@@ -1,83 +1,102 @@
 <header class="page-header">
   <div>
-    <h1>Asystent składów</h1>
+    <h1>{{ 'Assistente squadre' | t }}</h1>
     <p>
-      Zapisz w grze proponowany skład w podanej kolejności i kliknij „Zapisałem w grze” — jego
-      postacie znikną z kolejnych propozycji.
+      {{
+        "Salva nel gioco la squadra proposta nell'ordine indicato e clicca «Salvata nel gioco» — i suoi personaggi spariranno dalle proposte successive."
+          | t
+      }}
     </p>
   </div>
 </header>
 
-<nav class="tabs" aria-label="Tryb gry">
+<nav class="segmented" [attr.aria-label]="'Modalità di gioco' | t">
   @for (t of tabs; track t.id) {
-    <button type="button" [class.active]="tab() === t.id" (click)="select(t.id)">
+    <button type="button" [attr.aria-pressed]="tab() === t.id" (click)="select(t.id)">
       {{ t.label }}
     </button>
   }
 </nav>
 
 @if (status() === 'error') {
-  <p class="state-message">Nie udało się wczytać rosteru.</p>
+  <p class="state-message">{{ 'Impossibile caricare il roster.' | t }}</p>
 } @else if (status() !== 'loaded') {
-  <p class="state-message">Wczytuję roster…</p>
+  <p class="state-message">{{ 'Caricamento roster…' | t }}</p>
 } @else {
   <div class="toolbar small">
     <span class="muted">
-      {{ label() }}: {{ view().saved.length }} Twoich składów · {{ view().freeCount }} wolnych
-      postaci · gotowych {{ store.readiness().ready }} z {{ store.readiness().owned }}
+      {{
+        '{mode}: {saved} tue squadre · {free} personaggi liberi · pronti {ready} su {owned}'
+          | t
+            : {
+                mode: label(),
+                saved: view().saved.length,
+                free: view().freeCount,
+                ready: store.readiness().ready,
+                owned: store.readiness().owned,
+              }
+      }}
     </span>
     <span class="actions">
       <button
         type="button"
         (click)="store.reloadFromGame()"
         [disabled]="store.savedStatus() === 'loading'"
-        title="Po zapisaniu lub usunięciu składów w grze"
+        [title]="'Dopo aver salvato o eliminato squadre nel gioco' | t"
       >
-        ⟳ Składy z gry
+        <app-icon name="refresh" />{{ 'Squadre dal gioco' | t }}
       </button>
-      <button type="button" [class.active]="settingsOpen()" (click)="toggleSettings()">
-        ⚙ Ustawienia
+      <button type="button" [attr.aria-pressed]="settingsOpen()" (click)="toggleSettings()">
+        <app-icon name="settings" />{{ 'Impostazioni' | t }}
       </button>
     </span>
   </div>
 
   @if (fewReady()) {
     <p class="small few">
-      Tylko {{ store.readiness().ready }} z {{ store.readiness().owned }} Twoich postaci spełnia
-      próg gotowości ({{ store.minStars() }}★ i G{{ store.readyGear() }}+), więc gotowych składów
-      jest mało.
+      {{
+        'Solo {ready} su {owned} tuoi personaggi superano la soglia di prontezza ({stars}★ e G{gear}+), quindi le squadre pronte sono poche.'
+          | t
+            : {
+                ready: store.readiness().ready,
+                owned: store.readiness().owned,
+                stars: store.minStars(),
+                gear: store.readyGear(),
+              }
+      }}
       <button type="button" class="link-btn" (click)="lowerThreshold()">
-        Obniż próg do {{ store.minStars() - 1 }}★
+        {{ 'Abbassa la soglia a {n}★' | t: { n: store.minStars() - 1 } }}
       </button>
-      albo zajrzyj do „Do dofarmienia” i
-      <a routerLink="/squads/roster">Drużyn z rosteru</a>.
+      {{ 'oppure guarda «Da farmare» e' | t }}
+      <a routerLink="/squads/roster">{{ 'Team dal roster' | t }}</a
+      >.
     </p>
   }
 
   @if (settingsOpen()) {
-    <section class="card settings small">
+    <section class="settings small">
       <label>
-        Gotowa postać od
+        {{ 'Personaggio pronto da' | t }}
         @for (n of starOptions; track n) {
           <button
             type="button"
             class="pick"
-            [class.active]="store.minStars() === n"
+            [attr.aria-pressed]="store.minStars() === n"
             (click)="store.setMinStars(n)"
           >
             {{ n }}★
           </button>
         }
-        <span class="muted">i gearu G{{ store.readyGear() }}+</span>
+        <span class="muted">{{ 'e gear' | t }} G{{ store.readyGear() }}+</span>
       </label>
       @if (tab() === 'war') {
         <label>
-          Drużyn na obronę w Wojnie
+          {{ 'Team in difesa in Guerra' | t }}
           @for (n of defenseOptions; track n) {
             <button
               type="button"
               class="pick"
-              [class.active]="store.defenseCount() === n"
+              [attr.aria-pressed]="store.defenseCount() === n"
               (click)="store.setDefenseCount(n)"
             >
               {{ n }}
@@ -87,18 +106,22 @@
       }
       <label>
         <input type="checkbox" [checked]="store.exclusive()" (change)="setExclusive($event)" />
-        postać tylko w jednym składzie we wszystkich trybach
+        {{ 'personaggio in una sola squadra in tutte le modalità' | t }}
       </label>
       @if (kitsMissing()) {
         <p class="muted">
-          Opisy umiejętności są niedostępne — synergię liczę tylko ze wspólnych cech postaci.
+          {{
+            'Descrizioni delle abilità non disponibili — calcolo la sinergia solo dai tratti comuni.'
+              | t
+          }}
         </p>
       }
       @if (communityDown()) {
         <p class="muted">
-          Analiza popularnych składów z API jest niedostępna — korzystam z drużyn z poradników (<a
-            routerLink="/squads/meta"
-            >Drużyny</a
+          {{
+            "Analisi delle squadre popolari dall'API non disponibile — uso i team delle guide" | t
+          }}
+          (<a routerLink="/squads/meta">{{ 'Team' | t }}</a
           >).
         </p>
       }
@@ -111,24 +134,26 @@
     }
   </div>
 
-  <nav class="sections" aria-label="Więcej">
+  <nav class="segmented sections" [attr.aria-label]="'Altro' | t">
     @for (s of sections(); track s.id) {
-      <button type="button" [class.active]="section() === s.id" (click)="openSection(s.id)">
-        {{ s.label }} <span class="count">{{ s.count }}</span>
+      <button type="button" [attr.aria-pressed]="section() === s.id" (click)="openSection(s.id)">
+        {{ s.label | t }} <span class="count">{{ s.count }}</span>
       </button>
     }
   </nav>
 
   @switch (section()) {
     @case ('later') {
-      <p class="muted small hint">Kolejne gotowe składy, bez powtarzania postaci.</p>
+      <p class="muted small hint">
+        {{ 'Altre squadre pronte, senza ripetere personaggi.' | t }}
+      </p>
       @for (plan of view().plans; track plan.id) {
         <app-assistant-plan [view]="plan" part="later" />
       }
     }
     @case ('farm') {
       <p class="muted small hint">
-        Znane i popularne składy, którym brakuje niewiele — przy każdej postaci, co dofarmić.
+        {{ 'Squadre note e popolari a cui manca poco — per ogni personaggio, cosa farmare.' | t }}
       </p>
       @for (plan of view().plans; track plan.id) {
         <app-assistant-plan [view]="plan" part="farm" />
@@ -143,7 +168,10 @@
     }
     @case ('free') {
       <p class="muted small hint">
-        Silne postacie spoza Twoich składów i propozycji — z kim z wolnych pasują najlepiej.
+        {{
+          'Personaggi forti fuori dalle tue squadre e proposte — con chi dei liberi si abbinano meglio.'
+            | t
+        }}
       </p>
       <app-loose-characters [loose]="view().free" />
     }

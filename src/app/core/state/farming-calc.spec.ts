@@ -13,7 +13,7 @@ import {
 } from './farming-calc';
 import { toRosterEntry } from './roster.mapper';
 
-const GOLD = { id: 'GOLD', name: 'Złoto' };
+const GOLD = { id: 'GOLD', name: 'Oro' };
 const T1 = { id: 'T1', name: 'Tier 1' };
 
 const upgrade: UpgradeData = {
@@ -71,7 +71,7 @@ describe('farming calc', () => {
     expect(plan.shards).toEqual({ needed: 40, owned: 30, missing: 10, tracked: true });
     expect(plan.materials).toEqual([
       { itemId: 'T1', name: 'Tier 1', icon: undefined, needed: 5, owned: 3, missing: 2 },
-      { itemId: 'GOLD', name: 'Złoto', icon: undefined, needed: 3000, owned: 5000, missing: 0 },
+      { itemId: 'GOLD', name: 'Oro', icon: undefined, needed: 3000, owned: 5000, missing: 0 },
     ]);
     expect(plan.affordable).toBe(false);
     expect(plan.reached).toBe(false);
@@ -91,7 +91,7 @@ describe('farming calc', () => {
     ];
     // Each goal needs 2000 gold; the totals combine them against the same 4000.
     expect(aggregateMaterials(plans, inventory, upgrade)).toEqual([
-      { itemId: 'GOLD', name: 'Złoto', icon: undefined, needed: 4000, owned: 4000, missing: 0 },
+      { itemId: 'GOLD', name: 'Oro', icon: undefined, needed: 4000, owned: 4000, missing: 0 },
     ]);
   });
 

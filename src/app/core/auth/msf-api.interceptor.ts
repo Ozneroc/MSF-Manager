@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { catchError, switchMap, throwError } from 'rxjs';
 import { MSF_CONFIG } from '../config/msf-config';
 import { AuthService } from './auth.service';
+import { t } from '../i18n/i18n';
 
 /**
  * Adds `x-api-key` to every MSF API call and `Authorization: Bearer` to all but `/util/*`
@@ -40,7 +41,7 @@ export const msfApiInterceptor: HttpInterceptorFn = (req, next) => {
         }),
         catchError((retryError: unknown) => {
           if (isUnauthorized(retryError)) {
-            auth.endSession('API odrzuca token (401) także po odświeżeniu');
+            auth.endSession(t("L'API rifiuta il token (401) anche dopo il rinnovo"));
             toLogin();
           }
           return throwError(() => retryError);

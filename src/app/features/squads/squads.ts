@@ -8,6 +8,8 @@ import { AssistantPlan } from './assistant-plan/assistant-plan';
 import { LooseCharacters } from './loose-characters/loose-characters';
 import { SavedSquads } from './saved-squads/saved-squads';
 import { MODE_LABELS } from './squad-labels';
+import { Icon } from '../../shared/ui/icon';
+import { TPipe } from '../../core/i18n/t.pipe';
 
 const TAB_KEY = 'msf.squads.tab';
 /** Fewer ready characters than this (five squads' worth) is worth a hint. */
@@ -24,7 +26,7 @@ const TAB_LABELS = MODE_LABELS;
  */
 @Component({
   selector: 'app-squads',
-  imports: [RouterLink, AssistantPlan, SavedSquads, LooseCharacters],
+  imports: [Icon, TPipe, RouterLink, AssistantPlan, SavedSquads, LooseCharacters],
   templateUrl: './squads.html',
   styleUrl: './squads.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,7 +36,12 @@ export class Squads {
   private readonly roster = inject(RosterStore);
   private readonly teams = inject(TeamsStore);
 
-  protected readonly tabs = SQUAD_TABS.map((id) => ({ id, label: TAB_LABELS[id] }));
+  protected readonly tabs = SQUAD_TABS.map((id) => ({
+    id,
+    get label() {
+      return TAB_LABELS[id];
+    },
+  }));
   protected readonly tab = signal<TeamTab>(readTab());
   protected readonly label = computed(() => TAB_LABELS[this.tab()]);
 
@@ -56,12 +63,12 @@ export class Squads {
     return [
       {
         id: 'later' as const,
-        label: 'Potem',
+        label: 'Dopo',
         count: count((p) => Math.max(0, p.plan.ready.length - 1)),
       },
-      { id: 'farm' as const, label: 'Do dofarmienia', count: count((p) => p.plan.toFarm.length) },
-      { id: 'saved' as const, label: 'Twoje składy', count: v.saved.length },
-      { id: 'free' as const, label: 'Wolne postacie', count: v.free.length },
+      { id: 'farm' as const, label: 'Da farmare', count: count((p) => p.plan.toFarm.length) },
+      { id: 'saved' as const, label: 'Le tue squadre', count: v.saved.length },
+      { id: 'free' as const, label: 'Personaggi liberi', count: v.free.length },
     ];
   });
   protected readonly kitsMissing = computed(

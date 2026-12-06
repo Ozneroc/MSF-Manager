@@ -100,7 +100,7 @@ describe('today', () => {
     ]);
     expect(items[0].link).toEqual(['/roster', 'D']);
     expect(items[1].link).toEqual(['/farming']);
-    expect(items[3]).toMatchObject({ text: 'G17→G20', why: 'Squad (reszta gotowa)' });
+    expect(items[3]).toMatchObject({ text: 'G17→G20', why: 'Squad (resto pronto)' });
   });
 
   it('respects the limit', () => {

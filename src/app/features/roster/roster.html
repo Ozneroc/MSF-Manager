@@ -1,57 +1,60 @@
 <header class="page-header">
   <div>
     <h1>Roster</h1>
-    <p>{{ visible().length }} postaci · łączna moc {{ visiblePower() | compactNumber }}</p>
+    <p>
+      {{ '{n} personaggi' | t: { n: visible().length } }} · {{ 'potenza totale' | t }}
+      {{ visiblePower() | compactNumber }}
+    </p>
   </div>
 </header>
 
-<section class="filters card">
+<section class="filters" [attr.aria-label]="'Filtri' | t">
   <input
     type="search"
-    placeholder="Szukaj postaci…"
-    aria-label="Szukaj postaci"
+    [placeholder]="'Cerca personaggio…' | t"
+    [attr.aria-label]="'Cerca personaggio' | t"
     [value]="filters().search"
     (input)="patch('search', $any($event.target).value)"
   />
 
   <select
-    aria-label="Cecha"
+    [attr.aria-label]="'Tratto' | t"
     [value]="filters().traitId"
     (change)="patch('traitId', $any($event.target).value)"
   >
-    <option value="">Wszystkie cechy</option>
+    <option value="">{{ 'Tutti i tratti' | t }}</option>
     @for (trait of store.traits(); track trait.id) {
       <option [value]="trait.id">{{ trait.name }}</option>
     }
   </select>
 
   <select
-    aria-label="Minimalne gwiazdki"
+    [attr.aria-label]="'Stelle minime' | t"
     [value]="filters().minYellow"
     (change)="patch('minYellow', +$any($event.target).value)"
   >
     @for (stars of starOptions; track stars) {
-      <option [value]="stars">{{ stars ? 'Min. ' + stars + '★' : 'Dowolne ★' }}</option>
+      <option [value]="stars">{{ stars ? 'Min. ' + stars + '★' : ('Qualsiasi ★' | t) }}</option>
     }
   </select>
 
   <select
-    aria-label="Minimalny gear tier"
+    [attr.aria-label]="'Gear tier minimo' | t"
     [value]="filters().minGear"
     (change)="patch('minGear', +$any($event.target).value)"
   >
     @for (gear of gearOptions; track gear) {
-      <option [value]="gear">{{ gear ? 'Min. G' + gear : 'Dowolny gear' }}</option>
+      <option [value]="gear">{{ gear ? 'Min. G' + gear : ('Qualsiasi gear' | t) }}</option>
     }
   </select>
 
   <select
-    aria-label="Sortowanie"
+    [attr.aria-label]="'Ordinamento' | t"
     [value]="filters().sort"
     (change)="patch('sort', $any($event.target).value)"
   >
     @for (opt of sortOptions; track opt.value) {
-      <option [value]="opt.value">Sortuj: {{ opt.label }}</option>
+      <option [value]="opt.value">{{ 'Ordina:' | t }} {{ opt.label | t }}</option>
     }
   </select>
 
@@ -61,7 +64,7 @@
       [checked]="filters().favoritesOnly"
       (change)="patch('favoritesOnly', $any($event.target).checked)"
     />
-    Ulubione
+    {{ 'Preferiti' | t }}
   </label>
 
   <label class="toggle">
@@ -70,28 +73,39 @@
       [checked]="filters().showLocked"
       (change)="patch('showLocked', $any($event.target).checked)"
     />
-    Zablokowane
+    {{ 'Bloccati' | t }}
   </label>
 
   @if (isFiltered()) {
-    <button type="button" (click)="reset()">Wyczyść</button>
+    <button type="button" (click)="reset()">{{ 'Azzera' | t }}</button>
   }
 </section>
 
 @switch (store.status()) {
   @case ('error') {
-    <p class="state-message">Nie udało się wczytać rosteru.</p>
+    <p class="state-message">{{ 'Impossibile caricare il roster.' | t }}</p>
   }
   @case ('loaded') {
-    <section class="grid">
+    <section class="table">
+      <div class="head" aria-hidden="true">
+        <span></span>
+        <span>{{ 'Personaggio' | t }}</span>
+        <span>{{ 'Stelle' | t }}</span>
+        <span class="num">{{ 'Livello' | t }}</span>
+        <span>Gear</span>
+        <span class="num">{{ 'Potenza' | t }}</span>
+        <span class="num">Shard</span>
+        <span>{{ 'Dove farmare' | t }}</span>
+        <span class="traits-h">{{ 'Tratti' | t }}</span>
+      </div>
       @for (entry of visible(); track entry.id) {
-        <app-character-card [entry]="entry" />
+        <app-character-card [entry]="entry" [next]="nextStars().get(entry.id)" />
       } @empty {
-        <p class="state-message">Żadna postać nie spełnia filtrów.</p>
+        <p class="state-message">{{ 'Nessun personaggio corrisponde ai filtri.' | t }}</p>
       }
     </section>
   }
   @default {
-    <p class="state-message">Wczytywanie rosteru…</p>
+    <p class="state-message">{{ 'Caricamento roster…' | t }}</p>
   }
 }

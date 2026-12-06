@@ -88,8 +88,8 @@ describe('squad assistant', () => {
     const lineup = arrange(squad, s);
     expect(lineup.members[2].id).toBe('W1');
     expect([lineup.members[1].id, lineup.members[3].id].sort()).toEqual(['W2', 'W3']);
-    expect(lineup.note).toContain('w środku');
-    expect(arrange(options[0], synergy).note).toContain('ustaw dowolnie');
+    expect(lineup.note).toContain('al centro');
+    expect(arrange(options[0], synergy).note).toContain('disponili liberamente');
   });
 });
 
@@ -135,11 +135,11 @@ describe('ready vs to-farm plans', () => {
 
   it('says what each character still needs: unlock, stars, gear behind the stage', () => {
     expect(memberNeeds(team[3], ctx)).toEqual([
-      expect.objectContaining({ kind: 'stars', text: '5★→7★, brakuje 255 shardów' }),
+      expect.objectContaining({ kind: 'stars', text: '5★→7★, mancano 255 shard' }),
     ]);
     expect(memberNeeds(team[4], ctx)[0]).toMatchObject({
       kind: 'unlock',
-      text: 'odblokuj — masz 0/50 shardów',
+      text: 'sblocca — hai 0/50 shard',
     });
     const behind = ownedAt('G', 1, 7, []);
     expect(memberNeeds({ ...behind, gearTier: 13 }, ctx)).toEqual([
@@ -155,7 +155,7 @@ describe('ready vs to-farm plans', () => {
       upgrade: { yellowStarTotalShards: { '5': 155, '6': 255, '7': 410 } },
     };
     expect(memberNeeds(ownedAt('X', 1, 6, []), six)).toEqual([]);
-    expect(memberNeeds(team[3], six)[0].text).toBe('5★→6★, brakuje 100 shardów');
+    expect(memberNeeds(team[3], six)[0].text).toBe('5★→6★, mancano 100 shard');
   });
 
   it('proposes only ready squads now and lists the known team that needs farming', () => {

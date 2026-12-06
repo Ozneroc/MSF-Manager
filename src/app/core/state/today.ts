@@ -6,6 +6,7 @@ import {
   teamsSummary,
 } from './advisor';
 import { GoalPlan, Promotion } from './farming-calc';
+import { t, translated } from '../i18n/i18n';
 
 export type TodayKind = 'promote' | 'goal-ready' | RecommendationKind;
 
@@ -20,13 +21,13 @@ export interface TodayItem {
   link: string[];
 }
 
-export const TODAY_LABELS: Record<TodayKind, string> = {
-  promote: 'Awansuj teraz',
-  'goal-ready': 'Cel gotowy',
-  upgrade: 'Ulepsz',
-  stars: 'Shardy',
-  unlock: 'Odblokuj',
-};
+export const TODAY_LABELS: Record<TodayKind, string> = translated({
+  promote: 'Promuovi ora',
+  'goal-ready': 'Obiettivo pronto',
+  upgrade: 'Potenzia',
+  stars: 'Shard',
+  unlock: 'Sblocca',
+});
 
 /**
  * Today's most worthwhile steps, one per character:
@@ -68,8 +69,16 @@ export function todayItems(
       characterId: entry.id,
       name: entry.name,
       text: entry.unlocked
-        ? `Masz ${next.owned}/${next.needed} shardów — awansuj na ${next.stars}★`
-        : `Masz ${next.owned}/${next.needed} shardów — odblokuj (${next.stars}★)`,
+        ? t('Hai {owned}/{needed} shard — promuovi a {stars}★', {
+            owned: next.owned,
+            needed: next.needed,
+            stars: next.stars,
+          })
+        : t('Hai {owned}/{needed} shard — sblocca ({stars}★)', {
+            owned: next.owned,
+            needed: next.needed,
+            stars: next.stars,
+          }),
       why: why(entry.id),
       link: goalIds.has(entry.id) ? ['/farming'] : ['/roster', entry.id],
     });
@@ -83,7 +92,7 @@ export function todayItems(
       kind: 'goal-ready',
       characterId: p.entry.id,
       name: p.entry.name,
-      text: `Masz wszystkie zasoby na cel ${p.goal.targetYellow}★ i umiejętności`,
+      text: t("Hai tutte le risorse per l'obiettivo {n}★ e abilità", { n: p.goal.targetYellow }),
       why: why(p.entry.id),
       link: ['/farming'],
     });

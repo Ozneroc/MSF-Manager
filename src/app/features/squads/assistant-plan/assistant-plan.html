@@ -2,55 +2,64 @@
   @case ('next') {
     <section class="next">
       @if (view().label) {
-        <h2 class="label">{{ view().label }}</h2>
+        <h2 class="label">{{ view().label | t }}</h2>
       }
       @if (next(); as p) {
         <app-squad-card [option]="p.option" [lineup]="p.arrangement" [index]="1">
           <div class="buttons">
-            <button type="button" class="primary" (click)="accept(p)">✓ Zapisałem w grze</button>
-            <button type="button" (click)="skip(p)">Inna propozycja</button>
+            <button type="button" class="primary" (click)="accept(p)">
+              <app-icon name="check" />{{ 'Salvata nel gioco' | t }}
+            </button>
+            <button type="button" (click)="skip(p)">{{ 'Altra proposta' | t }}</button>
           </div>
         </app-squad-card>
       } @else {
-        <p class="card muted small empty">
-          Z gotowych wolnych postaci nie złożę już kolejnego składu —
+        <p class="muted small empty">
+          {{ "Con i personaggi liberi pronti non riesco a comporre un'altra squadra —" | t }}
           @if (toFarm().length) {
-            zajrzyj do „Do dofarmienia”.
+            {{ 'guarda «Da farmare».' | t }}
           } @else {
-            obniż próg gotowości do 6★ (⚙ Ustawienia) albo zobacz „Wolne postacie”.
+            {{
+              'abbassa la soglia di prontezza a 6★ (⚙ Impostazioni) oppure guarda «Personaggi liberi».'
+                | t
+            }}
           }
         </p>
       }
       @if (hasSkips()) {
         <p class="muted tiny">
-          Pominięte propozycje są ukryte.
-          <button type="button" class="link-btn" (click)="resetSkips()">Pokaż znowu</button>
+          {{ 'Le proposte saltate sono nascoste.' | t }}
+          <button type="button" class="quiet" (click)="resetSkips()">
+            {{ 'Mostra di nuovo' | t }}
+          </button>
         </p>
       }
     </section>
   }
   @case ('later') {
     @if (view().label) {
-      <h3 class="section-title">{{ view().label }}</h3>
+      <h3 class="section-title">{{ view().label | t }}</h3>
     }
     @if (later().length) {
       <div class="grid">
         @for (p of later(); track p.option.key; let i = $index) {
           <app-squad-card [option]="p.option" [lineup]="p.arrangement" [index]="i + 2">
             <div class="buttons">
-              <button type="button" (click)="accept(p)">✓ Zapisałem</button>
-              <button type="button" (click)="skip(p)">Pomiń</button>
+              <button type="button" (click)="accept(p)">
+                <app-icon name="check" />{{ 'Salvata' | t }}
+              </button>
+              <button type="button" (click)="skip(p)">{{ 'Salta' | t }}</button>
             </div>
           </app-squad-card>
         }
       </div>
     } @else {
-      <p class="muted small">Brak kolejnych gotowych składów z wolnych postaci.</p>
+      <p class="muted small">{{ "Nessun'altra squadra pronta con i personaggi liberi." | t }}</p>
     }
   }
   @case ('farm') {
     @if (view().label) {
-      <h3 class="section-title">{{ view().label }}</h3>
+      <h3 class="section-title">{{ view().label | t }}</h3>
     }
     @if (toFarm().length) {
       <div class="grid">
@@ -69,20 +78,22 @@
               }
             </ul>
             @if (p.overlap.length) {
-              <p class="muted tiny">{{ names(p) }} są też w gotowej propozycji.</p>
+              <p class="muted tiny">
+                {{ '{names} sono anche nella proposta pronta.' | t: { names: names(p) } }}
+              </p>
             }
             <div class="buttons">
               @if (allFarmed(p)) {
-                <a routerLink="/farming" class="small">W farmieniu ✓</a>
+                <a routerLink="/farming" class="small">{{ 'Nel farming ✓' | t }}</a>
               } @else {
-                <button type="button" (click)="farm(p)">Farmuj brakujące</button>
+                <button type="button" (click)="farm(p)">{{ 'Farma i mancanti' | t }}</button>
               }
             </div>
           </app-squad-card>
         }
       </div>
     } @else {
-      <p class="muted small">Żaden znany skład nie jest na wyciągnięcie ręki.</p>
+      <p class="muted small">{{ 'Nessuna squadra nota è a portata di mano.' | t }}</p>
     }
   }
 }

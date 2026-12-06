@@ -9,6 +9,7 @@ import {
   Promotion,
   aggregateMaterials,
   planGoal,
+  nextStar,
   promotions,
   toInventory,
 } from './farming-calc';
@@ -65,6 +66,18 @@ export class FarmingStore {
   readonly promotions = computed<Promotion[]>(() =>
     promotions(this.roster.entries(), this._upgrade(), this._inventory()),
   );
+
+  /** Shards owned and needed for the next star (or the unlock), per character id. */
+  readonly nextStars = computed(() => {
+    const upgrade = this._upgrade();
+    const inventory = this._inventory();
+    return new Map(
+      this.roster.entries().flatMap((e) => {
+        const next = nextStar(e, upgrade, inventory);
+        return next ? [[e.id, next] as const] : [];
+      }),
+    );
+  });
 
   readonly totals = computed(() =>
     aggregateMaterials(this.plans(), this._inventory(), this._upgrade()),

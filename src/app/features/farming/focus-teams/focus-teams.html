@@ -1,20 +1,23 @@
-<section class="card focus">
+<section class="focus">
   <div class="head">
-    <h2>Fokus — w co inwestować teraz</h2>
+    <h2 class="rule-head">{{ 'Focus — su cosa investire ora' | t }}</h2>
     <p class="muted small">
-      Shardy i wysokie poziomy gearu są rzadkie, więc lepiej skończyć kilka drużyn niż rozwijać
-      wiele po trochu. Fokus to drużyny najbliższe zbudowania (siła w mecie × tryby × postęp). Ich
-      członkowie liczą się w rankingu podwójnie.
+      {{
+        "Shard e tier alti di gear sono rari, quindi meglio finire pochi team che svilupparne tanti un po' alla volta. Il focus sono i team più vicini al completamento (forza nella meta × modalità × progresso). I loro membri contano il doppio nella classifica."
+          | t
+      }}
     </p>
     @if (tiers().length) {
       <div class="profile small">
         <span>
-          Twój etap: <strong>G{{ profile().frontier }}</strong>
-          <span class="muted"> (z {{ profile().sample }} najsilniejszych postaci)</span>
+          {{ 'Il tuo livello:' | t }} <strong>G{{ profile().frontier }}</strong>
+          <span class="muted">
+            ({{ 'dai {n} personaggi più forti' | t: { n: profile().sample } }})</span
+          >
           @if (playerLevel(); as level) {
-            · poziom gracza <strong>{{ level }}</strong>
+            · {{ 'livello giocatore' | t }} <strong>{{ level }}</strong>
             @if (levelCap(); as cap) {
-              <span class="muted"> (maks. G{{ cap.gearTier }})</span>
+              <span class="muted"> (max G{{ cap.gearTier }})</span>
             }
           }
         </span>
@@ -40,10 +43,10 @@
           <span class="tier" [attr.data-tier]="plan.tier">{{ plan.tier }}</span>
         </header>
         <div class="row small">
-          <span>Zbudowana w {{ (plan.closeness * 100).toFixed(0) }}%</span>
-          <span class="muted">{{ plan.done }}/{{ plan.members.length }} gotowe</span>
+          <strong>{{ 'Completo al {p}%' | t: { p: (plan.closeness * 100).toFixed(0) } }}</strong>
+          <span class="muted">{{ plan.done }}/{{ plan.members.length }} {{ 'pronti' | t }}</span>
         </div>
-        <app-progress-bar [value]="plan.closeness" [max]="1" />
+        <app-color-bar [patches]="patches(plan)" />
         <ul class="members">
           @for (m of plan.members; track m.member.id) {
             <li [class.done]="m.done">
@@ -66,18 +69,18 @@
         </ul>
         <footer class="plan-foot">
           <a class="muted small" [href]="plan.team.source" target="_blank" rel="noopener">
-            źródło ↗
+            {{ 'fonte ↗' | t }}
           </a>
           @if (allInGoals(plan)) {
-            <span class="farmed small">W celach ✓</span>
+            <span class="ok small">{{ 'Negli obiettivi ✓' | t }}</span>
           } @else {
-            <button type="button" (click)="farmTeam(plan)">Farmuj drużynę</button>
+            <button type="button" (click)="farmTeam(plan)">{{ 'Farma il team' | t }}</button>
           }
         </footer>
       </article>
     } @empty {
       <p class="muted">
-        Żadna drużyna z listy nie jest jeszcze w zasięgu — zacznij od rankingu poniżej.
+        {{ 'Nessun team in lista è ancora a portata — parti dalla classifica qui sotto.' | t }}
       </p>
     }
   </div>

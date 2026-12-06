@@ -1,20 +1,22 @@
 <section class="card panel">
-  <h2>Kolejność umiejętności</h2>
+  <h2>{{ 'Ordine delle abilità' | t }}</h2>
   <p class="muted tiny">
-    Kolejność według tego, ile graczy ma T4 w danej umiejętności (dane z API). Najpierw postacie,
-    które rozwijasz inaczej niż większość.
+    {{
+      'Ordine in base a quanti giocatori hanno T4 in ogni abilità (dati API). Prima i personaggi che sviluppi diversamente dalla maggioranza.'
+        | t
+    }}
   </p>
   <ul>
     @for (o of orders(); track o.entry.id) {
       <li>
         <a [routerLink]="['/roster', o.entry.id]">{{ o.entry.name }}</a>
-        następna:
+        {{ 'prossima:' | t }}
         <strong>{{ labels[o.next.key] }} {{ o.next.level }}/{{ o.next.max }}</strong> &nbsp;<span
           class="muted"
-          >(T4 ma {{ pct(o.next.adoption) }}% graczy)</span
+          >({{ "T4 ce l'ha il {p}% dei giocatori" | t: { p: pct(o.next.adoption) } }})</span
         >
         @if (o.offOrder) {
-          <span class="warn"> · rozwijasz w innej kolejności</span>
+          <span class="warn"> · {{ 'sviluppi in un ordine diverso' | t }}</span>
         }
         <br />
         <span class="muted tiny">
@@ -24,7 +26,9 @@
         </span>
       </li>
     } @empty {
-      <li class="muted">Umiejętności Twoich najsilniejszych postaci są na maks. dla poziomu.</li>
+      <li class="muted">
+        {{ 'Le abilità dei tuoi personaggi più forti sono al max per il livello.' | t }}
+      </li>
     }
   </ul>
 </section>

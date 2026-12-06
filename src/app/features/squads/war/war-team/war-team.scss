@@ -1,8 +1,8 @@
 .extra {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  margin-top: 6px;
+  gap: 4px;
+  margin-top: 4px;
   overflow-wrap: anywhere;
 
   p {
@@ -11,36 +11,44 @@
 }
 
 .small {
-  font-size: 0.82rem;
+  font-size: 0.93rem;
 }
 
 .tiny {
-  font-size: 0.72rem;
+  font-size: 0.86rem;
 }
 
 .verdict,
 .trend {
   display: inline-block;
-  margin-right: 4px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--c-surface-3);
-  font-size: 0.72rem;
-  font-weight: 600;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  font-size: 0.79rem;
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .verdict[data-v='ready'],
 .trend[data-trend='holds'] {
-  color: var(--c-success);
+  background: var(--cyan);
+  box-shadow: none;
+  color: #16181d;
 }
 
 .verdict[data-v='develop'],
 .verdict[data-v='substitute'],
 .trend[data-trend='new'] {
-  color: var(--c-warning);
+  background: var(--yellow);
+  box-shadow: none;
+  color: #16181d;
 }
 
 .verdict[data-v='far'],
 .trend[data-trend='fading'] {
-  color: var(--c-star-red);
+  color: var(--magenta-ink);
+  box-shadow: inset 0 0 0 1px var(--magenta);
 }

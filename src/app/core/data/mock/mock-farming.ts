@@ -1,10 +1,10 @@
 import { IndexedCosts, ItemObject, ItemQuantity, UpgradeData } from '../../models';
 
-const GOLD: ItemObject = { id: 'GOLD', name: 'Złoto' };
-const T1: ItemObject = { id: 'ABILITY_T1', name: 'Materiał umiejętności T1' };
-const T2: ItemObject = { id: 'ABILITY_T2', name: 'Materiał umiejętności T2' };
-const T3: ItemObject = { id: 'ABILITY_T3', name: 'Materiał umiejętności T3' };
-const T4: ItemObject = { id: 'ABILITY_T4', name: 'Materiał umiejętności T4' };
+const GOLD: ItemObject = { id: 'GOLD', name: 'Oro' };
+const T1: ItemObject = { id: 'ABILITY_T1', name: 'Materiale abilità T1' };
+const T2: ItemObject = { id: 'ABILITY_T2', name: 'Materiale abilità T2' };
+const T3: ItemObject = { id: 'ABILITY_T3', name: 'Materiale abilità T3' };
+const T4: ItemObject = { id: 'ABILITY_T4', name: 'Materiale abilità T4' };
 
 /** Cost to upgrade an ability TO the given level (level 1 is free). */
 const ABILITY_COSTS: IndexedCosts = {

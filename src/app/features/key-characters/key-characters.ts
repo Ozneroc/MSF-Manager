@@ -12,10 +12,13 @@ import { CompactNumberPipe } from '../../shared/pipes/compact-number.pipe';
 import { CharacterAvatar } from '../../shared/ui/character-avatar';
 import { ProgressBar } from '../../shared/ui/progress-bar';
 import { StarRating } from '../../shared/ui/star-rating';
+import { t } from '../../core/i18n/i18n';
+import { TPipe } from '../../core/i18n/t.pipe';
 
 @Component({
   selector: 'app-key-characters',
   imports: [
+    TPipe,
     NgTemplateOutlet,
     RouterLink,
     CompactNumberPipe,
@@ -31,11 +34,6 @@ export class KeyCharacters {
   protected readonly store = inject(KeyCharactersStore);
   private readonly farming = inject(FarmingStore);
   private readonly advisor = inject(AdvisorStore);
-
-  private readonly statusLabels: Record<KeyCharacterRow['status'], string> = {
-    ...DEV_STATUS_LABELS,
-    unknown: 'Brak w danych gry',
-  };
 
   protected readonly todo = computed(() => this.store.rows().filter((r) => this.worthFarming(r)));
   protected readonly done = computed(() =>
@@ -60,7 +58,9 @@ export class KeyCharacters {
   }
 
   protected statusLabel(row: KeyCharacterRow): string {
-    return this.statusLabels[row.status];
+    return row.status === 'unknown'
+      ? t('Assente nei dati di gioco')
+      : DEV_STATUS_LABELS[row.status];
   }
 
   protected worthFarming(row: KeyCharacterRow): boolean {

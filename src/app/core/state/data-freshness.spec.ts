@@ -1,5 +1,5 @@
 import { CharacterSource } from '../data/character-sources';
-import { dataFreshness, polishDate } from './data-freshness';
+import { dataFreshness, parseAsOfDate } from './data-freshness';
 
 const source = (name: string, until?: string, afterUntil?: CharacterSource['afterUntil']) =>
   ({
@@ -13,10 +13,10 @@ const source = (name: string, until?: string, afterUntil?: CharacterSource['afte
   }) as CharacterSource;
 
 describe('dataFreshness', () => {
-  it('reads Polish dates', () => {
-    expect(polishDate('12 listopada 2026')).toBe('2026-11-12');
-    expect(polishDate('1 września 2026')).toBe('2026-09-01');
-    expect(polishDate('wczoraj')).toBeUndefined();
+  it('reads Italian dates', () => {
+    expect(parseAsOfDate('12 novembre 2026')).toBe('2026-11-12');
+    expect(parseAsOfDate('1 settembre 2026')).toBe('2026-09-01');
+    expect(parseAsOfDate('ieri')).toBeUndefined();
   });
 
   it('measures the age of each dataset and flags data older than two weeks', () => {
@@ -25,8 +25,8 @@ describe('dataFreshness', () => {
       now,
       [],
       [
-        ['A', '12 listopada 2026'],
-        ['B', '28 listopada 2026'],
+        ['A', '12 novembre 2026'],
+        ['B', '28 novembre 2026'],
       ],
     );
     expect(f.items.map((i) => i.days)).toEqual([18, 2]);

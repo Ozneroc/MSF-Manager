@@ -7,22 +7,19 @@
 
 .label {
   margin: 0;
-  font-size: 1.1rem;
 }
 
 .empty {
   margin: 0;
+  padding: 12px 14px;
+  background: var(--paper-2);
 }
 
 .buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-
-  .primary {
-    border-color: var(--c-success);
-    background: rgb(62 207 142 / 0.15);
-  }
+  margin-top: 2px;
 }
 
 .needs {
@@ -32,19 +29,15 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.link-btn {
-  padding: 0 6px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 28px 32px;
+  margin-bottom: 20px;
 }
 
 .small {
-  font-size: 0.82rem;
+  font-size: 0.93rem;
 }
 
 .tiny {
-  font-size: 0.72rem;
+  font-size: 0.86rem;
 }

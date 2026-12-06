@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { FarmingStore } from '../../core/state/farming.store';
@@ -7,16 +7,31 @@ import { RosterStore } from '../../core/state/roster.store';
 import { SquadsStore } from '../../core/state/squads.store';
 import { TeamsStore } from '../../core/state/teams.store';
 import { CompactNumberPipe } from '../../shared/pipes/compact-number.pipe';
+import { Lang, lang, setLang, translated } from '../../core/i18n/i18n';
+import { Theme, cycleTheme, theme } from '../../core/theme';
+import { Icon, IconName } from '../../shared/ui/icon';
+import { TPipe } from '../../core/i18n/t.pipe';
 
 interface NavItem {
   path: string;
   label: string;
-  icon: string;
 }
+
+const THEME_LABELS = translated({
+  auto: 'Tema: automatico (chiaro di giorno, scuro di sera)',
+  light: 'Tema: chiaro',
+  dark: 'Tema: scuro',
+});
+
+const THEME_ICONS: Record<Theme, IconName> = {
+  auto: 'auto',
+  light: 'sun',
+  dark: 'moon',
+};
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, CompactNumberPipe],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CompactNumberPipe, TPipe, Icon],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,7 +39,7 @@ interface NavItem {
 export class Shell {
   protected readonly auth = inject(AuthService);
   protected readonly player = inject(PlayerStore);
-  protected readonly menuOpen = signal(false);
+  protected readonly lang = lang;
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   private readonly roster = inject(RosterStore);
@@ -33,12 +48,17 @@ export class Shell {
   private readonly squads = inject(SquadsStore);
 
   protected readonly nav: NavItem[] = [
-    { path: '/dashboard', label: 'Pulpit', icon: '◈' },
-    { path: '/roster', label: 'Roster', icon: '☰' },
-    { path: '/events', label: 'Eventy', icon: '⚑' },
-    { path: '/squads', label: 'Składy', icon: '⚔' },
-    { path: '/farming', label: 'Rozwój', icon: '⛏' },
+    { path: '/dashboard', label: 'Bacheca' },
+    { path: '/roster', label: 'Roster' },
+    { path: '/events', label: 'Eventi' },
+    { path: '/squads', label: 'Squadre' },
+    { path: '/farming', label: 'Sviluppo' },
+    { path: '/charts', label: 'Grafici' },
   ];
+
+  protected readonly themeLabel = computed(() => THEME_LABELS[theme()]);
+  protected readonly themeIcon = computed(() => THEME_ICONS[theme()]);
+  protected readonly cycleTheme = cycleTheme;
 
   constructor() {
     this.player.load();
@@ -51,6 +71,10 @@ export class Shell {
     this.farming.refresh();
     this.teams.refresh();
     this.squads.refresh();
+  }
+
+  protected setLang(value: Lang): void {
+    void setLang(value);
   }
 
   protected login(): void {

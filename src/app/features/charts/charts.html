@@ -1,0 +1,84 @@
+<header class="page-header">
+  <div>
+    <h1>{{ 'Grafici' | t }}</h1>
+    <p>
+      {{
+        'Il roster a colpo d’occhio: dove sta la potenza, a che punto sono gear e stelle. Passa sopra una barra per il valore; sotto ogni grafico c’è la tabella.'
+          | t
+      }}
+    </p>
+  </div>
+</header>
+
+@if (status() === 'error') {
+  <p class="state-message">{{ 'Impossibile caricare il roster.' | t }}</p>
+} @else if (status() !== 'loaded') {
+  <p class="state-message">{{ 'Caricamento roster…' | t }}</p>
+} @else {
+  <div class="grid">
+    <section class="wide">
+      <h2 class="rule-head">{{ 'I {n} personaggi più forti' | t: { n: top } }}</h2>
+      <p class="small muted">{{ 'Potenza di ciascuno. Clic per aprire il personaggio.' | t }}</p>
+      <app-bar-chart
+        [data]="power()"
+        [caption]="'Potenza dei personaggi più forti' | t"
+        [format]="compact"
+        [nameHeader]="headers().character"
+        [valueHeader]="headers().power"
+      />
+    </section>
+
+    <section>
+      <h2 class="rule-head">{{ 'Potenza per origine' | t }}</h2>
+      <p class="small muted">{{ 'Somma della potenza dei personaggi sbloccati.' | t }}</p>
+      <app-bar-chart
+        [data]="origins()"
+        [caption]="'Potenza per origine' | t"
+        [format]="compact"
+        [nameHeader]="headers().origin"
+        [valueHeader]="headers().power"
+      />
+    </section>
+
+    <section>
+      <h2 class="rule-head">{{ 'Livello del gear' | t }}</h2>
+      <p class="small muted">{{ 'Quanti personaggi sbloccati per livello.' | t }}</p>
+      <app-bar-chart
+        orientation="column"
+        [data]="gear()"
+        [caption]="'Personaggi per livello del gear' | t"
+        [format]="full"
+        [nameHeader]="headers().tier"
+        [valueHeader]="headers().count"
+      />
+    </section>
+
+    <section>
+      <h2 class="rule-head">{{ 'Stelle gialle' | t }}</h2>
+      <p class="small muted">{{ 'Quanti personaggi sbloccati per numero di stelle.' | t }}</p>
+      <app-bar-chart
+        orientation="column"
+        capLabels="all"
+        [data]="yellow()"
+        [caption]="'Personaggi per stelle gialle' | t"
+        [format]="full"
+        [nameHeader]="headers().stars"
+        [valueHeader]="headers().count"
+      />
+    </section>
+
+    <section>
+      <h2 class="rule-head">{{ 'Stelle rosse' | t }}</h2>
+      <p class="small muted">{{ 'Quanti personaggi sbloccati per numero di stelle.' | t }}</p>
+      <app-bar-chart
+        orientation="column"
+        capLabels="all"
+        [data]="red()"
+        [caption]="'Personaggi per stelle rosse' | t"
+        [format]="full"
+        [nameHeader]="headers().stars"
+        [valueHeader]="headers().count"
+      />
+    </section>
+  </div>
+}

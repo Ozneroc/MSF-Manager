@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { KNOWN_META } from '../../../core/data/known-meta';
 import { RosterEntry } from '../../../core/models';
@@ -8,11 +7,13 @@ import { NewsStore } from '../../../core/state/news.store';
 import { PlayerStore } from '../../../core/state/player.store';
 import { RosterStore } from '../../../core/state/roster.store';
 import { resolveKnownTeams } from '../../../core/state/teams-calc';
+import { TPipe } from '../../../core/i18n/t.pipe';
+import { LDatePipe } from '../../../core/i18n/ldate.pipe';
 
 /** What changed in the game since the last visit, read from game data. */
 @Component({
   selector: 'app-news-card',
-  imports: [DatePipe, RouterLink],
+  imports: [LDatePipe, TPipe, RouterLink],
   templateUrl: './news-card.html',
   styleUrl: './news-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

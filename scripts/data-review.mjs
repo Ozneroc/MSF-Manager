@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Data review — the first step of every data update (see docs/knowledge-base.md,
- * "Procedura aktualizacji"). Prints what in the hand-maintained data is out of date:
+ * "Procedura di aggiornamento"). Prints what in the hand-maintained data is out of date:
  * "as of" dates, character sources past their `until`, windows closing soon, past calendar
  * rows in the knowledge base, and the blog posts to look for since the last update.
  *
@@ -19,18 +19,18 @@ const SOON_DAYS = 14;
 const STALE_DAYS = 14;
 
 const MONTHS = [
-  'stycznia',
-  'lutego',
-  'marca',
-  'kwietnia',
-  'maja',
-  'czerwca',
-  'lipca',
-  'sierpnia',
-  'września',
-  'października',
-  'listopada',
-  'grudnia',
+  'gennaio',
+  'febbraio',
+  'marzo',
+  'aprile',
+  'maggio',
+  'giugno',
+  'luglio',
+  'agosto',
+  'settembre',
+  'ottobre',
+  'novembre',
+  'dicembre',
 ];
 
 /** Imports a data file by transpiling it (type-only imports are dropped). */
@@ -47,8 +47,8 @@ function localDate(d) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-/** "4 listopada 2026" → "2026-11-04". */
-function polishDate(text) {
+/** "4 novembre 2026" → "2026-11-04". */
+function parseAsOfDate(text) {
   const m = /(\d{1,2})\s+(\p{L}+)\s+(\d{4})/u.exec(text ?? '');
   const month = m ? MONTHS.indexOf(m[2].toLowerCase()) : -1;
   if (!m || month < 0) return undefined;
@@ -70,28 +70,28 @@ const [meta, sources, war, keys, guides] = await Promise.all([
   load('src/app/core/data/team-guides.ts'),
 ]);
 const kb = readFileSync(join(root, 'docs/knowledge-base.md'), 'utf8');
-const kbAsOf = polishDate(/\*\*Stan: ([^*]+)\*\*/.exec(kb)?.[1]);
+const kbAsOf = parseAsOfDate(/\*\*Aggiornato al: ([^*]+)\*\*/.exec(kb)?.[1]);
 
-console.log(`# Przegląd danych ręcznych — dziś ${today}`);
+console.log(`# Revisione dei dati manuali — oggi ${today}`);
 
-section('Daty „stan na” (starsze niż 14 dni = do aktualizacji)');
+section('Date «aggiornato al» (più vecchie di 14 giorni = da aggiornare)');
 const dates = [
-  ['known-meta.ts (drużyny)', meta.KNOWN_META_AS_OF],
-  ['character-sources.ts (źródła)', sources.CHARACTER_SOURCES_AS_OF],
-  ['war-meta.ts (Wojna)', war.WAR_META_AS_OF],
-  ['team-guides.ts (baza drużyn)', guides.TEAM_GUIDES_AS_OF],
+  ['known-meta.ts (team)', meta.KNOWN_META_AS_OF],
+  ['character-sources.ts (fonti)', sources.CHARACTER_SOURCES_AS_OF],
+  ['war-meta.ts (Guerra)', war.WAR_META_AS_OF],
+  ['team-guides.ts (guide team)', guides.TEAM_GUIDES_AS_OF],
   ['docs/knowledge-base.md', kbAsOf ? `${kbAsOf}` : undefined],
 ];
 let oldest = today;
 for (const [label, text] of dates) {
-  const iso = text?.includes('-') ? text : polishDate(text);
+  const iso = text?.includes('-') ? text : parseAsOfDate(text);
   if (!iso) {
-    line(`${label}: brak daty`);
+    line(`${label}: nessuna data`);
     continue;
   }
   if (iso < oldest) oldest = iso;
   const age = daysBetween(iso, today);
-  line(`${label.padEnd(32)} ${iso}  (${age} dni)${age > STALE_DAYS ? '  ← NIEAKTUALNE' : ''}`);
+  line(`${label.padEnd(32)} ${iso}  (${age} giorni)${age > STALE_DAYS ? '  ← SUPERATO' : ''}`);
 }
 
 const all = sources.CHARACTER_SOURCES;
@@ -103,28 +103,28 @@ const unsure = overdue.filter((s) => !settled.includes(s));
 const row = (s, extra) =>
   line(`${s.until}  ${s.name.padEnd(26)} ${extra}  | ${s.next ?? ''}`.slice(0, 160));
 
-section('Po terminie, status niepewny — aplikacja pokazuje „sprawdź w grze” (szukaj tych końców)');
-if (!unsure.length) line('brak');
+section('Scaduti, stato incerto — l\'app mostra «verifica nel gioco» (cerca queste scadenze)');
+if (!unsure.length) line('nessuno');
 for (const s of unsure) row(s, `${s.status} → expired`);
 
-section('Po terminie, aplikacja przełączyła na pewny status (zmień w danych, gdy potwierdzisz)');
-if (!settled.length) line('brak');
+section('Scaduti, l\'app è passata a uno stato certo (cambialo nei dati dopo la conferma)');
+if (!settled.length) line('nessuno');
 for (const s of settled) row(s, `${s.status} → ${s.afterUntil}`);
 
-section(`Okna kończące się w ciągu ${SOON_DAYS} dni`);
+section(`Finestre che si chiudono entro ${SOON_DAYS} giorni`);
 const soon = all
   .filter((s) => s.until && s.until >= today && daysBetween(today, s.until) <= SOON_DAYS)
   .sort((a, b) => a.until.localeCompare(b.until));
-if (!soon.length) line('brak');
+if (!soon.length) line('nessuna');
 for (const s of soon) row(s, s.status);
 
-section('Źródła bez danych (`unknown`) — sprawdź przyciskiem „Find” albo w nowych wpisach');
+section('Fonti senza dati (`unknown`) — verifica con il pulsante «Find» o nei nuovi post');
 const unknown = all.filter((s) => s.status === 'unknown');
-line(unknown.map((s) => s.name).join(', ') || 'brak');
+line(unknown.map((s) => s.name).join(', ') || 'nessuna');
 
-section('Kalendarz w bazie wiedzy — minione wiersze (potwierdź albo przenieś do historii)');
-// Only the table of what is ahead; past rows live under "### Minione".
-const calendar = kb.split('\n## Kalendarz')[1]?.split(/\n##+ /)[0] ?? '';
+section('Calendario nella base di conoscenza — righe passate (conferma o sposta nello storico)');
+// Only the table of what is ahead; past rows live under "### Passati".
+const calendar = kb.split('\n## Calendario')[1]?.split(/\n##+ /)[0] ?? '';
 const year = (kbAsOf ?? today).slice(0, 4);
 let pastRows = 0;
 for (const row of calendar.split('\n').filter((l) => l.startsWith('| ') && !l.startsWith('| Data'))) {
@@ -138,29 +138,29 @@ for (const row of calendar.split('\n').filter((l) => l.startsWith('| ') && !l.st
     line(`${iso}  ${row.split('|')[2]?.trim().slice(0, 110)}`);
   }
 }
-if (!pastRows) line('brak');
+if (!pastRows) line('nessuna');
 
-section('Do wyszukania (tylko skrawki — strony gry są z sesji niedostępne)');
+section('Da cercare (solo snippet — le pagine del gioco non sono raggiungibili dalla sessione)');
 const from = new Date(`${oldest}T12:00:00`);
 const posts = [];
 for (let d = new Date(from); localDate(d) <= today; d.setDate(d.getDate() + 1)) {
   posts.push(`blog-update-${d.getMonth() + 1}-${d.getDate()}-${String(d.getFullYear()).slice(2)}`);
 }
-line(`marvelstrikeforce.com/en/updates/<wpis>: ${posts.join(', ')}`);
-line('node scripts/read-posts.mjs index <katalog> — lista wpisów (środowisko „MSF-Manager”)');
-line('reguły sezonu Wojny, nowe postacie/drużyny, końce eventów z listy wyżej, Crucible, rajd');
+line(`marvelstrikeforce.com/en/updates/<post>: ${posts.join(', ')}`);
+line('node scripts/read-posts.mjs index <categoria> — elenco dei post (ambiente «MSF-Manager»)');
+line('regole della stagione di Guerra, nuovi personaggi/team, fine degli eventi della lista sopra, Crucible, raid');
 
-section('Liczby');
+section('Numeri');
 const byStatus = {};
 for (const s of all) byStatus[s.status] = (byStatus[s.status] ?? 0) + 1;
-line(`źródła: ${all.length} (${Object.entries(byStatus).map(([k, v]) => `${k} ${v}`).join(', ')})`);
-line(`drużyny z mety: ${meta.KNOWN_META.length}, obrony Wojny z kontrami: ${war.WAR_DEFENSES.length}, kluczowe postacie: ${keys.KEY_CHARACTERS.length}, poradniki drużyn: ${guides.TEAM_GUIDES.length}`);
+line(`fonti: ${all.length} (${Object.entries(byStatus).map(([k, v]) => `${k} ${v}`).join(', ')})`);
+line(`team della meta: ${meta.KNOWN_META.length}, difese di Guerra con counter: ${war.WAR_DEFENSES.length}, personaggi chiave: ${keys.KEY_CHARACTERS.length}, guide dei team: ${guides.TEAM_GUIDES.length}`);
 const guided = new Set(guides.TEAM_GUIDES.map((g) => g.team));
 const noGuide = meta.KNOWN_META.filter((t) => !guided.has(t.name)).map((t) => t.name);
-line(`drużyny z mety bez poradnika: ${noGuide.join(', ') || 'brak'}`);
+line(`team della meta senza guida: ${noGuide.join(', ') || 'nessuno'}`);
 const oldGuides = guides.TEAM_GUIDES.filter((g) => daysBetween(g.checked, today) > 30).map((g) => g.team);
-line(`poradniki sprawdzone ponad 30 dni temu: ${oldGuides.join(', ') || 'brak'}`);
+line(`guide verificate più di 30 giorni fa: ${oldGuides.join(', ') || 'nessuna'}`);
 console.log(
-  '\nDalej: wyszukaj, popraw dane (character-sources, known-meta, war-meta, key-characters),\n' +
-    'podnieś daty „stan na”, dopisz fakty do bazy wiedzy, prettier + testy + build.',
+  '\nPoi: cerca, correggi i dati (character-sources, known-meta, war-meta, key-characters),\n' +
+    'aggiorna le date «aggiornato al», aggiungi i fatti alla base di conoscenza, prettier + test + build.',
 );

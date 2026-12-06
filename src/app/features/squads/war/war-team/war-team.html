@@ -6,16 +6,16 @@
     </p>
     @if (status(); as st) {
       <p class="muted">
-        <span class="trend" [attr.data-trend]="st.trend">{{ trendLabels[st.trend] }}</span>
-        {{ st.note }} <span class="tiny">({{ st.confidence }})</span>
+        <span class="trend" [attr.data-trend]="st.trend">{{ trendLabels[st.trend] | t }}</span>
+        {{ st.note | t }} <span class="tiny">({{ st.confidence | t }})</span>
       </p>
     }
     @for (s of fit().swaps; track s.slot.label) {
       <p>
-        Zamiast <strong>{{ s.slot.label }}</strong> ({{ stateText(s.slot.state) }}):
+        {{ 'Al posto di' | t }} <strong>{{ s.slot.label }}</strong> ({{ stateText(s.slot.state) }}):
         <strong>{{ s.by.entry.name }}</strong> — {{ reasons(s.by) }}
         @if (s.slot.substitutes.length > 1) {
-          <span class="muted"> · też: {{ others(s.slot.substitutes) }}</span>
+          <span class="muted"> · {{ 'anche:' | t }} {{ others(s.slot.substitutes) }}</span>
         }
       </p>
     }
@@ -23,15 +23,17 @@
       <p>
         {{ slot.label }}: {{ slot.needs[0].text }}
         @if (slot.substitutes.length) {
-          <span class="muted"> · gotowi teraz zamiast: {{ others(slot.substitutes, 0) }}</span>
+          <span class="muted">
+            · {{ 'pronti ora al suo posto:' | t }} {{ others(slot.substitutes, 0) }}</span
+          >
         }
       </p>
     }
     @if (missing().length) {
-      <p class="muted">Brakuje: {{ missing().join(', ') }}</p>
+      <p class="muted">{{ 'Mancano:' | t }} {{ missing().join(', ') }}</p>
     }
     @if (fit().dropped.length) {
-      <p class="muted">Poza składem: {{ names(fit().dropped) }}</p>
+      <p class="muted">{{ 'Fuori squadra:' | t }} {{ names(fit().dropped) }}</p>
     }
   </div>
 </app-squad-card>

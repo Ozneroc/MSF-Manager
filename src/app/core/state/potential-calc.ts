@@ -1,5 +1,6 @@
 import { CharacterPotential, RosterEntry } from '../models';
 import { ABILITY_KEYS, MAX_YELLOW_STARS, OPTIMAL_POWER_SHARE } from './game-rules';
+import { t, translated } from '../i18n/i18n';
 
 /** Gaps below this are rounding noise (e.g. partially equipped gear slots). */
 const MIN_GAP = 1_000;
@@ -11,12 +12,12 @@ const MIN_GAP = 1_000;
  */
 export type DevStatus = 'maxed' | 'optimal' | 'developing' | 'locked';
 
-export const DEV_STATUS_LABELS: Record<DevStatus, string> = {
-  maxed: 'Wymaksowana — koniec farmienia',
-  optimal: 'Optymalna — przestań farmić',
-  developing: 'W rozwoju',
-  locked: 'Zablokowana',
-};
+export const DEV_STATUS_LABELS: Record<DevStatus, string> = translated({
+  maxed: 'Al massimo — farming finito',
+  optimal: 'Ottimale — smetti di farmare',
+  developing: 'In sviluppo',
+  locked: 'Bloccato',
+});
 
 export interface MemberPower {
   entry: RosterEntry;
@@ -58,13 +59,13 @@ export function memberPower(
       upgrades.push(`${entry.yellowStars}★→${MAX_YELLOW_STARS}★`);
     }
     if (potential.level && potential.level > entry.level) {
-      upgrades.push(`poz. ${entry.level}→${potential.level}`);
+      upgrades.push(t('liv. {a}→{b}', { a: entry.level, b: potential.level }));
     }
     if (potential.gearTier && potential.gearTier > entry.gearTier) {
       upgrades.push(`G${entry.gearTier}→G${potential.gearTier}`);
     }
     if (ABILITY_KEYS.some((k) => potential.abilities[k] > entry.abilities[k])) {
-      upgrades.push('umiejętności');
+      upgrades.push(t('abilità'));
     }
   }
   const realGap = gap >= MIN_GAP ? gap : 0;

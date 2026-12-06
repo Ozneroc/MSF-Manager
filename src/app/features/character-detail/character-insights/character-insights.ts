@@ -8,10 +8,12 @@ import { KitsStore } from '../../../core/state/kits.store';
 import { PlayerStore } from '../../../core/state/player.store';
 import { PotentialStore } from '../../../core/state/potential.store';
 import { ISO_CLASS_LABELS } from '../../../core/state/roster.mapper';
+import { TPipe } from '../../../core/i18n/t.pipe';
 
 /** Mechanics from the kit, and how players build the character (ISO-8 class, T4 order). */
 @Component({
   selector: 'app-character-insights',
+  imports: [TPipe],
   templateUrl: './character-insights.html',
   styleUrl: './character-insights.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

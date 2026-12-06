@@ -46,7 +46,7 @@ const DEFAULT_DEFENSE = 3;
 const MIN_STARS_KEY = 'msf.squads.minStars';
 
 /**
- * Squads the player marked as saved here ("Zapisałem"), per plan ("arena", "war:defense",
+ * Squads the player marked as saved here ("Salvata"), per plan ("arena", "war:defense",
  * "war:offense"…), until the game shows them.
  */
 type AcceptedSquads = Record<string, Squad[]>;
@@ -85,8 +85,8 @@ const EMPTY_TAB: TabSquads = {
 const keyOf = (squad: Squad) => [...squad].sort().join('|');
 
 const ROLE_LABELS: Record<string, string | undefined> = {
-  'war:defense': 'obrona',
-  'war:offense': 'atak',
+  'war:defense': 'difesa',
+  'war:offense': 'attacco',
 };
 
 function readJson<T>(key: string, fallback: T): T {
@@ -270,8 +270,8 @@ export class SquadsStore {
           taken: new Set([...taken, ...onDefense]),
         });
         plans = [
-          { id: 'war:defense', label: 'Obrona', plan: defense },
-          { id: 'war:offense', label: 'Atak', plan: offense },
+          { id: 'war:defense', label: 'Difesa', plan: defense },
+          { id: 'war:offense', label: 'Attacco', plan: offense },
         ];
       } else {
         plans = [{ id: tab, plan: plan(tab) }];
@@ -394,7 +394,7 @@ export class SquadsStore {
     this.load();
   }
 
-  /** "Odśwież": reloads only if the squads were loaded before. */
+  /** "Aggiorna": reloads only if the squads were loaded before. */
   refresh(): void {
     if (this._savedStatus() !== 'idle') this.reloadFromGame();
   }

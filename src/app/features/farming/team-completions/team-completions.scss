@@ -1,14 +1,19 @@
 :host {
   display: block;
+  margin-bottom: 36px;
+}
+
+.rule-head {
+  margin-top: 0;
 }
 
 .ranking-head p {
-  margin: 0 0 12px;
-  max-width: 760px;
+  max-width: 78ch;
+  margin: 0 0 16px;
 }
 
 .small {
-  font-size: 0.8rem;
+  font-size: 0.93rem;
 }
 
 .row {
@@ -17,39 +22,22 @@
   gap: 8px;
 }
 
-.farmed {
-  color: var(--c-success);
-}
-
 .more {
-  margin-top: 8px;
-}
-
-.completions {
-  margin-bottom: 16px;
-
-  h2 {
-    margin: 0 0 4px;
-  }
+  margin-top: 12px;
 }
 
 .completion-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 28px 32px;
 }
 
 .completion {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 12px;
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius);
-
-  &.now {
-    border-color: rgb(62 207 142 / 0.6);
-  }
+  padding-top: 10px;
+  border-top: 1px solid var(--ink);
 }
 
 .completion-head {
@@ -62,24 +50,18 @@
   > div {
     display: flex;
     flex-direction: column;
-    gap: 2px;
   }
-}
 
-.badge-now {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgb(62 207 142 / 0.18);
-  color: var(--c-success);
-  font-size: 0.7rem;
-  font-weight: 700;
-  white-space: nowrap;
+  strong {
+    font-size: 1.15rem;
+    font-stretch: 85%;
+  }
 }
 
 .missing-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -91,7 +73,7 @@
   }
 
   a {
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
   }
 }
@@ -104,15 +86,15 @@
   min-width: 0;
 }
 
+/* Shards complete: the wedge prints in magenta — promote now. */
+.full {
+  --bar-color: var(--magenta);
+}
+
 .completion-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   margin-top: auto;
-
-  button {
-    padding: 4px 12px;
-    font-size: 0.8rem;
-  }
 }

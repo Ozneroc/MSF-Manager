@@ -1,20 +1,48 @@
+import { translated } from '../i18n/i18n';
 import { EventInfo, EventType, Progress } from '../models';
 
-export const EVENT_TYPE_LABELS: Partial<Record<EventType, string>> = {
+export const EVENT_TYPE_LABELS: Partial<Record<EventType, string>> = translated({
   milestone: 'Milestone',
   blitz: 'Blitz',
-  tower: 'Wieża',
+  tower: 'Torre',
   raid: 'Raid',
-  raidSeason: 'Sezon raidów',
-  warSeason: 'Sezon wojen',
-  episodic: 'Kampania',
+  raidSeason: 'Stagione raid',
+  warSeason: 'Stagione di guerra',
+  episodic: 'Campagna',
   pickYourPoison: 'Pick Your Poison',
   battlePass: 'Battle Pass',
   strikePass: 'Strike Pass',
   bonus: 'Bonus',
-  donation: 'Donacje',
+  donation: 'Donazioni',
   info: 'Info',
-};
+});
+
+/** Families of event types, in the order the Events page shows them. */
+export type EventGroup = 'milestone' | 'blitz' | 'raid' | 'tower' | 'campaign' | 'war' | 'other';
+
+export const EVENT_GROUPS: readonly { id: EventGroup; types: readonly EventType[] }[] = [
+  { id: 'milestone', types: ['milestone'] },
+  { id: 'blitz', types: ['blitz'] },
+  { id: 'raid', types: ['raid', 'raidSeason'] },
+  { id: 'tower', types: ['tower'] },
+  { id: 'campaign', types: ['episodic', 'pickYourPoison'] },
+  { id: 'war', types: ['warSeason'] },
+];
+
+export const EVENT_GROUP_LABELS: Record<EventGroup, string> = translated({
+  milestone: 'Milestone',
+  blitz: 'Blitz',
+  raid: 'Raid',
+  tower: 'Torri',
+  campaign: 'Campagne',
+  war: 'Guerra',
+  other: 'Altro',
+});
+
+/** The family of an event type; passes, bonuses, donations and info fall under "other". */
+export function eventGroup(type: EventType): EventGroup {
+  return EVENT_GROUPS.find((g) => g.types.includes(type))?.id ?? 'other';
+}
 
 /** First bracket's progress, wherever the event type keeps it. */
 export function eventProgress(event: EventInfo): Progress | undefined {

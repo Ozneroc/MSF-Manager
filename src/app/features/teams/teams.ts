@@ -1,3 +1,4 @@
+import { asOfLabel } from '../../core/state/data-freshness';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -29,12 +30,14 @@ import {
   knownTeamFits,
 } from '../../core/state/teams-calc';
 import { TeamsStore } from '../../core/state/teams.store';
-import { CompactNumberPipe } from '../../shared/pipes/compact-number.pipe';
+import { CompactNumberPipe, formatNumber } from '../../shared/pipes/compact-number.pipe';
 import { CharacterAvatar } from '../../shared/ui/character-avatar';
 import { ProgressBar } from '../../shared/ui/progress-bar';
+import { t, translated } from '../../core/i18n/i18n';
+import { TPipe } from '../../core/i18n/t.pipe';
+import { Icon } from '../../shared/ui/icon';
 
 const TAB_KEY = 'msf.teams.tab';
-const COMPACT = new Intl.NumberFormat('pl-PL', { notation: 'compact', maximumFractionDigits: 2 });
 
 type TodoKind = 'unlock' | 'upgrade' | 'unknown';
 
@@ -57,12 +60,14 @@ interface TodoRow {
 @Component({
   selector: 'app-teams',
   imports: [
+    TPipe,
     NgTemplateOutlet,
     RouterLink,
     CompactNumberPipe,
     CharacterAvatar,
     ProgressBar,
     TeamGuidePanel,
+    Icon,
   ],
   templateUrl: './teams.html',
   styleUrl: './teams.scss',
@@ -78,12 +83,13 @@ export class Teams {
 
   protected readonly maxMissing = MAX_MISSING;
   protected readonly knownAsOf = KNOWN_META_AS_OF;
+  protected readonly asOfLabel = asOfLabel;
   protected readonly tabs: { id: TeamTab; label: string }[] = [
     { id: 'arena', label: 'Arena' },
-    { id: 'war', label: 'Wojna' },
-    { id: 'raids', label: 'Raidy' },
+    { id: 'war', label: 'Guerra' },
+    { id: 'raids', label: 'Raid' },
     { id: 'blitz', label: 'Blitz' },
-    { id: 'tower', label: 'Wieża' },
+    { id: 'tower', label: 'Torre' },
     { id: 'crucible', label: 'Crucible' },
   ];
 
@@ -102,10 +108,15 @@ export class Teams {
       : { ...fitTeams(this.state().teams, roster), unmatched: [], unrecognized: [] };
   });
 
-  protected readonly kindLabels: Record<TodoKind, string> = {
-    unlock: 'Odblokuj',
-    upgrade: 'Ulepsz',
-    unknown: 'Nieznana',
+  protected readonly kindLabels: Record<TodoKind, string> = translated({
+    unlock: 'Sblocca',
+    upgrade: 'Potenzia',
+    unknown: 'Sconosciuto',
+  });
+  protected readonly tones: Record<TodoKind, string | null> = {
+    unlock: 'act',
+    upgrade: null,
+    unknown: 'quiet',
   };
 
   /** Characters cannot exceed the player's level, so potentials are computed for it. */
@@ -182,11 +193,11 @@ export class Teams {
     });
   }
 
-  /** "G17→G20 · umiejętności · +455 tys. mocy" */
+  /** "G17→G20 · abilità · +455 Mila di potenza" */
   protected details(kind: TodoKind, power: MemberPower): string {
-    const parts = kind === 'unlock' ? ['potencjał przy 7★ i maks. gearze'] : [...power.upgrades];
-    if (power.gap) parts.push(`+${COMPACT.format(power.gap)} mocy`);
-    if (kind === 'upgrade') parts.push(`${Math.round(power.share * 100)}% maks.`);
+    const parts = kind === 'unlock' ? [t('potenziale a 7★ e gear max')] : [...power.upgrades];
+    if (power.gap) parts.push(t('+{n} di potenza', { n: formatNumber(power.gap, 'compact') }));
+    if (kind === 'upgrade') parts.push(t('{p}% del max', { p: Math.round(power.share * 100) }));
     return parts.join(' · ');
   }
 

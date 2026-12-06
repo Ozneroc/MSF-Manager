@@ -1,0 +1,23 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 40px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.rule-head {
+  margin-top: 0;
+}
+
+.small {
+  margin: 0 0 12px;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

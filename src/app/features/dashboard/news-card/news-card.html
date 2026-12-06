@@ -1,21 +1,23 @@
 @if (news(); as n) {
-  <section class="card news">
-    <div class="head">
-      <h2>Nowości od {{ n.since | date: 'd MMM, HH:mm' }}</h2>
+  <section class="news">
+    <h2 class="rule-head">
+      {{ 'Novità dal {d}' | t: { d: (n.since | ldate: 'd MMM, HH:mm') } }}
       @if (!empty()) {
-        <button type="button" (click)="store.markSeen()">Oznacz jako przeczytane</button>
+        <button type="button" class="quiet" (click)="store.markSeen()">
+          {{ 'Segna come letto' | t }}
+        </button>
       }
-    </div>
+    </h2>
     @if (empty()) {
-      <p class="muted small">Nic nowego w danych gry od ostatniej wizyty.</p>
+      <p class="muted small">{{ "Niente di nuovo nei dati di gioco dall'ultima visita." | t }}</p>
     }
     @if (n.newCharacters.length) {
       <div class="group">
-        <h3>Nowe postacie</h3>
+        <h3 class="cap">{{ 'Nuovi personaggi' | t }}</h3>
         <p>
           @for (e of n.newCharacters; track e.id; let last = $last) {
             <a [routerLink]="['/roster', e.id]">{{ e.name }}</a>
-            <span class="muted">{{ e.unlocked ? '' : ' (zablokowana)' }}</span
+            <span class="muted">{{ e.unlocked ? '' : ' (' + ('bloccato' | t) + ')' }}</span
             >{{ last ? '' : ', ' }}
           }
         </p>
@@ -23,7 +25,7 @@
     }
     @if (n.reworked.length) {
       <div class="group">
-        <h3>Zmienione umiejętności</h3>
+        <h3 class="cap">{{ 'Abilità modificate' | t }}</h3>
         <p>
           @for (e of n.reworked; track e.id; let last = $last) {
             <a [routerLink]="['/roster', e.id]">{{ e.name }}</a
@@ -32,39 +34,42 @@
         </p>
         @if (affectedTeams().length) {
           <p class="muted small">
-            Ocena drużyn {{ affectedTeams().join(', ') }} może być nieaktualna — przeróbka zmienia
-            ich siłę.
+            {{
+              'La valutazione dei team {teams} potrebbe non essere aggiornata — il rework ne cambia la forza.'
+                | t: { teams: affectedTeams().join(', ') }
+            }}
           </p>
         }
       </div>
     }
     @if (n.newEvents.length) {
       <div class="group">
-        <h3>Nowe eventy</h3>
+        <h3 class="cap">{{ 'Nuovi eventi' | t }}</h3>
         <ul>
           @for (e of n.newEvents; track e.id) {
             <li>
               <strong>{{ e.name }}</strong>
               <span class="muted">
-                {{ e.startTime * 1000 | date: 'd MMM, HH:mm' }} –
-                {{ e.endTime * 1000 | date: 'd MMM, HH:mm' }}
-                {{ qualifies(e.id) ? '' : '· nie kwalifikujesz się (jeszcze)' }}
+                {{ e.startTime * 1000 | ldate: 'd MMM, HH:mm' }} –
+                {{ e.endTime * 1000 | ldate: 'd MMM, HH:mm' }}
+                {{ qualifies(e.id) ? '' : '· ' + ('non sei (ancora) idoneo' | t) }}
               </span>
             </li>
           }
         </ul>
-        <a routerLink="/events" class="small">Wszystkie eventy →</a>
+        <a routerLink="/events" class="small">{{ 'Tutti gli eventi →' | t }}</a>
       </div>
     }
     @if (n.newTeams.length) {
       <div class="group">
-        <h3>Nowe drużyny (cechy w grze)</h3>
+        <h3 class="cap">{{ 'Nuovi team (tratti nel gioco)' | t }}</h3>
         <ul>
           @for (t of n.newTeams; track t.id) {
             <li>
               <strong>{{ t.name }}</strong>
               <span class="muted">
-                · masz {{ owned(t.members) }}/{{ t.members.length }}: {{ names(t.members) }}
+                · {{ 'ne hai' | t }} {{ owned(t.members) }}/{{ t.members.length }}:
+                {{ names(t.members) }}
               </span>
             </li>
           }
@@ -74,6 +79,9 @@
   </section>
 } @else if (store.since() === undefined) {
   <p class="muted small first">
-    Zapamiętuję stan gry — od następnej wizyty pokażę tu nowe postacie, przeróbki, eventy i drużyny.
+    {{
+      'Memorizzo lo stato del gioco — dalla prossima visita qui vedrai nuovi personaggi, rework, eventi e team.'
+        | t
+    }}
   </p>
 }

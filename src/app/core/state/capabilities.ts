@@ -1,5 +1,6 @@
 import { CharacterKit, RosterEntry } from '../models';
 import { tokens } from './synergy';
+import { t, translated } from '../i18n/i18n';
 
 /**
  * Mechanics a character brings, read from the words of its ability descriptions (as the game
@@ -40,11 +41,11 @@ export const CAPABILITIES: CapabilityDef[] = [
   { id: 'deathproof', label: 'Deathproof', group: 'protect', phrases: [['deathproof']] },
   {
     id: 'heal',
-    label: 'Leczenie',
+    label: 'Cura',
     group: 'sustain',
     phrases: [['heal'], ['heals'], ['healing'], ['regeneration']],
   },
-  { id: 'revive', label: 'Odradzanie', group: 'sustain', phrases: [['revive'], ['revives']] },
+  { id: 'revive', label: 'Resurrezione', group: 'sustain', phrases: [['revive'], ['revives']] },
   { id: 'cleanse', label: 'Cleanse', group: 'cleanse', phrases: [['cleanse'], ['cleanses']] },
   { id: 'stun', label: 'Stun', group: 'control', phrases: [['stun']] },
   { id: 'abilityBlock', label: 'Ability Block', group: 'control', phrases: [['ability', 'block']] },
@@ -55,16 +56,16 @@ export const CAPABILITIES: CapabilityDef[] = [
   { id: 'stealth', label: 'Stealth', group: 'control', phrases: [['stealth']] },
   { id: 'defenseDown', label: 'Defense Down', group: 'damage', phrases: [['defense', 'down']] },
   { id: 'bleed', label: 'Bleed', group: 'damage', phrases: [['bleed']] },
-  { id: 'aoe', label: 'Atak obszarowy', group: 'damage', phrases: [['all', 'enemies']] },
+  { id: 'aoe', label: 'Attacco ad area', group: 'damage', phrases: [['all', 'enemies']] },
 ];
 
-export const GROUP_LABELS: Record<CapabilityGroup, string> = {
-  protect: 'ochrona',
-  sustain: 'leczenie / odradzanie',
-  cleanse: 'oczyszczanie',
-  control: 'kontrola i tempo',
-  damage: 'obrażenia',
-};
+export const GROUP_LABELS: Record<CapabilityGroup, string> = translated({
+  protect: 'protezione',
+  sustain: 'cura / resurrezione',
+  cleanse: 'purificazione',
+  control: 'controllo e velocità',
+  damage: 'danni',
+});
 
 /** What a squad without it has no answer to (shown as a gap). */
 export const ESSENTIAL_GROUPS: CapabilityGroup[] = ['protect', 'sustain', 'cleanse'];
@@ -72,7 +73,8 @@ export const ESSENTIAL_GROUPS: CapabilityGroup[] = ['protect', 'sustain', 'clean
 const LABELS = new Map(CAPABILITIES.map((c) => [c.id, c]));
 
 export function capabilityLabel(id: Capability): string {
-  return LABELS.get(id)?.label ?? id;
+  const label = LABELS.get(id)?.label;
+  return label ? t(label) : id;
 }
 
 /** Mechanics named in any of the kit's abilities, in `CAPABILITIES` order. */

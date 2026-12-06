@@ -126,7 +126,7 @@ describe('fitCounter', () => {
   it('never offers a member the counter leaves out as its substitute', () => {
     const fit = fitCounter(
       {
-        label: 'Alpha + Jolt bez Ace',
+        label: 'Alpha + Jolt senza Ace',
         team: 'Alpha',
         plus: ['Jolt'],
         minus: ['Ace'],
@@ -139,7 +139,7 @@ describe('fitCounter', () => {
 
   it('leaves out members the counter says to skip', () => {
     const fit = fitCounter(
-      { label: 'Alpha bez Ace', team: 'Alpha', plus: ['Titan'], minus: ['Ace'], confidence: '' },
+      { label: 'Alpha senza Ace', team: 'Alpha', plus: ['Titan'], minus: ['Ace'], confidence: '' },
       input,
     );
     expect(fit.option.members.map((m) => m.id)).not.toContain('Ace');

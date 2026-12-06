@@ -6,11 +6,13 @@ import { SquadsStore } from '../../../../core/state/squads.store';
 import { SlotState, Substitute, TeamFit } from '../../../../core/state/war-plan';
 import { SquadCard } from '../../squad-card/squad-card';
 import { VERDICT_LABELS, names, substituteReasons, verdictText } from '../war-labels';
+import { t } from '../../../../core/i18n/i18n';
+import { TPipe } from '../../../../core/i18n/t.pipe';
 
 /** A meta War team against the roster: the squad to field now, substitutes and what to develop. */
 @Component({
   selector: 'app-war-team',
-  imports: [SquadCard],
+  imports: [TPipe, SquadCard],
   templateUrl: './war-team.html',
   styleUrl: './war-team.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,7 +38,7 @@ export class WarTeam {
   protected readonly names = names;
 
   protected stateText(state: SlotState): string {
-    return state === 'locked' ? 'nie masz' : 'brak w danych gry';
+    return state === 'locked' ? t("non ce l'hai") : t('assente nei dati di gioco');
   }
 
   protected reasons(sub: Substitute): string {

@@ -11,11 +11,22 @@ import { CharacterAvatar } from '../../../shared/ui/character-avatar';
 import { ProgressBar } from '../../../shared/ui/progress-bar';
 import { ORDER_LABELS, ORIGIN_LABELS, linkText, squadTitle } from '../squad-labels';
 import { TeamGuidePanel } from '../team-guide/team-guide';
+import { t } from '../../../core/i18n/i18n';
+import { Icon } from '../../../shared/ui/icon';
+import { TPipe } from '../../../core/i18n/t.pipe';
 
 /** One squad: members in order, power, synergy from the kits and why it fits. */
 @Component({
   selector: 'app-squad-card',
-  imports: [RouterLink, CompactNumberPipe, CharacterAvatar, ProgressBar, TeamGuidePanel],
+  imports: [
+    Icon,
+    TPipe,
+    RouterLink,
+    CompactNumberPipe,
+    CharacterAvatar,
+    ProgressBar,
+    TeamGuidePanel,
+  ],
   templateUrl: './squad-card.html',
   styleUrl: './squad-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -29,7 +40,7 @@ export class SquadCard {
   readonly index = input<number>();
   /**
    * Compact: members, power, synergy, one reason and the gaps only — the mechanics, all
-   * reasons and the full line-up note behind "Szczegóły".
+   * reasons and the full line-up note behind "Dettagli".
    */
   readonly compact = input(true);
   /** Without the card frame (inside another card). */
@@ -47,9 +58,9 @@ export class SquadCard {
   });
   /** Line-up advice in short (full text in the details). */
   protected readonly lineupShort = computed(() => {
-    const note = this.lineup()?.note;
-    if (!note) return undefined;
-    return note.includes('ustaw dowolnie') ? 'Kolejność dowolna.' : note;
+    const lineup = this.lineup();
+    if (!lineup?.note) return undefined;
+    return lineup.free ? t('Ordine libero.') : lineup.note;
   });
 
   protected readonly title = computed(() => squadTitle(this.option()));

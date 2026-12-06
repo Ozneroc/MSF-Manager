@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Coverage, GROUP_LABELS } from '../../../core/state/capabilities';
+import { TPipe } from '../../../core/i18n/t.pipe';
 
 /** A mechanic is scarce when this few of the strongest characters bring it. */
 const SCARCE = 2;
@@ -8,7 +9,7 @@ const SCARCE = 2;
 /** Which mechanics the strongest characters bring, rarest first. */
 @Component({
   selector: 'app-capabilities-panel',
-  imports: [RouterLink],
+  imports: [TPipe, RouterLink],
   templateUrl: './capabilities-panel.html',
   styleUrl: '../analysis-panel.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

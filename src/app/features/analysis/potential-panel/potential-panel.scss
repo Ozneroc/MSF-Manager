@@ -1,61 +1,72 @@
 .panel {
-  margin-bottom: 24px;
+  margin-bottom: 36px;
 }
 
-.title {
-  margin: 0 0 10px;
-  font-size: 1.1rem;
-}
-
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
+.rule-head {
+  margin-top: 0;
 }
 
 .lists {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 12px;
+  gap: 28px 32px;
 }
 
 h3 {
   margin: 0 0 2px;
-  font-size: 0.95rem;
 }
 
 ol {
-  margin: 8px 0 0;
-  padding-left: 20px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: item;
 }
 
 li {
-  margin-bottom: 6px;
-  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 6px 0 7px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.93rem;
+  counter-increment: item;
+
+  &::before {
+    content: counter(item);
+    width: 18px;
+    color: var(--ink-3);
+    font-weight: 700;
+    text-align: right;
+  }
+
+  &.muted::before {
+    content: none;
+  }
 
   a {
-    margin-right: 6px;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
   }
 
   app-progress-bar {
-    margin-top: 3px;
+    flex-basis: 100%;
+    margin: 3px 0 0 26px;
   }
 }
 
 .gain {
-  margin-left: 6px;
-  color: var(--c-success, #3ecf8e);
-  font-weight: 600;
+  margin-left: auto;
+  color: var(--cyan-ink);
+  font-weight: 700;
 }
 
 .small {
-  font-size: 0.85rem;
+  font-size: 0.93rem;
 }
 
 .tiny {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.86rem;
 }

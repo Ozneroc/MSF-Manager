@@ -1,34 +1,45 @@
 <header class="page-header">
   <div>
-    <h1>Wojna: meta a Twój roster</h1>
+    <h1>{{ 'Guerra: la meta e il tuo roster' | t }}</h1>
     <p>
-      Drużyny polecane teraz do Wojny porównane z Twoimi postaciami: co złożysz od razu, co z
-      zamiennikiem z Twojego rosteru, co rozwinąć — i czym bić obrony, które spotkasz.
+      {{
+        'I team consigliati ora per la Guerra confrontati con i tuoi personaggi: cosa componi subito, cosa con un sostituto dal tuo roster, cosa sviluppare — e con cosa battere le difese che incontrerai.'
+          | t
+      }}
     </p>
   </div>
 </header>
 
-<p class="small season card">
-  <strong>Dane z {{ asOf }}.</strong> {{ seasonNote }}
+<p class="small season">
+  <strong>{{ 'Dati del {d}.' | t: { d: asOfLabel(asOf) } }}</strong> {{ seasonNote | t }}
 </p>
 
-<nav class="views" aria-label="Widok">
+<nav class="segmented views" [attr.aria-label]="'Vista' | t">
   @for (v of views; track v.id) {
-    <button type="button" [class.active]="view() === v.id" (click)="select(v.id)">
-      {{ v.label }}
+    <button type="button" [attr.aria-pressed]="view() === v.id" (click)="select(v.id)">
+      {{ v.label | t }}
     </button>
   }
 </nav>
 
 @if (status() === 'error') {
-  <p class="state-message">Nie udało się wczytać rosteru.</p>
+  <p class="state-message">{{ 'Impossibile caricare il roster.' | t }}</p>
 } @else if (status() !== 'loaded') {
-  <p class="state-message">Wczytuję roster…</p>
+  <p class="state-message">{{ 'Caricamento roster…' | t }}</p>
 } @else {
   <p class="muted small">
-    Złożysz teraz {{ summary().defense }} z {{ plan().defense.length }} obron i
-    {{ summary().offense }} z {{ plan().offense.length }} ataków z mety; masz odpowiedź na
-    {{ summary().answered }} z {{ summary().defenses }} typowych obron.
+    {{
+      'Ora componi {d} difese su {dt} e {o} attacchi su {ot} della meta; hai una risposta a {a} difese tipiche su {at}.'
+        | t
+          : {
+              d: summary().defense,
+              dt: plan().defense.length,
+              o: summary().offense,
+              ot: plan().offense.length,
+              a: summary().answered,
+              at: summary().defenses,
+            }
+    }}
   </p>
 
   @if (view() === 'counters') {
@@ -41,19 +52,22 @@
     </div>
     @if (alternatives().length) {
       <section class="card alt small">
-        <strong>Mocne drużyny z Twojego rosteru spoza mety</strong>
+        <strong>{{ 'Team forti del tuo roster fuori dalla meta' | t }}</strong>
         <p class="muted">
-          Gdy drużyny z mety są daleko, te możesz wystawić od razu (bez gwarancji przeciw mecie):
+          {{
+            'Quando i team della meta sono lontani, questi puoi schierarli subito (senza garanzie contro la meta):'
+              | t
+          }}
         </p>
         <ul>
           @for (t of alternatives(); track t.id) {
             <li>
-              {{ t.name }} — {{ t.option.power | compactNumber }}, synergia
+              {{ t.name }} — {{ t.option.power | compactNumber }}, {{ 'sinergia' | t }}
               {{ (t.option.cohesion * 100).toFixed(0) }}%
             </li>
           }
         </ul>
-        <a routerLink="/squads/roster">Wszystkie drużyny z rosteru →</a>
+        <a routerLink="/squads/roster">{{ 'Tutti i team dal roster →' | t }}</a>
       </section>
     }
   }

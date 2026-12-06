@@ -1,46 +1,58 @@
-.news {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 20px;
-  border-color: var(--c-accent);
-}
+.rule-head {
+  margin-top: 0;
+  margin-bottom: 0;
 
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-
-  h2 {
-    margin: 0;
-    font-size: 1.05rem;
+  .quiet {
+    font-size: 0.93rem;
+    font-stretch: 100%;
   }
 }
 
 .group {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+
   h3 {
-    margin: 0 0 4px;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--c-text-muted);
+    margin: 0 0 3px;
   }
 
   p,
   ul {
     margin: 0;
-    font-size: 0.88rem;
   }
 
   ul {
-    padding-left: 18px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding-left: 14px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+      width: 7px;
+      height: 7px;
+      background: var(--yellow);
+    }
+  }
+
+  > a {
+    display: inline-block;
+    margin-top: 4px;
   }
 }
 
 .small {
-  font-size: 0.82rem;
+  font-size: 0.93rem;
+}
+
+.muted.small {
+  margin: 10px 0;
 }
 
 .first {

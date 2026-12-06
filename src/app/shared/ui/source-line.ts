@@ -1,28 +1,31 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CharacterSource, SOURCE_STATUS_LABELS } from '../../core/data/character-sources';
 import { SOURCE_TONE } from '../../core/state/sources';
+import { t } from '../../core/i18n/i18n';
+import { TPipe } from '../../core/i18n/t.pipe';
 
 /** Where a character's shards come from: a coloured status and the source (± next window). */
 @Component({
   selector: 'app-source-line',
+  imports: [TPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (source(); as s) {
       <span class="status" [attr.data-tone]="tone()">{{ label() }}</span>
-      <span class="text" [attr.title]="compact() ? s.source : null">{{ s.source }}</span>
+      <span class="text" [attr.title]="compact() ? (s.source | t) : null">{{ s.source | t }}</span>
       @if (!compact() && s.next) {
-        <span class="next">· {{ s.next }}</span>
+        <span class="next">· {{ s.next | t }}</span>
       }
       @if (!compact() && s.url) {
-        <a class="link" [href]="s.url" target="_blank" rel="noopener">źródło ↗</a>
+        <a class="link" [href]="s.url" target="_blank" rel="noopener">{{ 'fonte ↗' | t }}</a>
       }
     }
   `,
   styles: `
     :host {
       display: block;
-      font-size: 0.78rem;
-      color: var(--c-text-muted);
+      font-size: 0.86rem;
+      color: var(--ink-2);
       line-height: 1.4;
     }
     :host([compact]) .text {
@@ -46,13 +49,13 @@ import { SOURCE_TONE } from '../../core/state/sources';
       margin-right: 0;
     }
     .status[data-tone='good'] {
-      color: var(--c-success);
+      color: var(--cyan-ink);
     }
     .status[data-tone='warn'] {
-      color: var(--c-warning);
+      color: var(--yellow-ink);
     }
     .status[data-tone='bad'] {
-      color: var(--c-accent);
+      color: var(--magenta-ink);
     }
     .next {
       margin-left: 4px;
@@ -60,6 +63,7 @@ import { SOURCE_TONE } from '../../core/state/sources';
     .link {
       margin-left: 6px;
       color: inherit;
+      text-underline-offset: 3px;
     }
   `,
 })
@@ -70,7 +74,7 @@ export class SourceLine {
 
   protected readonly label = computed(() => {
     const s = this.source();
-    return s ? SOURCE_STATUS_LABELS[s.status] : '';
+    return s ? t(SOURCE_STATUS_LABELS[s.status]) : '';
   });
   protected readonly tone = computed(() => {
     const s = this.source();

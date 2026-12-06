@@ -1,37 +1,52 @@
 <section class="card panel">
   <h2>ISO-8</h2>
   <p class="muted tiny">
-    Klasa porównana z tym, co wybiera większość graczy (dane z API, Twoje 30 najsilniejszych
-    postaci). Zmiana klasy to też jej osobne rozwijanie — sprawdź koszt w grze.
+    {{
+      'Classe confrontata con quella scelta dalla maggior parte dei giocatori (dati API, i tuoi 30 personaggi più forti). Cambiare classe significa anche svilupparla da capo — verifica il costo nel gioco.'
+        | t
+    }}
   </p>
   <ul>
     @for (a of advice().slice(0, limit); track a.entry.id) {
       <li>
         <a [routerLink]="['/roster', a.entry.id]">{{ a.entry.name }}</a>
         @if (a.current) {
-          masz <strong>{{ labels[a.current] }}</strong
-          >&nbsp;<span class="muted">({{ pct(a.currentShare) }}% graczy)</span>, większość wybiera
+          {{ 'hai' | t }} <strong>{{ labels[a.current] }}</strong
+          >&nbsp;<span class="muted"
+            >({{ '{p}% dei giocatori' | t: { p: pct(a.currentShare) } }})</span
+          >, {{ 'la maggioranza sceglie' | t }}
         } @else {
-          bez klasy — większość wybiera
+          {{ 'senza classe — la maggioranza sceglie' | t }}
         }
         <strong class="good">{{ labels[a.best] }}</strong
         >&nbsp;<span class="muted">({{ pct(a.bestShare) }}%)</span>
       </li>
     } @empty {
-      <li class="muted">Twoje klasy ISO-8 zgadzają się z wyborem większości.</li>
+      <li class="muted">
+        {{ 'Le tue classi ISO-8 coincidono con la scelta della maggioranza.' | t }}
+      </li>
     }
     @if (advice().length > limit) {
-      <li class="muted">…i {{ advice().length - limit }} kolejnych (słabszych) postaci.</li>
+      <li class="muted">
+        {{ '…e altri {n} personaggi (più deboli).' | t: { n: advice().length - limit } }}
+      </li>
     }
   </ul>
   @if (lagging().length) {
-    <h3>Poziom ISO-8 w tyle</h3>
-    <p class="muted tiny">Zwykle masz poziom {{ usual() }}; te silne postacie są wyraźnie niżej.</p>
+    <h3>{{ 'Livello ISO-8 indietro' | t }}</h3>
+    <p class="muted tiny">
+      {{
+        'Di solito hai livello {n}; questi personaggi forti sono nettamente più in basso.'
+          | t: { n: usual() }
+      }}
+    </p>
     <ul>
       @for (e of lagging(); track e.id) {
         <li>
           <a [routerLink]="['/roster', e.id]">{{ e.name }}</a>
-          <span class="muted">{{ labels[e.iso.active!] }} · poziom {{ e.iso.level }}</span>
+          <span class="muted"
+            >{{ labels[e.iso.active!] }} · {{ 'livello {n}' | t: { n: e.iso.level } }}</span
+          >
         </li>
       }
     </ul>

@@ -1,67 +1,135 @@
-.section-title {
-  margin: 8px 0 12px;
-  color: var(--c-text-muted);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.segmented {
+  margin-bottom: 24px;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 12px;
-  margin-bottom: 28px;
+.group {
+  margin-bottom: 32px;
 }
 
-.event {
+.rule-head {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: baseline;
+  gap: 12px;
+}
 
-  h3 {
-    font-size: 1.05rem;
-  }
+.head-count {
+  color: var(--ink-2);
+  font-size: 0.93rem;
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+/* One event per row: what it is, where you are, what it gives, how long is left. */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1fr) 84px;
+  align-items: start;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
 
   p {
     margin: 0;
   }
 
-  &.upcoming {
-    opacity: 0.8;
+  &.upcoming h3 {
+    color: var(--ink-2);
   }
 }
 
-.event-head {
+.main {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 0;
+    font-size: 1.07rem;
+  }
 }
 
-.time,
 .sub,
 .small {
-  font-size: 0.8rem;
+  font-size: 0.93rem;
 }
 
+.sub {
+  color: var(--ink-2);
+}
+
+/* The long description stays two lines; the whole text is in the tooltip. */
 .details {
-  font-size: 0.9rem;
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .progress {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 8px;
+  gap: 5px;
 }
 
 .progress-row {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
+  font-size: 0.93rem;
+  font-weight: 600;
 }
 
 .shards {
-  margin: 4px 0 0;
-  color: var(--c-success);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--cyan-ink);
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+
+.time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  color: var(--ink-2);
+  font-size: 0.93rem;
+  white-space: nowrap;
+}
+
+.upcoming-head {
+  margin: 18px 0 0;
+}
+
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 16px;
+  }
+
+  .main {
+    grid-row: 1;
+  }
+
+  .time {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .progress,
+  .shards {
+    grid-column: 1 / -1;
+  }
+
+  .shards:empty {
+    display: none;
+  }
 }

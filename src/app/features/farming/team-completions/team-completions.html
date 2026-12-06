@@ -1,10 +1,12 @@
 @if (completions().length) {
-  <section class="card completions">
+  <section class="completions">
     <div class="ranking-head">
-      <h2>Drużyny do skompletowania</h2>
+      <h2 class="rule-head">{{ 'Team da completare' | t }}</h2>
       <p class="muted small">
-        Drużyny z listy, którym brakuje 1–2 postaci — ile shardów dzieli Cię od pełnego składu.
-        Kompletowanie podnosi miejsce brakujących postaci w rankingu powyżej.
+        {{
+          'Team in lista a cui mancano 1–2 personaggi — quanti shard ti separano dalla formazione completa. Completarli alza i personaggi mancanti nella classifica qui sopra.'
+            | t
+        }}
       </p>
     </div>
     <div class="completion-grid">
@@ -16,9 +18,9 @@
               <span class="muted small">{{ modes(c) }}</span>
             </div>
             @if (c.readyNow) {
-              <span class="badge-now">Możesz skompletować teraz</span>
+              <span class="tag" data-tone="act">{{ 'Puoi completarlo ora' | t }}</span>
             } @else {
-              <span class="muted small">brakuje {{ c.shardsMissing }} shardów</span>
+              <span class="muted small">{{ 'mancano {n} shard' | t: { n: c.shardsMissing } }}</span>
             }
           </header>
           <ul class="missing-list">
@@ -38,7 +40,7 @@
                   <app-progress-bar
                     [value]="m.owned"
                     [max]="m.needed"
-                    [style.--bar-color]="m.missing === 0 ? 'var(--c-success)' : null"
+                    [class.full]="m.missing === 0"
                   />
                   @if (m.missing > 0) {
                     <app-source-line [source]="sourceOf(m.entry)" compact />
@@ -49,16 +51,16 @@
           </ul>
           <footer class="completion-foot">
             <span class="muted small">
-              Masz {{ c.members.length - c.missing.length }}/{{ c.members.length }}
+              {{ 'Ne hai' | t }} {{ c.members.length - c.missing.length }}/{{ c.members.length }}
               @if (c.optimalMembers) {
-                · {{ c.optimalMembers }} optymalnie
+                · {{ '{n} al meglio' | t: { n: c.optimalMembers } }}
               }
             </span>
             @if (allInGoals(c)) {
-              <span class="farmed small">W celach ✓</span>
+              <span class="ok small">{{ 'Negli obiettivi ✓' | t }}</span>
             } @else {
               <button type="button" (click)="farmMissing(c)">
-                {{ c.missing.length === 1 ? 'Farmuj brakującą' : 'Farmuj brakujące' }}
+                {{ c.missing.length === 1 ? ('Farma il mancante' | t) : ('Farma i mancanti' | t) }}
               </button>
             }
           </footer>
@@ -68,7 +70,9 @@
     @if (completions().length > completionsPreview) {
       <button type="button" class="more" (click)="showAllCompletions.set(!showAllCompletions())">
         {{
-          showAllCompletions() ? 'Pokaż mniej' : 'Pokaż wszystkie (' + completions().length + ')'
+          showAllCompletions()
+            ? ('Mostra meno' | t)
+            : ('Mostra tutti ({n})' | t: { n: completions().length })
         }}
       </button>
     }

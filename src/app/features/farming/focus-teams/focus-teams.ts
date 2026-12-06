@@ -16,7 +16,9 @@ import {
 } from '../../../core/state/progression';
 import { PlanMember, TeamPlan } from '../../../core/state/team-plans';
 import { CharacterAvatar } from '../../../shared/ui/character-avatar';
-import { ProgressBar } from '../../../shared/ui/progress-bar';
+import { ColorBar, ColorPatch } from '../../../shared/ui/color-bar';
+import { t } from '../../../core/i18n/i18n';
+import { TPipe } from '../../../core/i18n/t.pipe';
 
 interface TierChip {
   tier: number;
@@ -28,7 +30,7 @@ interface TierChip {
 /** The player's gear frontier and the few teams to concentrate scarce resources on. */
 @Component({
   selector: 'app-focus-teams',
-  imports: [RouterLink, CharacterAvatar, ProgressBar],
+  imports: [TPipe, RouterLink, CharacterAvatar, ColorBar],
   templateUrl: './focus-teams.html',
   styleUrl: './focus-teams.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -67,25 +69,36 @@ export class FocusTeams {
     () => new Map(this.farming.goals().map((g) => [g.characterId, g])),
   );
 
+  protected patches(plan: TeamPlan): ColorPatch[] {
+    return plan.members.map((m) => ({
+      share: m.share,
+      done: m.done,
+      missing: !m.member.entry?.unlocked,
+      label: `${m.member.name}: ${(m.share * 100).toFixed(0)}%`,
+    }));
+  }
+
   protected modes(plan: TeamPlan): string {
     return plan.team.modes.map((m) => MODE_LABELS[m]).join(' · ');
   }
 
   /** The member's best ranked action, or why there is none. */
   protected next(member: PlanMember): string {
-    if (member.member.unknown) return 'brak w danych gry';
-    if (member.done) return 'gotowa na Twój etap ✓';
+    if (member.member.unknown) return t('assente nei dati di gioco');
+    if (member.done) return t('pronto per il tuo livello ✓');
     const rec = member.member.entry && this.advisor.byId().get(member.member.entry.id);
     const entry = member.member.entry;
     const source = entry && this.advisor.sourceOf(entry);
     if (!rec) {
       return entry && !entry.unlocked && source
-        ? `${SOURCE_STATUS_LABELS[source.status]}${source.next ? ` — ${source.next}` : ''}`
-        : 'bez opłacalnych ruchów';
+        ? t(SOURCE_STATUS_LABELS[source.status]) + (source.next ? ` — ${t(source.next)}` : '')
+        : t('nessuna mossa conveniente');
     }
     const offer = rec.offer ? ` · ${offerSummary(rec.offer)}` : '';
     const where =
-      rec.kind !== 'upgrade' && rec.source ? ` · ${SOURCE_STATUS_LABELS[rec.source.status]}` : '';
+      rec.kind !== 'upgrade' && rec.source
+        ? ` · ${t(SOURCE_STATUS_LABELS[rec.source.status])}`
+        : '';
     return `#${rec.rank}: ${actionSummary(rec)}${offer}${where}`;
   }
 

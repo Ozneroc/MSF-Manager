@@ -1,31 +1,38 @@
-<main class="login card">
+<main class="login">
   <div class="brand">
-    <span class="logo">MSF</span>
-    <span class="brand-name">Assistant</span>
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="brand-name">MSF Assistant</span>
+    <button type="button" class="lang-btn" (click)="toggleLang()">
+      {{ lang() === 'it' ? 'EN' : 'IT' }}
+    </button>
   </div>
 
-  <h1>Pomocnik do Marvel Strike Force</h1>
+  <h1>{{ 'Assistente per Marvel Strike Force' | t }}</h1>
   <p class="muted">
-    Zaloguj się kontem Scopely, aby zobaczyć swój roster, eventy i sojusz. Aplikacja tylko odczytuje
-    dane — nie wykonuje akcji w grze.
+    {{
+      "Accedi con il tuo account Scopely per vedere roster, eventi e alleanza. L'app legge soltanto i dati — non esegue azioni nel gioco."
+        | t
+    }}
   </p>
 
   @if (lastEnd(); as end) {
     <p class="notice">
-      Sesja zakończyła się {{ end.at | date: 'd.MM, HH:mm' }}: {{ end.reason }}. Zaloguj się
-      ponownie.
+      {{
+        'Sessione terminata il {at}: {reason}. Accedi di nuovo.'
+          | t: { at: (end.at | ldate: 'd/MM, HH:mm'), reason: (end.reason | t) }
+      }}
     </p>
   } @else if (expired()) {
-    <p class="notice">Sesja wygasła. Zaloguj się ponownie.</p>
+    <p class="notice">{{ 'Sessione scaduta. Accedi di nuovo.' | t }}</p>
   }
 
   <button type="button" class="primary" [disabled]="redirecting()" (click)="login()">
-    {{ redirecting() ? 'Przekierowywanie…' : 'Zaloguj kontem Scopely' }}
+    {{ redirecting() ? ('Reindirizzamento…' | t) : ('Accedi con account Scopely' | t) }}
   </button>
-  <button type="button" (click)="demo()">Wypróbuj na danych testowych</button>
+  <button type="button" (click)="demo()">{{ 'Prova con dati di esempio' | t }}</button>
 
   <p class="links muted">
-    <a href="/privacy.html">Polityka prywatności</a> ·
-    <a href="/tos.html">Warunki korzystania</a>
+    <a href="/privacy.html">{{ 'Informativa sulla privacy' | t }}</a> ·
+    <a href="/tos.html">{{ "Termini d'uso" | t }}</a>
   </p>
 </main>

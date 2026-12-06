@@ -1,19 +1,28 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-/** Gear tier badge, colored by tier band. */
+/** Gear tier: the number in key ink with a swatch of its tier band. */
 @Component({
   selector: 'app-gear-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `G{{ tier() }}`,
+  template: `<span class="band"></span>G{{ tier() }}`,
   host: { '[style.--gear-color]': 'color()', '[attr.title]': '"Gear tier " + tier()' },
   styles: `
     :host {
-      display: inline-block;
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #0b0d17;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 5px 0 3px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      font-size: 0.86rem;
+      font-stretch: 80%;
+      font-weight: 800;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .band {
+      width: 8px;
+      height: 8px;
       background: var(--gear-color);
     }
   `,
@@ -23,11 +32,11 @@ export class GearBadge {
 
   protected readonly color = computed(() => {
     const tier = this.tier();
-    if (tier >= 20) return 'var(--c-gear-20)';
-    if (tier >= 17) return 'var(--c-gear-17)';
-    if (tier >= 13) return 'var(--c-gear-13)';
-    if (tier >= 9) return 'var(--c-gear-9)';
-    if (tier >= 5) return 'var(--c-gear-5)';
-    return 'var(--c-gear-1)';
+    if (tier >= 20) return 'var(--magenta)';
+    if (tier >= 17) return '#129c8f';
+    if (tier >= 13) return 'var(--origin-skill)';
+    if (tier >= 9) return 'var(--violet)';
+    if (tier >= 5) return 'var(--cyan)';
+    return 'var(--green)';
   });
 }

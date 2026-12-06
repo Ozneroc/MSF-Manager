@@ -1,3 +1,4 @@
+import { asOfLabel } from '../../../core/state/data-freshness';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { KEY_CHARACTERS } from '../../../core/data/key-characters';
@@ -10,6 +11,7 @@ import { TeamFit, warPlan } from '../../../core/state/war-plan';
 import { CompactNumberPipe } from '../../../shared/pipes/compact-number.pipe';
 import { WarCounters } from './war-counters/war-counters';
 import { WarTeam } from './war-team/war-team';
+import { TPipe } from '../../../core/i18n/t.pipe';
 
 type View = 'defense' | 'offense' | 'counters';
 const VIEW_KEY = 'msf.war.view';
@@ -23,7 +25,7 @@ const ALTERNATIVES = 3;
  */
 @Component({
   selector: 'app-war',
-  imports: [RouterLink, CompactNumberPipe, WarCounters, WarTeam],
+  imports: [TPipe, RouterLink, CompactNumberPipe, WarCounters, WarTeam],
   templateUrl: './war.html',
   styleUrl: './war.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,12 +36,13 @@ export class War {
 
   protected readonly status = this.roster.status;
   protected readonly asOf = WAR_META_AS_OF;
+  protected readonly asOfLabel = asOfLabel;
   protected readonly seasonNote = WAR_SEASON_NOTE;
   protected readonly view = signal<View>(readView());
   protected readonly views: { id: View; label: string }[] = [
-    { id: 'defense', label: 'Obrona' },
-    { id: 'offense', label: 'Atak' },
-    { id: 'counters', label: 'Kontry' },
+    { id: 'defense', label: 'Difesa' },
+    { id: 'offense', label: 'Attacco' },
+    { id: 'counters', label: 'Counter' },
   ];
 
   protected readonly plan = computed(() =>

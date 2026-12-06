@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AbilityOrder } from '../../../core/state/insights';
 import { ABILITY_LABELS } from '../../../core/state/game-rules';
+import { TPipe } from '../../../core/i18n/t.pipe';
 
 /** Abilities in the order most players develop them, with the next one to raise. */
 @Component({
   selector: 'app-ability-order-panel',
-  imports: [RouterLink],
+  imports: [TPipe, RouterLink],
   templateUrl: './ability-order-panel.html',
   styleUrl: '../analysis-panel.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

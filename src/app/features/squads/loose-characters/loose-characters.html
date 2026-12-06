@@ -1,5 +1,7 @@
 @if (!loose().length) {
-  <p class="muted small">Wszystkie Twoje najsilniejsze wolne postacie są już w propozycjach.</p>
+  <p class="muted small">
+    {{ 'Tutti i tuoi personaggi liberi più forti sono già nelle proposte.' | t }}
+  </p>
 }
 <ul class="list">
   @for (l of loose(); track l.entry.id) {
@@ -20,13 +22,15 @@
       </a>
       <span class="small partners">
         @if (l.partners[0]; as p) {
-          najlepiej z <strong>{{ p.entry.name }}</strong>
+          {{ 'meglio con' | t }} <strong>{{ p.entry.name }}</strong>
           <span class="muted">({{ link(p.link) }})</span>
           @if (l.partners.length > 1) {
-            <span class="muted">, też: {{ others(l.partners) }}</span>
+            <span class="muted">, {{ 'anche:' | t }} {{ others(l.partners) }}</span>
           }
         } @else {
-          <span class="muted">brak wyraźnych synergii — pasuje głównie mocą (np. Blitz)</span>
+          <span class="muted">{{
+            'nessuna sinergia evidente — conta soprattutto la potenza (es. Blitz)' | t
+          }}</span>
         }
       </span>
     </li>

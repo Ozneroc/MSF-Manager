@@ -118,7 +118,7 @@ describe('AuthService + msfApiInterceptor', () => {
 
     expect(auth.mode()).toBeNull();
     expect(localStorage.getItem('msf.auth.tokens')).toBeNull();
-    expect(auth.lastSessionEnd()?.reason).toContain('refresh tokenu');
+    expect(auth.lastSessionEnd()?.reason).toContain('refresh token');
   });
 
   it('on 401 refreshes the token and retries the call once', () => {

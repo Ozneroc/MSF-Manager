@@ -3,7 +3,7 @@ import type { GameSnapshot } from '../../state/news';
 const DAY_MS = 24 * 3600 * 1000;
 
 /**
- * Demo-only "last visit": today's game minus a few things, so the demo shows what Nowości
+ * Demo-only "last visit": today's game minus a few things, so the demo shows what Novità
  * looks like (new characters, reworks, new events and a new team trait).
  */
 export function mockPreviousSnapshot(current: GameSnapshot): GameSnapshot {

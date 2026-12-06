@@ -2,11 +2,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px 10px;
   margin-bottom: 20px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 
   input[type='search'] {
-    flex: 1 1 220px;
+    flex: 1 1 240px;
   }
 }
 
@@ -14,21 +17,35 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.9rem;
-  color: var(--c-text-muted);
+  color: var(--ink-2);
   cursor: pointer;
-
-  input {
-    accent-color: var(--c-accent);
-  }
 }
 
-.grid {
+.head {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: var(--roster-cols);
   gap: 12px;
+  padding: 0 0 6px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 0.79rem;
+  font-stretch: 75%;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
 
-  .state-message {
-    grid-column: 1 / -1;
+.table {
+  --roster-cols: 32px minmax(160px, 1.3fr) 92px 56px 64px 72px 76px minmax(0, 1.7fr)
+    minmax(0, 1.1fr);
+}
+
+.num {
+  text-align: right;
+}
+
+@media (max-width: 860px) {
+  .head {
+    display: none;
   }
 }

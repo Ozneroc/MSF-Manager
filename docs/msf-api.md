@@ -1,76 +1,76 @@
-# MSF API — ściąga
+# MSF API — promemoria
 
-Stan: specyfikacja **„Marvel Strike Force Api”, beta 0.2.1**, zapisana w
-[`msf-api-spec.json`](msf-api-spec.json) (OpenAPI). Strona
-`developer.marvelstrikeforce.com/beta/index.html` jest z kontenerów sesji niedostępna (DNS),
-więc **czytaj lokalny plik** — np. `python3 -c "import json; s=json.load(open('docs/msf-api-spec.json')); print(s['paths']['/player/v1/squads'])"`.
-Na żywym API nic z tego nie było jeszcze sprawdzone (brak dostępu do serwera z sesji).
+Stato: specifica **«Marvel Strike Force Api», beta 0.2.1**, salvata in
+[`msf-api-spec.json`](msf-api-spec.json) (OpenAPI). La pagina
+`developer.marvelstrikeforce.com/beta/index.html` non è raggiungibile dai container della sessione
+(DNS), quindi **leggi il file locale** — es. `python3 -c "import json; s=json.load(open('docs/msf-api-spec.json')); print(s['paths']['/player/v1/squads'])"`.
+Nulla di tutto ciò è stato ancora verificato sull'API reale (nessun accesso al server dalla sessione).
 
-## Dostęp
+## Accesso
 
-- Baza: `https://api.marvelstrikeforce.com`. Każde zapytanie: `x-api-key: 17wMKJLRxy3pYDCKG5ciP7VSU45OVumB2biCzzgw`
-  (publiczny klucz ze specyfikacji), `User-Agent` (przeglądarka ustawia sama), `Authorization: Bearer <token>`.
-- OAuth2 Authorization Code + PKCE na Hydra: `https://hydra-public.prod.m3.scopelypv.com/oauth2/auth` i `/oauth2/token`.
-  Klient SPA aplikacji: `cc73949e-3077-434a-895e-716745f5bc48`, redirect `/auth/callback`
-  (`src/app/core/config/msf-config.ts`). Token odświeżany przez `POST /util/v1/gatedRefresh`.
-- Zakresy na liście OAuth (`securitySchemes`): `m3p.f.pr.pro` (profil), `m3p.f.pr.ros` (roster i składy),
-  `m3p.f.pr.inv` (ekwipunek, wishlist), `m3p.f.pr.act` (eventy), `m3p.f.pr.buy` (oferty — brak tras),
-  `m3p.f.ar.pro` (sojusz), `openid`, `offline`. Aplikacja prosi o wszystkie poza `pr.buy`.
-- **Brak na liście OAuth** (choć tagi tras ich używają): `m3p.f.ar.ros` (rostery i składy członków
-  sojuszu), `m3p.x.pw.pro` (kody promocyjne), `m3p.x.aw.pro` (zaproszenia/akcje sojuszu). Tagi
-  `m3p.f.ar.raid`, `ar.war`, `ar.inv`, `ar.act`, „Time Heist” nie mają żadnej trasy. Czy da się dostać
-  `ar.ros` — sprawdzić w Developer Portal lub na Discordzie `#api-faq`.
-- Trasy `/game/v1/*` działają z dowolnym ważnym tokenem (także client-credentials).
+- Base: `https://api.marvelstrikeforce.com`. Ogni richiesta: `x-api-key: 17wMKJLRxy3pYDCKG5ciP7VSU45OVumB2biCzzgw`
+  (chiave pubblica dalla specifica), `User-Agent` (il browser lo imposta da solo), `Authorization: Bearer <token>`.
+- OAuth2 Authorization Code + PKCE su Hydra: `https://hydra-public.prod.m3.scopelypv.com/oauth2/auth` e `/oauth2/token`.
+  Client SPA dell'app: `cc73949e-3077-434a-895e-716745f5bc48`, redirect `/auth/callback`
+  (`src/app/core/config/msf-config.ts`). Token rinnovato tramite `POST /util/v1/gatedRefresh`.
+- Scope nell'elenco OAuth (`securitySchemes`): `m3p.f.pr.pro` (profilo), `m3p.f.pr.ros` (roster e squadre),
+  `m3p.f.pr.inv` (inventario, wishlist), `m3p.f.pr.act` (eventi), `m3p.f.pr.buy` (offerte — nessuna rotta),
+  `m3p.f.ar.pro` (alleanza), `openid`, `offline`. L'app li chiede tutti tranne `pr.buy`.
+- **Assenti dall'elenco OAuth** (benché i tag delle rotte li usino): `m3p.f.ar.ros` (roster e squadre dei
+  membri dell'alleanza), `m3p.x.pw.pro` (codici promozionali), `m3p.x.aw.pro` (inviti/azioni dell'alleanza).
+  I tag `m3p.f.ar.raid`, `ar.war`, `ar.inv`, `ar.act`, «Time Heist» non hanno alcuna rotta. Se si possa
+  ottenere `ar.ros` — verificare nel Developer Portal o su Discord `#api-faq`.
+- Le rotte `/game/v1/*` funzionano con qualsiasi token valido (anche client-credentials).
 
-## Limity i błędy
+## Limiti ed errori
 
-- **472 RESPONSE_TOO_LARGE** (przykład `maxLength: 472000`) — dziel na strony (`page`, `perPage`,
-  `meta.perTotal`) i przycinaj (`itemFormat=id`, `pieceInfo=none`, `traitFormat=id`, `lang=none`).
-  Lista postaci z kitami: strony po 40; zwykła lista postaci: po 100; eventy: po 25.
-- **344 UNCHANGED** z parametrem `since=<meta.asOf>` — tylko roster, ekwipunek, wishlist, składy gracza.
-- 464 NO_ACCESS (np. członek sojuszu nie udostępnia rosteru), 474 BANNED, 422 PROHIBITED_VALUE,
-  552 RESTARTING / 553 MAINTENANCE, 500. **Limitu zapytań (429) specyfikacja nie opisuje.**
-- Refresh token jednorazowy; ponowne użycie w ciągu 20 s → **473 GATED**; ponowne użycie na serwerze
-  OAuth unieważnia cały łańcuch tokenów.
-- `meta.hashes` (`events`, `drops`, `locs`, `nodes`, `chars`, `other`, `all`) zmieniają się, gdy
-  zmieniają się dane gry — cache danych gry jest unieważniany po hashu (`ApiCache.gameData`),
-  bez hasha TTL 12 h. Zastrzeżenie: węzły kampanii eventowych mogą zależeć od trwającego eventu,
-  a hash `nodes` może się wtedy nie zmienić.
+- **472 RESPONSE_TOO_LARGE** (esempio `maxLength: 472000`) — dividi in pagine (`page`, `perPage`,
+  `meta.perTotal`) e sfoltisci (`itemFormat=id`, `pieceInfo=none`, `traitFormat=id`, `lang=none`).
+  Elenco personaggi con kit: pagine da 40; elenco personaggi normale: da 100; eventi: da 25.
+- **344 UNCHANGED** con il parametro `since=<meta.asOf>` — solo roster, inventario, wishlist, squadre del giocatore.
+- 464 NO_ACCESS (es. un membro dell'alleanza non condivide il roster), 474 BANNED, 422 PROHIBITED_VALUE,
+  552 RESTARTING / 553 MAINTENANCE, 500. **La specifica non descrive un limite di richieste (429).**
+- Refresh token monouso; riutilizzo entro 20 s → **473 GATED**; il riutilizzo sul server OAuth
+  invalida l'intera catena di token.
+- `meta.hashes` (`events`, `drops`, `locs`, `nodes`, `chars`, `other`, `all`) cambiano quando
+  cambiano i dati del gioco — la cache dei dati di gioco viene invalidata in base all'hash
+  (`ApiCache.gameData`), senza hash TTL 12 h. Avvertenza: i nodi delle campagne evento possono
+  dipendere dall'evento in corso e l'hash `nodes` può allora non cambiare.
 
-## Parametry, których używa aplikacja (i po co)
+## Parametri usati dall'app (e a cosa servono)
 
-| Trasa | Parametry | Po co |
+| Rotta | Parametri | A cosa serve |
 |---|---|---|
-| `/game/v1/characters` | `status=playable, itemFormat=id, starItems=full, abilityKits=none, …` | lista postaci; `starItems[0]` = shard żółtych gwiazdek |
-| `/game/v1/characters` (kity) | `abilityKits=max, charAdoption=full, starItems=none`, strony po 40 | opisy umiejętności na maks. poziomie, `iso8ClassAdoption`, `abilityAdoption` (T4) |
-| `/game/v1/characterInstances/{id}` | `level`, `red`, `iso8=<klasa>,max`, opcjonalnie `yellow` | moc maks. dla poziomu gracza; bez `level` API przyjmuje limit gry (110) |
-| `/game/v1/characterInstanceCaps` | — | maks. gear i umiejętności na każdy poziom postaci |
-| `/game/v1/upgradeData/{fieldId}` | `yellowStarTotalShards`, `yellowStarTotalCosts`, `abilityUpgradeCosts` | koszty gwiazdek i umiejętności (9 z 12 pól nieużywane) |
-| `/player/v1/events` | `objRewards=full, itemFormat=id, pieceInfo=none` | eventy gracza z nagrodami progów i postępem |
-| `/game/v1/events` | `itemFormat=id, pieceInfo=none`, strony po 25 | wszystkie eventy gry (też te, do których gracz się nie kwalifikuje) |
-| `/game/v1/episodics/campaign` + `/{type}/{id}` | `nodeRewards=full, nodeInfo=part, itemFormat=id`; przy 472 po rozdziałach `/{id}/{n}` | gdzie dropią shardy (węzły kampanii i kampanii eventowych z `EventInfo.episodic.ids`) |
-| `/game/v1/orbRewards/{itemId}` + `/game/v1/items/{itemId}` | `itemFormat=id` | zawartość orbów (orb rozpoznawany po „orb” w id; NOT_FOUND = nie orb) i nazwa |
-| `/player/v1/squads` | `since` | zapisane składy gracza per zakładka (tylko odczyt — zapisywać składów przez API się nie da) |
-| `/game/v1/analysis/teamOrder/{tab}` | — | najczęstsze ustawienia składów wśród graczy (w becie bywa puste / 5xx — fallback `known-meta.ts`) |
+| `/game/v1/characters` | `status=playable, itemFormat=id, starItems=full, abilityKits=none, …` | elenco personaggi; `starItems[0]` = shard delle stelle gialle |
+| `/game/v1/characters` (kit) | `abilityKits=max, charAdoption=full, starItems=none`, pagine da 40 | descrizioni delle abilità al livello max, `iso8ClassAdoption`, `abilityAdoption` (T4) |
+| `/game/v1/characterInstances/{id}` | `level`, `red`, `iso8=<classe>,max`, opzionale `yellow` | potenza max per il livello del giocatore; senza `level` l'API assume il limite del gioco (110) |
+| `/game/v1/characterInstanceCaps` | — | gear e abilità max per ogni livello del personaggio |
+| `/game/v1/upgradeData/{fieldId}` | `yellowStarTotalShards`, `yellowStarTotalCosts`, `abilityUpgradeCosts` | costi di stelle e abilità (9 campi su 12 inutilizzati) |
+| `/player/v1/events` | `objRewards=full, itemFormat=id, pieceInfo=none` | eventi del giocatore con ricompense delle soglie e progresso |
+| `/game/v1/events` | `itemFormat=id, pieceInfo=none`, pagine da 25 | tutti gli eventi del gioco (anche quelli per cui il giocatore non è idoneo) |
+| `/game/v1/episodics/campaign` + `/{type}/{id}` | `nodeRewards=full, nodeInfo=part, itemFormat=id`; con 472 per capitoli `/{id}/{n}` | dove droppano gli shard (nodi delle campagne e delle campagne evento da `EventInfo.episodic.ids`) |
+| `/game/v1/orbRewards/{itemId}` + `/game/v1/items/{itemId}` | `itemFormat=id` | contenuto degli orb (orb riconosciuto da «orb» nell'id; NOT_FOUND = non è un orb) e nome |
+| `/player/v1/squads` | `since` | squadre salvate del giocatore per scheda (solo lettura — non si possono salvare squadre tramite API) |
+| `/game/v1/analysis/teamOrder/{tab}` | — | disposizioni di squadra più comuni tra i giocatori (in beta a volte vuoto / 5xx — fallback `known-meta.ts`) |
 
-## Nieużywane, a wartościowe (pomysły)
+## Inutilizzati ma preziosi (idee)
 
-- `claimableTiers` / `claimableTiersPremium` w postępie eventów → przypomnienie o nieodebranych nagrodach
-  (odebrać przez API się nie da — brak trasy).
-- `Requirements` / `CharacterFilter` w eventach → tablica gotowości na wszystkie eventy.
-- `gearTiers=full` + `pieceFlatCost=full` + `/game/v1/items/{id}/characters` → kalkulator gearu.
-- `/player/v1/itemWishlist` (`pr.inv`) → synchronizacja listy życzeń.
-- `/player/v1/alliance/card` i `/members` (`ar.pro`, aplikacja już ma) → panel sojuszu.
-- `/game/v1/dds`, `/game/v1/raids/{id}`, `/game/v1/survivalTowers`, `/game/v1/pickYourPoison` → wymagania DD, rajdów, wież.
-- `DELETE /player/v1/auth/consents` → prawdziwe „wyloguj i cofnij dostęp”.
-- Brak w API: zawartość sklepów i ofert, stan rajdu/wojny gracza, pole „gdzie dropi” przy przedmiocie.
+- `claimableTiers` / `claimableTiersPremium` nel progresso degli eventi → promemoria delle ricompense non riscattate
+  (riscattarle tramite API non si può — nessuna rotta).
+- `Requirements` / `CharacterFilter` negli eventi → tabella di prontezza per tutti gli eventi.
+- `gearTiers=full` + `pieceFlatCost=full` + `/game/v1/items/{id}/characters` → calcolatore di gear.
+- `/player/v1/itemWishlist` (`pr.inv`) → sincronizzazione della wishlist.
+- `/player/v1/alliance/card` e `/members` (`ar.pro`, l'app ce l'ha già) → pannello alleanza.
+- `/game/v1/dds`, `/game/v1/raids/{id}`, `/game/v1/survivalTowers`, `/game/v1/pickYourPoison` → requisiti di DD, raid, torri.
+- `DELETE /player/v1/auth/consents` → un vero «esci e revoca l'accesso».
+- Assenti nell'API: contenuto di negozi e offerte, stato di raid/guerra del giocatore, campo «dove droppa» sull'oggetto.
 
-## Wszystkie trasy (✓ = używa aplikacja)
+## Tutte le rotte (✓ = usata dall'app)
 
-Wygenerowane ze specyfikacji; pominięte wspólne parametry formatu (`lang`, `itemFormat`, `traitFormat`,
+Generato dalla specifica; omessi i parametri di formato comuni (`lang`, `itemFormat`, `traitFormat`,
 `statsFormat`, `quantityFormat`, `pieceInfo`, `page`, `perPage`, `since`).
 
-| App | Metoda | Ścieżka | Opis | Kategoria (zakres) | Uwagi | Ważne parametry |
+| App | Metodo | Percorso | Descrizione | Categoria (scope) | Note | Parametri importanti |
 |---|---|---|---|---|---|---|
 | ✓ | GET | `/game/v1/analysis/teamOrder` | Team Order | Analysis |  |  |
 | ✓ | GET | `/game/v1/analysis/teamOrder/{tabId}` | Team Order | Analysis |  |  |

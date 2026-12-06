@@ -28,6 +28,7 @@ import { ProgressBar } from '../../shared/ui/progress-bar';
 import { FarmingRanking } from './farming-ranking/farming-ranking';
 import { FocusTeams } from './focus-teams/focus-teams';
 import { TeamCompletions } from './team-completions/team-completions';
+import { TPipe } from '../../core/i18n/t.pipe';
 
 const range = (from: number, to: number) =>
   Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);
@@ -35,6 +36,7 @@ const range = (from: number, to: number) =>
 @Component({
   selector: 'app-farming',
   imports: [
+    TPipe,
     NgTemplateOutlet,
     RouterLink,
     CompactNumberPipe,
@@ -99,9 +101,9 @@ export class Farming {
       this.advisor.byId().get(p.entry.id)?.rank ?? Number.MAX_SAFE_INTEGER;
     for (const list of [unlock, upgrade]) list.sort((a, b) => rank(a) - rank(b));
     return [
-      { id: 'unlock', label: 'Do odblokowania', plans: unlock },
-      { id: 'upgrade', label: 'Do ulepszenia', plans: upgrade },
-      { id: 'done', label: 'Gotowe — możesz przestać farmić', plans: done },
+      { id: 'unlock', label: 'Da sbloccare', plans: unlock },
+      { id: 'upgrade', label: 'Da potenziare', plans: upgrade },
+      { id: 'done', label: 'Pronti — puoi smettere di farmare', plans: done },
     ];
   });
 
@@ -167,7 +169,7 @@ export class Farming {
   protected save(): void {
     const entry = this.selected();
     if (!entry) return;
-    // Gear and level targets come from "Farmuj"; the form edits stars and abilities only.
+    // Gear and level targets come from "Farma"; the form edits stars and abilities only.
     const existing = this.store.goals().find((g) => g.characterId === entry.id);
     this.store.saveGoal({
       ...existing,

@@ -32,7 +32,7 @@ describe('potential calc', () => {
       current: 700_000,
       target: 1_000_000,
       gap: 300_000,
-      upgrades: ['5★→7★', 'poz. 85→90', 'G18→G20', 'umiejętności'],
+      upgrades: ['5★→7★', 'liv. 85→90', 'G18→G20', 'abilità'],
       share: 0.7,
       status: 'developing',
     });

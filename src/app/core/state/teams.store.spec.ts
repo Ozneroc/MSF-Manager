@@ -46,6 +46,6 @@ describe('TeamsStore', () => {
     const { store } = setup(() => of([]));
     store.load('raids');
     expect(store.tab('raids')).toMatchObject({ status: 'loaded', source: 'known' });
-    expect(store.tab('raids').apiError).toContain('pustą');
+    expect(store.tab('raids').apiError).toContain('vuota');
   });
 });

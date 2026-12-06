@@ -1,4 +1,5 @@
 import { RosterEntry } from '../models';
+import { translated } from '../i18n/i18n';
 
 /**
  * Where the player is in the game, read from their own roster: how many of their strongest
@@ -18,12 +19,12 @@ export interface Progression {
 
 export type Difficulty = 'easy' | 'medium' | 'hard' | 'extreme';
 
-export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
-  easy: 'łatwy',
-  medium: 'średni',
-  hard: 'trudny',
-  extreme: 'ekstremalny',
-};
+export const DIFFICULTY_LABELS: Record<Difficulty, string> = translated({
+  easy: 'facile',
+  medium: 'medio',
+  hard: 'difficile',
+  extreme: 'estremo',
+});
 
 const SAMPLE_SIZE = 60;
 const FRONTIER_SHARE = 0.2;

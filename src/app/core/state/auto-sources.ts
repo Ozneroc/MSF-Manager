@@ -1,3 +1,4 @@
+import { t } from '../i18n/i18n';
 import { CharacterSource, SourceStatus } from '../data/character-sources';
 import { EventInfo, NodeDrop, RosterEntry, ShardDrops } from '../models';
 import { ShardOffer, offerSummary } from './event-rewards';
@@ -17,6 +18,8 @@ export interface AutoSource {
   live: boolean;
   /** Event end (seconds) for time-limited sources. */
   endsAt?: number;
+  /** A node that drops them on the first clear only (not a lasting source). */
+  firstTimeOnly?: boolean;
 }
 
 /** Shard sources per character id, from event rewards, node drops and orb contents. */
@@ -46,7 +49,12 @@ export function autoSourceIndex(
   }
   for (const drop of drops.nodes) {
     if (drop.episodicType === 'campaign') {
-      add(drop.itemId, { kind: 'node', label: nodeLabel(drop), live: true });
+      add(drop.itemId, {
+        kind: 'node',
+        label: nodeLabel(drop),
+        live: true,
+        firstTimeOnly: drop.kind === 'firstTime',
+      });
       continue;
     }
     // Event campaigns count only while (or before) an event that runs them is on.
@@ -64,7 +72,7 @@ export function autoSourceIndex(
   for (const orb of drops.orbs) {
     add(orb.itemId, {
       kind: 'orb',
-      label: `${orb.orbName ?? orb.orbId} (do ${orb.amount} na otwarcie)`,
+      label: t('{orb} (fino a {n} per apertura)', { orb: orb.orbName ?? orb.orbId, n: orb.amount }),
       live: true,
     });
   }
@@ -76,16 +84,16 @@ function runs(event: EventInfo, drop: NodeDrop): boolean {
   return !!episodic && (episodic.ids?.includes(drop.episodicId) || episodic.id === drop.episodicId);
 }
 
-/** "HEROES 4-3 (losowo do 1)", "HEROES 4-3 (+5, tylko pierwsze przejście)". */
+/** "HEROES 4-3 (fino a 1 casuale)", "HEROES 4-3 (+5, solo al primo completamento)". */
 function nodeLabel(drop: NodeDrop): string {
-  const amount = drop.random ? `losowo do ${drop.amount}` : `+${drop.amount}`;
+  const amount = drop.random ? t('fino a {n} casuali', { n: drop.amount }) : `+${drop.amount}`;
   const kind =
     drop.kind === 'firstTime'
-      ? ', tylko pierwsze przejście'
+      ? t(', solo al primo completamento')
       : drop.kind === 'limited'
-        ? ', ograniczona liczba przejść'
+        ? t(', completamenti limitati')
         : '';
-  const energy = drop.energyCost ? `, ${drop.energyCost} energii` : '';
+  const energy = drop.energyCost ? t(', {n} energia', { n: drop.energyCost }) : '';
   return `${drop.node} (${amount}${kind}${energy})`;
 }
 
@@ -107,7 +115,7 @@ export function withAutoSources(
   const eventNode = auto
     .filter((a) => a.kind === 'eventNode' && a.live)
     .sort((a, b) => (a.endsAt ?? 0) - (b.endsAt ?? 0))[0];
-  const node = auto.find((a) => a.kind === 'node' && !/tylko pierwsze/.test(a.label));
+  const node = auto.find((a) => a.kind === 'node' && !a.firstTimeOnly);
   const orb = auto.find((a) => a.kind === 'orb');
   const found = eventNode ?? node ?? orb;
   if (!found) return manual;
@@ -122,8 +130,8 @@ export function withAutoSources(
     name: manual?.name ?? entry.name,
     teams: manual?.teams ?? '',
     status,
-    source: `${found.label} — z danych gry`,
-    next: manual ? `badania: ${manual.source}` : undefined,
+    source: t('{label} — dai dati di gioco', { label: found.label }),
+    next: manual ? t('ricerche: {source}', { source: t(manual.source) }) : undefined,
     confidence: 'API',
     url: manual?.url,
     until: eventNode?.endsAt ? localDate(new Date(eventNode.endsAt * 1000)) : undefined,

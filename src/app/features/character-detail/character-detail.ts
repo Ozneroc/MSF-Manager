@@ -1,3 +1,4 @@
+import { asOfLabel } from '../../core/state/data-freshness';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CHARACTER_SOURCES_AS_OF } from '../../core/data/character-sources';
@@ -20,12 +21,15 @@ import { CompactNumberPipe } from '../../shared/pipes/compact-number.pipe';
 import { CharacterAvatar } from '../../shared/ui/character-avatar';
 import { GearBadge } from '../../shared/ui/gear-badge';
 import { ProgressBar } from '../../shared/ui/progress-bar';
+import { Icon } from '../../shared/ui/icon';
 import { SourceLine } from '../../shared/ui/source-line';
 import { StarRating } from '../../shared/ui/star-rating';
+import { TPipe } from '../../core/i18n/t.pipe';
 
 @Component({
   selector: 'app-character-detail',
   imports: [
+    TPipe,
     CharacterInsights,
     RouterLink,
     CompactNumberPipe,
@@ -34,6 +38,7 @@ import { StarRating } from '../../shared/ui/star-rating';
     ProgressBar,
     StarRating,
     SourceLine,
+    Icon,
   ],
   templateUrl: './character-detail.html',
   styleUrl: './character-detail.scss',
@@ -79,6 +84,7 @@ export class CharacterDetail {
     return e ? this.advisor.autoSourcesOf(e).filter((a) => a.kind !== 'event') : [];
   });
   protected readonly sourcesAsOf = CHARACTER_SOURCES_AS_OF;
+  protected readonly asOfLabel = asOfLabel;
 
   protected readonly inFarming = computed(() =>
     this.farming.goals().some((g) => g.characterId === this.id()),
@@ -104,7 +110,7 @@ export class CharacterDetail {
   constructor() {
     this.store.load();
     this.player.load();
-    // Shard drops, event offers and the ranking behind "Farmuj".
+    // Shard drops, event offers and the ranking behind "Farma".
     this.advisor.load();
     effect(() => {
       const e = this.entry();
@@ -114,7 +120,7 @@ export class CharacterDetail {
     });
   }
 
-  /** What "Dodaj do farmienia" saves (undefined until there is something to aim for). */
+  /** What "Aggiungi al farming" saves (undefined until there is something to aim for). */
   protected readonly farmGoal = computed(() => {
     const e = this.entry();
     return e ? this.advisor.farmGoal(e) : undefined;

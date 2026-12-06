@@ -1,35 +1,41 @@
 <section class="panel">
-  <h2 class="title">Potencjał</h2>
+  <h2 class="rule-head">{{ 'Potenziale' | t }}</h2>
   @if (summary().loaded < summary().total) {
     <p class="muted small">
-      Wczytuję moc maks. dla Twojego poziomu: {{ summary().loaded }} z {{ summary().total }}
-      postaci…
+      {{
+        'Carico la potenza max per il tuo livello: {a} di {b} personaggi…'
+          | t: { a: summary().loaded, b: summary().total }
+      }}
     </p>
   }
-  <div class="tiles">
-    @for (t of tiles(); track t.label) {
-      <app-stat-tile [label]="t.label" [value]="t.value" [hint]="t.hint" />
+  <div class="figures">
+    @for (tile of tiles(); track tile.label) {
+      <app-stat-tile [label]="tile.label" [value]="tile.value" [hint]="tile.hint" />
     }
   </div>
 
   <div class="lists">
     <div class="card">
-      <h3>Najwyższy sufit</h3>
-      <p class="muted tiny">Najwięcej mocy przy pełnym rozwoju — tu inwestycje dają najwięcej.</p>
+      <h3>{{ 'Tetto più alto' | t }}</h3>
+      <p class="muted tiny">
+        {{ 'La massima potenza a sviluppo completo — qui gli investimenti rendono di più.' | t }}
+      </p>
       <ol>
         @for (r of ceiling(); track r.entry.id) {
           <li>
             <a [routerLink]="['/roster', r.entry.id]">{{ r.entry.name }}</a>
-            <span class="muted">{{ r.max | compactNumber }} · masz {{ pct(r) }}%</span>
+            <span class="muted"
+              >{{ r.max | compactNumber }} · {{ 'hai il {p}%' | t: { p: pct(r) } }}</span
+            >
             <app-progress-bar [value]="r.share" [max]="1" />
           </li>
         }
       </ol>
     </div>
     <div class="card">
-      <h3>Najwięcej bez shardów</h3>
+      <h3>{{ 'Il massimo senza shard' | t }}</h3>
       <p class="muted tiny">
-        Moc z poziomów, gearu, umiejętności i ISO-8 przy obecnych gwiazdkach.
+        {{ 'Potenza da livelli, gear, abilità e ISO-8 con le stelle attuali.' | t }}
       </p>
       <ol>
         @for (r of upgrades(); track r.entry.id) {
@@ -41,8 +47,10 @@
       </ol>
     </div>
     <div class="card">
-      <h3>Najwięcej z gwiazdek</h3>
-      <p class="muted tiny">Ile mocy dodałoby 7★ — wymaga shardów, więc to plan długi.</p>
+      <h3>{{ 'Il massimo dalle stelle' | t }}</h3>
+      <p class="muted tiny">
+        {{ 'Quanta potenza aggiungerebbe 7★ — servono shard, quindi è un piano lungo.' | t }}
+      </p>
       <ol>
         @for (r of stars(); track r.entry.id) {
           <li>
@@ -51,7 +59,7 @@
             <span class="gain">+{{ r.fromStars | compactNumber }}</span>
           </li>
         } @empty {
-          <li class="muted">Wszystkie mają 7★.</li>
+          <li class="muted">{{ 'Tutti hanno 7★.' | t }}</li>
         }
       </ol>
     </div>

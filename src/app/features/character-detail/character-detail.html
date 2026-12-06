@@ -1,7 +1,7 @@
 <a routerLink="/roster" class="back">← Roster</a>
 
 @if (entry(); as e) {
-  <header class="hero card">
+  <header class="hero">
     <app-character-avatar
       [name]="e.name"
       [portrait]="e.portrait"
@@ -15,10 +15,10 @@
           [yellow]="e.yellowStars"
           [red]="e.redStars"
           [diamonds]="e.diamonds"
-          style="--star-size: 1.1rem"
+          style="--star-size: 16px"
         />
       } @else {
-        <span class="muted">🔒 Postać zablokowana</span>
+        <span class="muted locked"><app-icon name="lock" />{{ 'Personaggio bloccato' | t }}</span>
       }
       <div class="traits">
         @for (trait of e.traits; track trait.id) {
@@ -28,124 +28,139 @@
     </div>
     @if (e.unlocked) {
       <div class="hero-power">
-        <span class="muted">Moc</span>
+        <span class="cap">{{ 'Potenza' | t }}</span>
         <strong>{{ e.power | compactNumber: 'full' }}</strong>
       </div>
     }
   </header>
 
-  @if (source() || offers().length || drops().length) {
-    <section class="card sources">
-      <h2>Skąd shardy</h2>
-      @for (o of offers(); track o.event.id) {
-        <p class="offer" [class.upcoming]="!o.live">{{ offerText(o) }}</p>
-      }
-      @if (drops().length) {
-        <ul class="drops small">
-          @for (d of drops(); track d.label) {
-            <li [class.muted]="!d.live">{{ d.label }}</li>
+  <div class="body">
+    <div class="side">
+      @if (source() || offers().length || drops().length) {
+        <section class="card sources">
+          <h2>{{ 'Da dove arrivano gli shard' | t }}</h2>
+          @for (o of offers(); track o.event.id) {
+            <p class="offer" [class.upcoming]="!o.live">{{ offerText(o) }}</p>
           }
-        </ul>
-        <p class="muted small">Z danych gry (węzły kampanii, kampanie eventowe, orby).</p>
-      }
-      @if (source(); as s) {
-        <app-source-line [source]="s" />
-        @if (s.confidence !== 'API') {
-          <p class="muted small">
-            Stan z badań z {{ sourcesAsOf }} — potwierdź w grze przyciskiem „Find” przy postaci.
-          </p>
-        }
-      }
-    </section>
-  }
-
-  <app-character-insights [entry]="e" />
-
-  @if (e.unlocked) {
-    <section class="card dev" [attr.data-status]="dev()?.status">
-      <div class="dev-head">
-        <h2>Stan rozwoju</h2>
-        @if (dev(); as d) {
-          <span class="dev-label">{{ statusLabels[d.status] }}</span>
-        }
-      </div>
-      @if (dev(); as d) {
-        <div class="dev-row">
-          <span>
-            {{ d.current | compactNumber }} / maks. {{ d.target | compactNumber }} na Twoim poziomie
-          </span>
-          <strong>{{ (d.share * 100).toFixed(0) }}%</strong>
-        </div>
-        <app-progress-bar [value]="d.share" [max]="1" style="--bar-color: var(--c-success)" />
-        @if (d.status === 'developing') {
-          <p class="muted small">
-            Brakuje: {{ d.upgrades.join(' · ') }}. Optimum od 7★ i {{ optimalPct }}% maksimum.
-          </p>
-          @if (inFarming()) {
-            <a routerLink="/farming" class="small">W farmieniu ✓</a>
-          } @else {
-            <button type="button" (click)="farm()" [disabled]="!farmGoal()">
-              Dodaj do farmienia
-            </button>
+          @if (drops().length) {
+            <ul class="drops small">
+              @for (d of drops(); track d.label) {
+                <li [class.muted]="!d.live">{{ d.label }}</li>
+              }
+            </ul>
+            <p class="muted small">
+              {{ 'Dai dati di gioco (nodi di campagna, campagne evento, orb).' | t }}
+            </p>
           }
-        } @else {
-          <p class="muted small">
-            Dalsze ulepszanie daje już niewiele — zasoby lepiej przeznaczyć na inne postacie.
-          </p>
-        }
-      } @else {
-        <p class="muted small">Liczę maksymalną moc na Twoim poziomie…</p>
-      }
-    </section>
-
-    <div class="panels">
-      <section class="card">
-        <h2>Rozwój</h2>
-        <dl class="facts">
-          <dt>Poziom</dt>
-          <dd>{{ e.level }}</dd>
-          <dt>Gear tier</dt>
-          <dd><app-gear-badge [tier]="e.gearTier" /></dd>
-          <dt>ISO-8</dt>
-          <dd>
-            @if (e.iso.active) {
-              {{ isoLabels[e.iso.active] }} · poz. {{ e.iso.level }}
-            } @else {
-              <span class="muted">brak</span>
+          @if (source(); as s) {
+            <app-source-line [source]="s" />
+            @if (s.confidence !== 'API') {
+              <p class="muted small">
+                {{
+                  'Stato dalle ricerche del {d} — conferma nel gioco con il pulsante «Find» del personaggio.'
+                    | t: { d: asOfLabel(sourcesAsOf) }
+                }}
+              </p>
             }
-          </dd>
-        </dl>
-
-        <h3>Sloty gearu ({{ equippedSlots() }}/6)</h3>
-        <div class="slots">
-          @for (slot of e.gearSlots; track $index) {
-            <span
-              class="slot"
-              [class.on]="slot"
-              [attr.aria-label]="slot ? 'założony' : 'pusty'"
-            ></span>
           }
-        </div>
-      </section>
+        </section>
+      }
 
-      <section class="card">
-        <h2>Umiejętności</h2>
-        <ul class="abilities">
-          @for (a of abilities(); track a.key) {
-            <li>
-              <div class="ability-row">
-                <span>{{ a.label }}</span>
-                <span class="muted">{{ a.level }} / {{ a.max }}</span>
-              </div>
-              <app-progress-bar [value]="a.level" [max]="a.max" />
-            </li>
-          }
-        </ul>
-      </section>
+      <app-character-insights [entry]="e" />
     </div>
-  }
+    <div class="main">
+      @if (e.unlocked) {
+        <section class="card dev" [attr.data-status]="dev()?.status">
+          <div class="dev-head">
+            <h2>{{ 'Stato di sviluppo' | t }}</h2>
+            @if (dev(); as d) {
+              <span class="dev-label">{{ statusLabels[d.status] }}</span>
+            }
+          </div>
+          @if (dev(); as d) {
+            <div class="dev-row">
+              <span>
+                {{ d.current | compactNumber }} / {{ 'max' | t }} {{ d.target | compactNumber }}
+                {{ 'al tuo livello' | t }}
+              </span>
+              <strong>{{ (d.share * 100).toFixed(0) }}%</strong>
+            </div>
+            <app-progress-bar [value]="d.share" [max]="1" />
+            @if (d.status === 'developing') {
+              <p class="muted small">
+                {{ 'Mancano:' | t }} {{ d.upgrades.join(' · ') }}.
+                {{ 'Ottimo da 7★ e {p}% del massimo.' | t: { p: optimalPct } }}
+              </p>
+              @if (inFarming()) {
+                <a routerLink="/farming" class="small">{{ 'Nel farming ✓' | t }}</a>
+              } @else {
+                <button type="button" (click)="farm()" [disabled]="!farmGoal()">
+                  {{ 'Aggiungi al farming' | t }}
+                </button>
+              }
+            } @else {
+              <p class="muted small">
+                {{
+                  'Ulteriori potenziamenti rendono poco — meglio investire le risorse in altri personaggi.'
+                    | t
+                }}
+              </p>
+            }
+          } @else {
+            <p class="muted small">{{ 'Calcolo la potenza massima al tuo livello…' | t }}</p>
+          }
+        </section>
+
+        <div class="panels">
+          <section class="card">
+            <h2>{{ 'Sviluppo' | t }}</h2>
+            <dl class="facts">
+              <dt>{{ 'Livello' | t }}</dt>
+              <dd>{{ e.level }}</dd>
+              <dt>Gear tier</dt>
+              <dd><app-gear-badge [tier]="e.gearTier" /></dd>
+              <dt>ISO-8</dt>
+              <dd>
+                @if (e.iso.active) {
+                  {{ isoLabels[e.iso.active] }} · {{ 'liv.' | t }} {{ e.iso.level }}
+                } @else {
+                  <span class="muted">{{ 'nessuno' | t }}</span>
+                }
+              </dd>
+            </dl>
+
+            <h3>{{ 'Slot gear' | t }} ({{ equippedSlots() }}/6)</h3>
+            <div class="slots">
+              @for (slot of e.gearSlots; track $index) {
+                <span
+                  class="slot"
+                  [class.on]="slot"
+                  [attr.aria-label]="slot ? ('equipaggiato' | t) : ('vuoto' | t)"
+                ></span>
+              }
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>{{ 'Abilità' | t }}</h2>
+            <ul class="abilities">
+              @for (a of abilities(); track a.key) {
+                <li>
+                  <div class="ability-row">
+                    <span>{{ a.label }}</span>
+                    <span class="muted">{{ a.level }} / {{ a.max }}</span>
+                  </div>
+                  <app-progress-bar [value]="a.level" [max]="a.max" />
+                </li>
+              }
+            </ul>
+          </section>
+        </div>
+      }
+    </div>
+  </div>
 } @else if (status() === 'loaded') {
-  <p class="state-message">Nie znaleziono postaci „{{ id() }}”.</p>
+  <p class="state-message">{{ 'Personaggio «{id}» non trovato.' | t: { id: id() } }}</p>
 } @else {
-  <p class="state-message">Wczytywanie…</p>
+  <p class="state-message">{{ 'Caricamento…' | t }}</p>
 }

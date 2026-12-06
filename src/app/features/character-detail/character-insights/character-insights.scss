@@ -1,13 +1,11 @@
 .insights {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 10px;
 }
 
 h2 {
   margin: 0;
-  font-size: 1rem;
 }
 
 .row {
@@ -16,14 +14,23 @@ h2 {
   align-items: center;
   gap: 4px;
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.93rem;
+
+  > .muted {
+    width: 100%;
+    margin-bottom: 2px;
+  }
 }
 
 .chip.mine {
-  outline: 1px solid var(--c-accent);
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .chip.next {
-  background: var(--c-accent-soft);
-  color: inherit;
+  border-color: var(--magenta);
+  background: var(--tint-magenta);
+  color: var(--ink);
+  font-weight: 700;
 }

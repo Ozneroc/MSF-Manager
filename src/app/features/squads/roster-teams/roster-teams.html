@@ -1,70 +1,85 @@
 <header class="page-header">
   <div>
-    <h1>Drużyny z rosteru</h1>
+    <h1>{{ 'Team dal roster' | t }}</h1>
     <p>
-      Każda drużyna, którą masz w rosterze: najlepsza piątka z siły, synergii umiejętności i tego,
-      czy ktoś leczy, osłania i oczyszcza — kto zostaje w rezerwie i jak ich ustawić.
+      {{
+        'Ogni team che hai nel roster: i migliori cinque per forza, sinergia delle abilità e presenza di chi cura, protegge e purifica — chi resta in panchina e come schierarli.'
+          | t
+      }}
     </p>
   </div>
 </header>
 
 @if (status() === 'error') {
-  <p class="state-message">Nie udało się wczytać rosteru.</p>
+  <p class="state-message">{{ 'Impossibile caricare il roster.' | t }}</p>
 } @else if (status() !== 'loaded') {
-  <p class="state-message">Wczytuję roster…</p>
+  <p class="state-message">{{ 'Caricamento roster…' | t }}</p>
 } @else {
   <div class="toolbar small">
     <input
       type="search"
-      placeholder="Szukaj drużyny lub postaci"
-      aria-label="Szukaj drużyny lub postaci"
+      [placeholder]="'Cerca team o personaggio' | t"
+      [attr.aria-label]="'Cerca team o personaggio' | t"
       [value]="query()"
       (input)="search($any($event.target).value)"
     />
     <select
-      aria-label="Pomijaj postacie z zapisanych składów"
-      title="Postacie z Twoich składów (z gry i oznaczonych „Zapisałem w grze”)"
+      [attr.aria-label]="'Escludi i personaggi delle squadre salvate' | t"
+      [title]="'Personaggi delle tue squadre (dal gioco e segnate «Salvata nel gioco»)' | t"
       (change)="setSkipFrom($any($event.target).value)"
     >
-      @for (o of skipOptions; track o.id) {
-        <option [value]="o.id" [selected]="skipFrom() === o.id">Pomijaj: {{ o.label }}</option>
+      @for (o of skipOptions(); track o.id) {
+        <option [value]="o.id" [selected]="skipFrom() === o.id">
+          {{ 'Escludi:' | t }} {{ o.label }}
+        </option>
       }
     </select>
-    <button
-      type="button"
-      [class.active]="exclusive()"
-      [attr.aria-pressed]="exclusive()"
-      (click)="toggleExclusive()"
-    >
-      Bez powtórzeń postaci
+    <button type="button" [attr.aria-pressed]="exclusive()" (click)="toggleExclusive()">
+      {{ 'Senza ripetere personaggi' | t }}
     </button>
   </div>
   <p class="muted small intro">
     @if (skipFrom() === 'none') {
-      Liczę z całego rosteru — ta sama postać może grać w składach różnych trybów. Kto już jest w
-      Twoich składach, widać przy drużynie; wybierz tryb, żeby go pominąć.
+      {{
+        'Calcolo su tutto il roster — lo stesso personaggio può giocare in squadre di modalità diverse. Chi è già nelle tue squadre è indicato accanto al team; scegli una modalità per escluderlo.'
+          | t
+      }}
     } @else if (savedStatus() === 'loading' || savedStatus() === 'idle') {
-      Wczytuję Twoje składy z gry…
+      {{ 'Caricamento delle tue squadre dal gioco…' | t }}
     } @else if (savedStatus() === 'error') {
-      Nie udało się wczytać składów z gry — pomijam tylko oznaczone „Zapisałem w grze”.
-      <button type="button" class="link" (click)="reloadSaved()">Spróbuj ponownie</button>
+      {{
+        'Impossibile caricare le squadre dal gioco — escludo solo quelle segnate «Salvata nel gioco».'
+          | t
+      }}
+      <button type="button" class="quiet" (click)="reloadSaved()">{{ 'Riprova' | t }}</button>
     } @else {
-      Pomijam {{ characters(takenCount()) }} z Twoich składów ({{
-        skipFrom() === 'all' ? 'wszystkie tryby' : 'jeden tryb'
-      }}).
-      <button type="button" class="link" (click)="reloadSaved()">⟳ Składy z gry</button>
+      {{
+        'Escludo {who} delle tue squadre ({modes}).'
+          | t
+            : {
+                who: characters(takenCount()),
+                modes: skipFrom() === 'all' ? ('tutte le modalità' | t) : ('una modalità' | t),
+              }
+      }}
+      <button type="button" class="quiet" (click)="reloadSaved()">
+        <app-icon name="refresh" />{{ 'Squadre dal gioco' | t }}
+      </button>
     }
   </p>
   <p class="muted small intro">
     @if (exclusive()) {
-      {{ teamsCount(result().teams.length) }} naraz: najmocniejsze najpierw, a postać użyta wyżej
-      nie trafia już do kolejnych.
+      {{
+        '{teams} insieme: prima i più forti, e un personaggio usato più in alto non finisce nei successivi.'
+          | t: { teams: teamsCount(result().teams.length) }
+      }}
     } @else {
-      {{ teamsCount(result().teams.length) }}, każda osobno (postać może być w kilku). „Bez
-      powtórzeń” pokaże, ile złożysz naraz.
+      {{
+        '{teams}, ciascuno a sé (un personaggio può stare in più team). «Senza ripetere» mostra quanti ne componi insieme.'
+          | t: { teams: teamsCount(result().teams.length) }
+      }}
     }
     @if (kitsStatus() === 'loading') {
-      Wczytuję umiejętności — na razie liczą się siła i cechy.
+      {{ 'Carico le abilità — per ora contano forza e tratti.' | t }}
     }
   </p>
 
@@ -73,20 +88,20 @@
       <app-squad-card [option]="t.option" [index]="i + 1" [lineup]="t.arrangement">
         <div class="extra small">
           <p>
-            Masz {{ t.owned.length }} z {{ t.inGame }}
+            {{ 'Ne hai {a} su {b}' | t: { a: t.owned.length, b: t.inGame } }}
             @if (t.locked.length) {
-              <span class="muted">· do odblokowania: {{ names(t.locked) }}</span>
+              <span class="muted">· {{ 'da sbloccare:' | t }} {{ names(t.locked) }}</span>
             }
           </p>
           @if (t.known.length) {
-            <p class="muted">W mecie z tymi postaciami: {{ knownText(t) }}</p>
+            <p class="muted">{{ 'Nella meta con questi personaggi:' | t }} {{ knownText(t) }}</p>
           }
           @if (t.fillers.length) {
-            <p>Dokładki spoza drużyny: {{ names(t.fillers) }}</p>
+            <p>{{ 'Aggiunte da fuori team:' | t }} {{ names(t.fillers) }}</p>
           }
           @if (t.bench.length) {
             <p>
-              Rezerwa:
+              {{ 'Panchina:' | t }}
               @for (b of t.bench.slice(0, 4); track b.entry.id; let last = $last) {
                 {{ b.entry.name }} <span class="muted">({{ swapText(b) }})</span
                 >{{ last ? '' : ',' }}
@@ -97,45 +112,49 @@
             </p>
           }
           @if (t.elsewhere.length) {
-            <p class="muted">W drużynach wyżej: {{ names(t.elsewhere) }}</p>
+            <p class="muted">{{ 'Nei team più in alto:' | t }} {{ names(t.elsewhere) }}</p>
           }
           @if (t.inSquads.length) {
-            <p class="muted">Pominięte (w Twoich składach): {{ names(t.inSquads) }}</p>
+            <p class="muted">{{ 'Esclusi (nelle tue squadre):' | t }} {{ names(t.inSquads) }}</p>
           }
           @if (skipFrom() === 'none' && inSquadsText(t); as used) {
-            <p class="muted">Już w Twoich składach: {{ used }}</p>
+            <p class="muted">{{ 'Già nelle tue squadre:' | t }} {{ used }}</p>
           }
         </div>
       </app-squad-card>
     } @empty {
       <p class="muted">
         @if (query()) {
-          Nic nie pasuje do „{{ query() }}”.
+          {{ 'Nessun risultato per «{q}».' | t: { q: query() } }}
         } @else {
-          Nie masz jeszcze drużyny, z której posiadasz co najmniej 3 postacie.
+          {{ 'Non hai ancora un team di cui possiedi almeno 3 personaggi.' | t }}
         }
       </p>
     }
   </div>
   @if (hidden() > 0) {
-    <button type="button" class="more" (click)="more()">Pokaż więcej ({{ hidden() }})</button>
+    <button type="button" class="more" (click)="more()">
+      {{ 'Mostra altri ({n})' | t: { n: hidden() } }}
+    </button>
   }
 
   @if (result().blocked.length && !query()) {
     <details class="partial small">
       <summary>
-        Drużyny, których postacie są już w Twoich składach ({{ result().blocked.length }})
+        {{ 'Team i cui personaggi sono già nelle tue squadre' | t }} ({{ result().blocked.length }})
       </summary>
       <p class="muted">
         @for (b of result().blocked; track b.id; let last = $last) {
-          {{ b.name }} (wolne {{ b.free }} z {{ b.owned }}){{ last ? '' : ' · ' }}
+          {{ b.name }} ({{ 'liberi {a} su {b}' | t: { a: b.free, b: b.owned } }}){{
+            last ? '' : ' · '
+          }}
         }
       </p>
     </details>
   }
   @if (result().partial.length && !query()) {
     <details class="partial small">
-      <summary>Drużyny, z których masz 1–2 postacie ({{ result().partial.length }})</summary>
+      <summary>{{ 'Team di cui hai 1–2 personaggi' | t }} ({{ result().partial.length }})</summary>
       <p class="muted">
         @for (p of result().partial; track p.id; let last = $last) {
           {{ p.name }} {{ p.owned }}/{{ p.inGame }}{{ last ? '' : ' · ' }}

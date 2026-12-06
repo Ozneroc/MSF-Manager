@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
+/** One figure of a ruled figures strip (`.figures`): caps label, value, note. */
 @Component({
   selector: 'app-stat-tile',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,25 +16,27 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       display: flex;
       flex-direction: column;
       gap: 2px;
-      padding: 14px 16px;
-      background: var(--c-surface);
-      border: 1px solid var(--c-border);
-      border-radius: var(--radius-lg);
+      min-width: 0;
+      padding: 10px 14px 12px;
     }
     .label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
+      font-size: 0.79rem;
+      font-stretch: 75%;
+      font-weight: 700;
       letter-spacing: 0.06em;
-      color: var(--c-text-muted);
+      text-transform: uppercase;
+      color: var(--ink-2);
     }
     .value {
-      font-size: 1.5rem;
+      font-size: 1.85rem;
+      font-stretch: 90%;
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
     }
     .hint {
-      font-size: 0.8rem;
-      color: var(--c-text-muted);
+      font-size: 0.86rem;
+      color: var(--ink-2);
     }
   `,
 })

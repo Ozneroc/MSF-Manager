@@ -1,58 +1,73 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { lang, t } from '../../../core/i18n/i18n';
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { guideFor } from '../../../core/state/team-guides';
 
-/** "2026-11-29" → "29.11.2026". */
-function plDate(iso: string): string {
+/** "2026-11-29" → "29/11/2026" (Italian) or "11/29/2026" (English). */
+function shortDate(iso: string): string {
   const [y, m, d] = iso.split('-');
-  return d && m && y ? `${Number(d)}.${m}.${y}` : iso;
+  if (!d || !m || !y) return iso;
+  return lang() === 'en' ? `${m}/${Number(d)}/${y}` : `${Number(d)}/${m}/${y}`;
 }
 
 /** The team's guide from the knowledge base (how it works, line-up, roles, sources), folded. */
 @Component({
   selector: 'app-team-guide',
+  imports: [TPipe],
   template: `
     @if (guide(); as g) {
       <details class="guide small">
         <summary>
-          Poradnik drużyny <span class="muted tiny">(stan {{ date(g.checked) }})</span>
+          {{ 'Guida del team' | t }}
+          <span class="muted tiny">({{ 'aggiornata al {d}' | t: { d: date(g.checked) } }})</span>
         </summary>
         <ul>
           @for (h of g.how; track $index) {
-            <li>{{ h }}</li>
+            <li>{{ h | t }}</li>
           }
         </ul>
         @if (g.positions?.length || g.lineup) {
           <p>
-            <strong>Ustawienie:</strong>
+            <strong>{{ 'Schieramento:' | t }}</strong>
             @if (g.positions?.length) {
               {{ slots() }}.
             }
-            {{ g.lineup }}
+            {{ g.lineup | t }}
           </p>
         }
         @if (roles(); as r) {
-          <p><strong>Role:</strong> {{ r }}</p>
+          <p>
+            <strong>{{ 'Ruoli:' | t }}</strong> {{ r }}
+          </p>
         }
         @if (iso(); as i) {
           <p><strong>ISO-8:</strong> {{ i }}</p>
         }
         @if (g.modes.length) {
-          <p><strong>Tryby:</strong> {{ g.modes.join(', ') }}</p>
+          <p>
+            <strong>{{ 'Modalità:' | t }}</strong> {{ modes() }}
+          </p>
         }
         @if (g.beats?.length) {
-          <p><strong>Bije:</strong> {{ g.beats!.join('; ') }}</p>
+          <p>
+            <strong>{{ 'Batte:' | t }}</strong> {{ list(g.beats) }}
+          </p>
         }
         @if (g.weak?.length) {
-          <p><strong>Uwaga:</strong> {{ g.weak!.join('; ') }}</p>
+          <p>
+            <strong>{{ 'Attenzione:' | t }}</strong> {{ list(g.weak) }}
+          </p>
         }
         @if (g.unlock?.length) {
-          <p><strong>Skąd postacie:</strong> {{ g.unlock!.join('; ') }}</p>
+          <p>
+            <strong>{{ 'Da dove i personaggi:' | t }}</strong> {{ list(g.unlock) }}
+          </p>
         }
         <p class="tiny muted">
-          Źródła:
+          {{ 'Fonti:' | t }}
           @for (s of g.sources; track s.url; let last = $last) {
             <a [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a>
-            ({{ date(s.date) }}, {{ s.confidence }}){{ last ? '' : ' · ' }}
+            ({{ date(s.date) }}, {{ s.confidence | t }}){{ last ? '' : ' · ' }}
           }
         </p>
       </details>
@@ -60,15 +75,14 @@ function plDate(iso: string): string {
   `,
   styles: `
     .guide {
-      margin-top: 8px;
-      padding: 6px 10px;
-      border: 1px solid var(--c-border);
-      border-radius: var(--radius);
+      margin-top: 6px;
+      padding: 8px 12px;
+      background: var(--paper-2);
       overflow-wrap: anywhere;
     }
     summary {
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
     }
     ul {
       margin: 6px 0;
@@ -78,10 +92,10 @@ function plDate(iso: string): string {
       margin: 4px 0;
     }
     .small {
-      font-size: 0.82rem;
+      font-size: 0.93rem;
     }
     .tiny {
-      font-size: 0.72rem;
+      font-size: 0.86rem;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -99,10 +113,17 @@ export class TeamGuidePanel {
   );
   protected readonly roles = computed(() => entries(this.guide()?.roles));
   protected readonly iso = computed(() => entries(this.guide()?.iso));
-  protected readonly date = plDate;
+  protected readonly modes = computed(() =>
+    (this.guide()?.modes ?? []).map((m) => t(m)).join(', '),
+  );
+  protected readonly date = shortDate;
+
+  protected list(items: string[] | undefined): string {
+    return (items ?? []).map((i) => t(i)).join('; ');
+  }
 }
 
 function entries(map: Record<string, string> | undefined): string | undefined {
   const list = Object.entries(map ?? {});
-  return list.length ? list.map(([k, v]) => `${k} (${v})`).join(', ') : undefined;
+  return list.length ? list.map(([k, v]) => `${k} (${t(v)})`).join(', ') : undefined;
 }

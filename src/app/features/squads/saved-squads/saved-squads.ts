@@ -5,11 +5,13 @@ import { SavedReview, SquadOption } from '../../../core/state/squads';
 import { SynergyLink } from '../../../core/state/synergy';
 import { SquadCard } from '../squad-card/squad-card';
 import { linkText } from '../squad-labels';
+import { t } from '../../../core/i18n/i18n';
+import { TPipe } from '../../../core/i18n/t.pipe';
 
 /** The player's saved squads for a mode, each with a verdict and the swaps worth making. */
 @Component({
   selector: 'app-saved-squads',
-  imports: [SquadCard],
+  imports: [TPipe, SquadCard],
   templateUrl: './saved-squads.html',
   styleUrl: './saved-squads.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,10 +24,10 @@ export class SavedSquads {
   /** Forget a squad marked saved here (by key). */
   readonly removeLocal = output<string>();
 
-  /** "Prawie Symbiote Six (S)" / "Prawie popularny skład graczy" */
+  /** "Quasi Symbiote Six (S)" / "Quasi una squadra popolare tra i giocatori" */
   protected nearText(target: SquadOption): string {
-    if (!target.name) return 'Prawie popularny skład graczy';
-    return `Prawie ${target.name}${target.tier ? ` (${target.tier})` : ''}`;
+    if (!target.name) return t('Quasi una squadra popolare tra i giocatori');
+    return t('Quasi {name}', { name: target.name }) + (target.tier ? ` (${target.tier})` : '');
   }
 
   protected link(link: SynergyLink): string {

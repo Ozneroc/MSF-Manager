@@ -8,6 +8,7 @@ import {
   Trait,
   TraitObject,
 } from '../models';
+import { translated } from '../i18n/i18n';
 
 const NO_SLOTS = [false, false, false, false, false, false];
 
@@ -85,10 +86,10 @@ export function buildRoster(
   return characters.map((info) => toRosterEntry(info, byId.get(info.id)));
 }
 
-export const ISO_CLASS_LABELS: Record<IsoClass, string> = {
+export const ISO_CLASS_LABELS: Record<IsoClass, string> = translated({
   striker: 'Striker',
   fortifier: 'Fortifier',
   healer: 'Healer',
   skirmisher: 'Skirmisher',
   raider: 'Raider',
-};
+});

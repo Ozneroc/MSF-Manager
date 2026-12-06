@@ -109,7 +109,7 @@ describe('advisor', () => {
     expect(advise(input()).progression).toMatchObject({ frontier: 16, top: 18 });
     expect(best.get('B')!.upgrades).toEqual(['G15→G16']);
     expect(best.get('B')!.target).toMatchObject({ gear: 16, level: 90 }); // what "Farmuj" saves
-    expect(best.get('A')!.upgrades).toEqual(['G16→G17 (G17: trudny)']);
+    expect(best.get('A')!.upgrades).toEqual(['G16→G17 (G17: difficile)']);
     expect(best.get('A')!.gearDifficulty).toBe('hard');
     // Only one of four remaining tiers is aimed for, so only part of the gap counts.
     expect(best.get('A')!.gain).toBeCloseTo(0.2 * 0.25);
@@ -161,7 +161,7 @@ describe('advisor', () => {
       }),
     );
     expect(ranking.some((r) => r.entry.id === 'X')).toBe(false);
-    expect(ranking.find((r) => r.entry.id === 'P')?.upgrades).toEqual(['G16→G17 (G17: trudny)']);
+    expect(ranking.find((r) => r.entry.id === 'P')?.upgrades).toEqual(['G16→G17 (G17: difficile)']);
   });
 
   it('never aims past the player level or the gear and abilities it allows', () => {
@@ -196,15 +196,15 @@ describe('advisor', () => {
     for (const potentialOf of [() => tooHigh, () => undefined]) {
       const rec = run({ levelCap, potentialOf, potentialAtStarsOf: () => undefined });
       expect(rec?.upgrades).toEqual([
-        'poz. 80→85',
-        'G14→G15 (G15: ekstremalny)', // nobody has G15 yet
-        'umiejętności +12', // 5/5/0/0 → 6/6/6/4
+        'liv. 80→85',
+        'G14→G15 (G15: estremo)', // nobody has G15 yet
+        'abilità +12', // 5/5/0/0 → 6/6/6/4
       ]);
     }
 
     // Without the caps nothing is guessed: gear stops at the best tier owned, abilities stay.
     const blind = run({ potentialOf: () => undefined, potentialAtStarsOf: () => undefined });
-    expect(blind?.upgrades).toEqual(['poz. 80→85']);
+    expect(blind?.upgrades).toEqual(['liv. 80→85']);
   });
 
   it('prices abilities by the materials in the inventory', () => {
@@ -228,16 +228,16 @@ describe('advisor', () => {
         }),
       )[0];
 
-    expect(run(20)).toMatchObject({ upgrades: ['umiejętności +2'] });
+    expect(run(20)).toMatchObject({ upgrades: ['abilità +2'] });
     expect(run(20).effort).toBeCloseTo(1 + 2 * 0.05);
-    expect(run(10)).toMatchObject({ upgrades: ['umiejętności +2 (brakuje materiałów)'] });
+    expect(run(10)).toMatchObject({ upgrades: ['abilità +2 (mancano materiali)'] });
     expect(run(10).effort).toBeCloseTo(1 + 2 * 0.05 + 0.5 * 10);
   });
 
   it('counts shards already in the inventory', () => {
     const ranking = recommend(input({ inventory: new Map([['SHARD_C', 400]]) }));
     expect(ranking[0]).toMatchObject({ id: 'C:unlock', shardsMissing: 10 });
-    expect(actionSummary(ranking[0])).toBe('Masz shardy na odblokowanie (3★), potem 10 do 7★');
+    expect(actionSummary(ranking[0])).toBe('Hai gli shard per lo sblocco (3★), poi 10 per 7★');
   });
 
   it('estimates gains while potentials are loading', () => {
@@ -252,18 +252,18 @@ describe('advisor', () => {
   it('describes the action and the teams behind it', () => {
     const ranking = recommend(input());
     const best = bestByCharacter(ranking);
-    expect(actionSummary(best.get('B')!)).toBe('G15→G16 — bez shardów');
+    expect(actionSummary(best.get('B')!)).toBe('G15→G16 — senza shard');
     expect(actionSummary(ranking.find((r) => r.id === 'B:stars')!)).toBe(
-      'Brakuje 255 shardów do 7★',
+      'Mancano 255 shard per 7★',
     );
     expect(actionSummary(best.get('C')!)).toBe(
-      'Do odblokowania (3★) brakuje 50 shardów, potem 360 do 7★',
+      'Per lo sblocco (3★) mancano 50 shard, poi 360 per 7★',
     );
-    expect(actionSummary(best.get('G')!)).toBe('Do odblokowania (7★) brakuje 410 shardów');
-    expect(teamsSummary(best.get('C')!)).toBe('Fokus · skompletuje Squad');
-    expect(teamsSummary(best.get('B')!)).toBe('Fokus · Squad (masz 3/4 pozostałych)');
-    expect(teamsSummary(best.get('G')!)).toBe('Far (po nim brakuje jeszcze 1)');
-    expect(teamsSummary(best.get('K')!)).toBe('postać kluczowa');
+    expect(actionSummary(best.get('G')!)).toBe('Per lo sblocco (7★) mancano 410 shard');
+    expect(teamsSummary(best.get('C')!)).toBe('Focus · completa Squad');
+    expect(teamsSummary(best.get('B')!)).toBe('Focus · Squad (hai 3/4 degli altri)');
+    expect(teamsSummary(best.get('G')!)).toBe('Far (dopo ne manca ancora 1)');
+    expect(teamsSummary(best.get('K')!)).toBe('personaggio chiave');
   });
 
   it('lists owned team members and key characters as potential candidates', () => {

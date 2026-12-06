@@ -337,9 +337,9 @@ export interface SavedReview {
   swaps: Swap[];
   /** For `custom`: why the suggested swap helps. */
   reason?: SynergyLink;
-  /** Saved here with "Zapisałem" and not seen in the game's squads yet. */
+  /** Saved here with "Salvata" and not seen in the game's squads yet. */
   local?: boolean;
-  /** For War squads saved here: "obrona" or "atak". */
+  /** For War squads saved here: "difesa" or "attacco". */
   role?: string;
 }
 
