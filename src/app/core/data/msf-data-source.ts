@@ -8,6 +8,7 @@ import {
   ItemQuantity,
   PlayerCard,
   PotentialTarget,
+  RaidInfo,
   ShardDrops,
   SquadsInfo,
   TeamOrder,
@@ -60,6 +61,12 @@ export abstract class MsfDataSource {
 
   /** GET /game/v1/analysis/teamOrder/{tab} — most common saved squads across players. */
   abstract getTeamOrder(tab: TeamTab): Observable<TeamOrder[]>;
+
+  /** GET /game/v1/dds?nodeInfo=part&nodeReqs=full&raidInfo=full — Dark Dimensions, per-node requirements. */
+  abstract getDarkDimensions(): Observable<RaidInfo[]>;
+
+  /** GET /game/v1/raids?raidInfo=full&raidDiffs=full — raids and the requirements of each difficulty. */
+  abstract getRaids(): Observable<RaidInfo[]>;
 
   /** GET /game/v1/characterInstances/{id} — power at 7★ with max gear/abilities for the level. */
   abstract getPotential(

@@ -1,0 +1,96 @@
+<svg
+  [attr.width]="width()"
+  [attr.height]="height"
+  [attr.viewBox]="'0 0 ' + width() + ' ' + height"
+  role="group"
+  [attr.aria-label]="caption()"
+  [class.pointing]="active()"
+  (pointermove)="track($event)"
+  (pointerleave)="active.set(null)"
+  (click)="open(active())"
+>
+  @for (v of yTicks(); track v) {
+    <line
+      class="grid"
+      [attr.x1]="pad.left"
+      [attr.x2]="width() - pad.right"
+      [attr.y1]="yScale()(v)"
+      [attr.y2]="yScale()(v)"
+    />
+    <text class="tick" text-anchor="end" [attr.x]="pad.left - 8" [attr.y]="yScale()(v) + 4">
+      {{ yFormat()(v) }}
+    </text>
+  }
+  @for (v of xTicks(); track v) {
+    <text
+      class="tick"
+      text-anchor="middle"
+      [attr.x]="xScale()(v)"
+      [attr.y]="height - pad.bottom + 18"
+    >
+      {{ xFormat()(v) }}
+    </text>
+  }
+  <line
+    class="axis"
+    [attr.x1]="pad.left"
+    [attr.x2]="width() - pad.right"
+    [attr.y1]="height - pad.bottom"
+    [attr.y2]="height - pad.bottom"
+  />
+
+  @for (p of placed(); track p.key) {
+    <circle
+      class="dot"
+      [class.on]="active()?.key === p.key"
+      [attr.cx]="p.cx"
+      [attr.cy]="p.cy"
+      r="4.5"
+      tabindex="0"
+      role="link"
+      [attr.aria-label]="p.label + ': ' + yFormat()(p.y) + ', ' + xLabel() + ' ' + xFormat()(p.x)"
+      (focus)="active.set(p)"
+      (blur)="active.set(null)"
+      (keydown.enter)="open(p)"
+    />
+  }
+</svg>
+
+<span class="axis-name y">{{ yLabel() }}</span>
+<span class="axis-name x">{{ xLabel() }}</span>
+
+@if (active(); as p) {
+  <div
+    class="tip"
+    aria-hidden="true"
+    [style.left.px]="p.cx"
+    [style.top.px]="p.cy"
+    [class.below]="p.cy < 70"
+  >
+    <strong>{{ yFormat()(p.y) }}</strong>
+    <span>{{ p.label }}</span>
+    <span>{{ xLabel() }} {{ xFormat()(p.x) }}</span>
+  </div>
+}
+
+<details class="table-view">
+  <summary>{{ 'Tabella' | t }}</summary>
+  <table>
+    <thead>
+      <tr>
+        <th>{{ 'Personaggio' | t }}</th>
+        <th class="num">{{ xLabel() }}</th>
+        <th class="num">{{ yLabel() }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of rows(); track p.key) {
+        <tr>
+          <td>{{ p.label }}</td>
+          <td class="num">{{ xFormat()(p.x) }}</td>
+          <td class="num">{{ yFormat()(p.y) }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</details>

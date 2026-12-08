@@ -25,6 +25,10 @@ export interface Progress {
   points?: number;
   goal?: number;
   rank?: number;
+  /** Tiers reached but not claimed yet. */
+  claimableTiers?: number[];
+  /** Tiers whose premium rewards are reached but not claimed yet. */
+  claimableTiersPremium?: number[];
 }
 
 /** Mirrors API schema ObjectiveTier (subset). Tier rewards are additive. */

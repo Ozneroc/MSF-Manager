@@ -1,5 +1,5 @@
 import { RosterEntry } from '../models';
-import { gearRange, histogram, powerByOrigin, powerTop } from './charts';
+import { gearRange, histogram, niceTicks, powerByOrigin, powerScatter, powerTop } from './charts';
 
 const entry = (id: string, power: number, extra: Partial<RosterEntry> = {}): RosterEntry =>
   ({
@@ -41,5 +41,20 @@ describe('charts', () => {
 
   it('spans the owned gear tiers', () => {
     expect(gearRange(roster)).toEqual([10, 15]);
+  });
+});
+
+describe('scatter helpers', () => {
+  it('plots unlocked characters only', () => {
+    const pts = powerScatter(
+      [entry('A', 300, { gearTier: 12 }), entry('B', 1, { unlocked: false })],
+      'gear',
+    );
+    expect(pts).toEqual([{ key: 'A', label: 'A', x: 12, y: 300, link: ['/roster', 'A'] }]);
+  });
+
+  it('makes round ticks covering the maximum', () => {
+    expect(niceTicks(735_200)).toEqual([0, 200_000, 400_000, 600_000, 800_000]);
+    expect(niceTicks(0)).toEqual([0]);
   });
 });

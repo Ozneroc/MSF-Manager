@@ -28,6 +28,33 @@
       />
     </section>
 
+    <section class="wide">
+      <h2 class="rule-head">{{ 'Potenza di ogni personaggio' | t }}</h2>
+      <div class="scatter-head">
+        <p class="small muted">
+          {{
+            'Un punto per personaggio sbloccato. I punti bassi nella loro colonna rendono meno di quanto potrebbero: candidati da potenziare.'
+              | t
+          }}
+        </p>
+        <nav class="segmented" [attr.aria-label]="'Confronta la potenza con' | t">
+          @for (a of axes(); track a.id) {
+            <button type="button" [attr.aria-pressed]="axis() === a.id" (click)="axis.set(a.id)">
+              {{ a.label }}
+            </button>
+          }
+        </nav>
+      </div>
+      <app-scatter-chart
+        [points]="scatter()"
+        [caption]="'Potenza dei personaggi rispetto a {x}' | t: { x: axisInfo().label }"
+        [xLabel]="axisInfo().label"
+        [yLabel]="headers().power"
+        [xFormat]="axisInfo().format"
+        [yFormat]="compact"
+      />
+    </section>
+
     <section>
       <h2 class="rule-head">{{ 'Potenza per origine' | t }}</h2>
       <p class="small muted">{{ 'Somma della potenza dei personaggi sbloccati.' | t }}</p>

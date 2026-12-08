@@ -31,6 +31,7 @@ import {
   OrbDrop,
   PlayerCard,
   PotentialTarget,
+  RaidInfo,
   ShardDrops,
   SquadsInfo,
   TeamOrder,
@@ -59,6 +60,8 @@ const PAGE_SIZE = 100;
 const KIT_PAGE_SIZE = 40;
 /** Events carry all their reward tiers. */
 const EVENT_PAGE_SIZE = 25;
+/** Raids and Dark Dimensions carry every node. */
+const RAID_PAGE_SIZE = 5;
 /** Game data crawled for shard drops: requests at once, and orbs looked into at most. */
 const CRAWL_CONCURRENCY = 3;
 const MAX_ORBS = 40;
@@ -265,6 +268,35 @@ export class ApiMsfDataSource extends MsfDataSource {
           };
         }),
       ),
+    );
+  }
+
+  getDarkDimensions(): Observable<RaidInfo[]> {
+    // Nodes only with names and requirements: rewards and maps would exceed the size limit.
+    return this.cache.gameData(
+      'dds:v1',
+      'nodes',
+      () =>
+        this.pagedEnvelope<RaidInfo>(
+          '/game/v1/dds',
+          { nodeInfo: 'part', nodeReqs: 'full', raidInfo: 'full' },
+          RAID_PAGE_SIZE,
+        ),
+      (data) => Array.isArray(data) && data.length > 0,
+    );
+  }
+
+  getRaids(): Observable<RaidInfo[]> {
+    return this.cache.gameData(
+      'raids:v1',
+      'nodes',
+      () =>
+        this.pagedEnvelope<RaidInfo>(
+          '/game/v1/raids',
+          { nodeInfo: 'none', raidInfo: 'full', raidDiffs: 'full' },
+          RAID_PAGE_SIZE,
+        ),
+      (data) => Array.isArray(data) && data.length > 0,
     );
   }
 

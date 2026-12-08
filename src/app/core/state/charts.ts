@@ -64,3 +64,44 @@ export function gearRange(roster: RosterEntry[]): [number, number] {
   const tiers = roster.filter((e) => e.unlocked).map((e) => e.gearTier);
   return tiers.length ? [Math.min(...tiers), Math.max(...tiers)] : [1, 1];
 }
+
+/** One dot of a scatter chart. */
+export interface ScatterPoint {
+  key: string;
+  label: string;
+  x: number;
+  y: number;
+  link?: string[];
+}
+
+export type PowerAxis = 'gear' | 'level' | 'stars';
+
+const AXIS_VALUE: Record<PowerAxis, (e: RosterEntry) => number> = {
+  gear: (e) => e.gearTier,
+  level: (e) => e.level,
+  stars: (e) => e.yellowStars,
+};
+
+/** Power of every unlocked character against its gear tier, level or yellow stars. */
+export function powerScatter(roster: RosterEntry[], axis: PowerAxis): ScatterPoint[] {
+  return roster
+    .filter((e) => e.unlocked)
+    .map((e) => ({
+      key: e.id,
+      label: e.name,
+      x: AXIS_VALUE[axis](e),
+      y: e.power,
+      link: ['/roster', e.id],
+    }));
+}
+
+/** Round axis ticks from 0 to just above `max` (about `count` of them). */
+export function niceTicks(max: number, count = 4): number[] {
+  if (max <= 0) return [0];
+  const raw = max / count;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? raw;
+  const ticks: number[] = [];
+  for (let v = 0; v < max + step; v += step) ticks.push(v);
+  return ticks;
+}

@@ -2,6 +2,7 @@ import { asOfLabel } from '../../core/state/data-freshness';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CHARACTER_SOURCES_AS_OF } from '../../core/data/character-sources';
+import { CharacterSquads } from './character-squads/character-squads';
 import { AdvisorStore } from '../../core/state/advisor.store';
 import { offerSummary } from '../../core/state/event-rewards';
 import { FarmingStore } from '../../core/state/farming.store';
@@ -39,6 +40,7 @@ import { TPipe } from '../../core/i18n/t.pipe';
     StarRating,
     SourceLine,
     Icon,
+    CharacterSquads,
   ],
   templateUrl: './character-detail.html',
   styleUrl: './character-detail.scss',

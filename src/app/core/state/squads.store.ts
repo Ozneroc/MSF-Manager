@@ -131,6 +131,8 @@ export class SquadsStore {
 
   /** Saved squads load or fail independently; the rest works without them. */
   readonly savedStatus = this._savedStatus.asReadonly();
+  /** The player's saved squads per mode, as the game returns them. */
+  readonly saved = this._saved.asReadonly();
   readonly kitsStatus = this.kits.status;
   /** One character in one squad across all modes (otherwise per mode). */
   readonly exclusive = this._exclusive.asReadonly();

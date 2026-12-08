@@ -10,6 +10,7 @@ import {
   ItemQuantity,
   PlayerCard,
   PotentialTarget,
+  RaidInfo,
   ShardDrops,
   SquadsInfo,
   TeamOrder,
@@ -81,5 +82,13 @@ export class SessionMsfDataSource extends MsfDataSource {
 
   getPotential(characterId: string, target: PotentialTarget): Observable<CharacterPotential> {
     return this.source.getPotential(characterId, target);
+  }
+
+  getDarkDimensions(): Observable<RaidInfo[]> {
+    return this.source.getDarkDimensions();
+  }
+
+  getRaids(): Observable<RaidInfo[]> {
+    return this.source.getRaids();
   }
 }

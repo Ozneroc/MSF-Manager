@@ -1,0 +1,93 @@
+<header class="page-header">
+  <div>
+    <h1>{{ 'Chi sbloccare prima' | t }}</h1>
+    <p>
+      {{
+        'I personaggi bloccati in ordine di utilità: prima chi completa un team, chi è chiave o manca alle squadre delle modalità, poi chi ha già shard raccolti o un evento in corso. Le fonti lente o chiuse abbassano la posizione.'
+          | t
+      }}
+    </p>
+  </div>
+</header>
+
+@if (status() === 'error') {
+  <p class="state-message">{{ 'Impossibile caricare i dati di farming.' | t }}</p>
+} @else if (status() !== 'loaded') {
+  <p class="state-message">{{ 'Caricamento…' | t }}</p>
+} @else {
+  @let a = advice();
+  <section>
+    <h2 class="rule-head">
+      {{ 'Da sbloccare adesso' | t }}
+      <span class="muted small">{{
+        '{a} su {b} bloccati' | t: { a: a.picks.length, b: lockedCount() }
+      }}</span>
+    </h2>
+    @if (a.picks.length) {
+      <ol class="picks">
+        @for (p of a.picks; track p.entry.id; let i = $index) {
+          <li class="pick">
+            <span class="rank">{{ i + 1 }}</span>
+            <app-character-avatar
+              [name]="p.entry.name"
+              [portrait]="p.entry.portrait"
+              [traits]="p.entry.traits"
+            />
+            <div class="who">
+              <a class="name" [routerLink]="['/roster', p.entry.id]">{{ p.entry.name }}</a>
+              <ul class="reasons">
+                @for (r of p.reasons; track $index) {
+                  <li class="chip" [attr.data-kind]="r.kind">{{ r.text }}</li>
+                }
+              </ul>
+              <app-source-line [source]="p.source" compact />
+            </div>
+            <div class="shards">
+              @if (p.next; as n) {
+                <app-progress-bar [value]="n.owned" [max]="n.needed" />
+                <span class="small">{{
+                  '{a}/{b} shard · sblocco a {n}★' | t: { a: n.owned, b: n.needed, n: n.stars }
+                }}</span>
+              }
+            </div>
+            <div class="act">
+              @if (inGoals(p.entry)) {
+                <a routerLink="/farming" class="small">{{ 'Nel farming ✓' | t }}</a>
+              } @else {
+                <button type="button" (click)="farm(p.entry)">{{ 'Farma lo sblocco' | t }}</button>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    } @else {
+      <p class="muted">
+        {{ 'Nessun personaggio bloccato utile ai team noti o alle modalità.' | t }}
+      </p>
+    }
+  </section>
+
+  @if (a.blocked.length) {
+    <section>
+      <h2 class="rule-head">{{ 'Utili ma per ora non farmabili' | t }}</h2>
+      <ul class="blocked">
+        @for (p of a.blocked; track p.entry.id) {
+          <li>
+            <a [routerLink]="['/roster', p.entry.id]">{{ p.entry.name }}</a>
+            <span class="muted small">{{ p.reasons[0]?.text }}</span>
+            <app-source-line [source]="p.source" compact />
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (a.others) {
+    <p class="small muted">
+      {{
+        'Altri {n} personaggi bloccati non sono in team noti né servono alle modalità.'
+          | t: { n: a.others }
+      }}
+    </p>
+  }
+}

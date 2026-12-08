@@ -1,0 +1,102 @@
+:host {
+  display: block;
+}
+
+section {
+  margin-bottom: 32px;
+}
+
+.rule-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.small {
+  font-size: 0.93rem;
+}
+
+.picks,
+.blocked,
+.reasons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A row: rank, portrait, why, shards, action. */
+.pick {
+  display: grid;
+  grid-template-columns: 28px auto minmax(0, 1fr) minmax(140px, 200px) 150px;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rank {
+  font-size: 1.15rem;
+  font-stretch: 75%;
+  font-weight: 800;
+  text-align: right;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 800;
+}
+
+.reasons {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  [data-kind='completes'],
+  [data-kind='nearly'] {
+    border-color: var(--cyan);
+    color: var(--cyan-ink);
+  }
+
+  [data-kind='event'] {
+    border-color: var(--magenta);
+  }
+}
+
+.shards {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.act {
+  justify-self: end;
+}
+
+.blocked li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (max-width: 720px) {
+  .pick {
+    grid-template-columns: 24px auto minmax(0, 1fr);
+  }
+
+  .shards,
+  .act {
+    grid-column: 3;
+    justify-self: start;
+  }
+}

@@ -1,0 +1,75 @@
+<section class="card">
+  <h2>{{ 'Squadre e compagni' | t }}</h2>
+
+  @for (g of groups(); track g.kind) {
+    <h3 class="cap">{{ g.label | t }}</h3>
+    <ul class="squads">
+      @for (s of g.items; track $index) {
+        <li class="squad">
+          <div class="head">
+            @if (s.kind === 'saved') {
+              <strong>{{ modeLabels[s.modes![0]] }}</strong>
+            } @else if (s.kind === 'mode') {
+              <span class="uses">
+                @for (u of s.uses; track $index) {
+                  <span
+                    ><strong>{{ u.mode }}</strong>
+                    {{ '{tier} · squadra {n}' | t: { tier: u.tier | t, n: u.index } }}</span
+                  >
+                }
+              </span>
+            } @else {
+              <strong>{{ s.name }}</strong>
+            }
+            @if (s.tier) {
+              <span class="tier">{{ s.tier }}</span>
+            }
+            @if (s.kind === 'meta' && s.modes?.length) {
+              <span class="muted small">
+                @for (m of s.modes; track m; let last = $last) {
+                  {{ modeLabels[m] }}{{ last ? '' : ' · ' }}
+                }
+              </span>
+            }
+            @if (s.kind === 'mode') {
+              <a class="small more" routerLink="/farming/requirements">{{ 'Requisiti' | t }}</a>
+            }
+          </div>
+          <ol class="mates">
+            @for (m of s.mates; track m.id) {
+              <li
+                class="mate"
+                [class.self]="m.self"
+                [class.missing]="!m.owned"
+                [class.todo]="m.todo"
+              >
+                <app-character-avatar
+                  [name]="m.name"
+                  [portrait]="m.entry?.portrait"
+                  [traits]="m.entry?.traits ?? []"
+                />
+                @if (m.self) {
+                  <span class="name">{{ m.name }}</span>
+                } @else {
+                  <a class="name" [routerLink]="['/roster', m.id]">{{ m.name }}</a>
+                }
+                @if (!m.owned) {
+                  <span class="note">{{ 'da sbloccare' | t }}</span>
+                } @else if (m.todo) {
+                  <span class="note">{{ 'da farmare' | t }}</span>
+                }
+              </li>
+            }
+          </ol>
+        </li>
+      }
+    </ul>
+  } @empty {
+    <p class="muted">
+      {{
+        'Nessuna squadra nota per questo personaggio: non è in un team della meta né in un team dei suoi tratti.'
+          | t
+      }}
+    </p>
+  }
+</section>

@@ -261,9 +261,9 @@ Four process inks on newsprint, with a few overprint hues reserved for game data
 
 ## Layout
 
-The page is a proof sheet: a sticky 56px masthead with a 2px key rule beneath, then content capped at 1440px with 32px page padding (16px at ≤1000px), a 24px gutter, and a colophon on a hairline at the foot.
+The page is a proof sheet: a sticky 56px masthead with a 2px key rule beneath, then content capped at 1440px with 32px page padding (16px at ≤1080px), a 24px gutter, and a colophon on a hairline at the foot.
 
-- **Masthead:** four-ink mark and wordmark, six section tabs (Bacheca, Roster, Eventi, Squadre, Sviluppo, Grafici), then the session cluster pushed right (Demo tag, IT/EN segmented pair, theme toggle, Aggiorna, Accedi, commander). At ≤1360px button labels and commander text hide, leaving icons with accessible names. At ≤1100px tab padding and masthead gaps tighten; at ≤1000px the masthead becomes two rows and the section tabs move to a full-bleed scrolling strip under a hairline.
+- **Masthead:** four-ink mark and wordmark, seven section tabs (Bacheca, Da fare, Roster, Eventi, Squadre, Sviluppo, Grafici), then the session cluster pushed right (Demo tag, IT/EN segmented pair, theme toggle, Aggiorna, Accedi, commander). At ≤1360px button labels and commander text hide, leaving icons with accessible names. At ≤1100px tab padding and masthead gaps tighten; at ≤1080px the masthead becomes two rows and the section tabs move to a full-bleed scrolling strip under a hairline.
 - **Sub-tabs:** a section with several pages shows sub-tabs under a hairline directly below the masthead; the active sub-tab takes a 2px key underline. At ≤640px they scroll sideways.
 - **Page header:** title and subtitle on the left, page actions bottom-aligned on the right, 20px below.
 - **Figures strip:** stat tiles in a ruled grid, 6 columns, 3 at ≤1100px, 2 at ≤640px; a three-figure strip keeps three columns.

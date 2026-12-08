@@ -1,0 +1,136 @@
+<header class="page-header">
+  <div>
+    <h1>{{ 'Requisiti delle modalità' | t }}</h1>
+    <p>
+      {{
+        'Per ogni livello di Dark Dimension, raid ed eventi: quanti personaggi del tuo roster sono pronti e cosa farmare, sui personaggi più vicini, per coprire i posti che mancano.'
+          | t
+      }}
+    </p>
+    @if (fromApi()) {
+      <p class="small muted">
+        {{
+          'Dark Dimension e raid: requisiti letti dai dati del gioco, nodo per nodo. Gli altri vengono dalla ricerca.'
+            | t
+        }}
+      </p>
+    }
+  </div>
+</header>
+
+@if (status() === 'error') {
+  <p class="state-message">{{ 'Impossibile caricare il roster.' | t }}</p>
+} @else if (status() !== 'loaded') {
+  <p class="state-message">{{ 'Caricamento roster…' | t }}</p>
+} @else {
+  @for (g of groups(); track g.mode) {
+    <section class="group">
+      <h2 class="rule-head">{{ g.mode }}</h2>
+
+      @for (s of g.tiers; track s.tier.id) {
+        @let done = s.ready.length >= s.tier.count;
+        <details class="tier" [open]="s.open">
+          <summary>
+            <span class="name">{{ s.tier.name | t }}</span>
+            <span class="need">{{ describe(s.tier) }}</span>
+            <span class="count">
+              <app-progress-bar [value]="s.ready.length" [max]="s.tier.count" />
+              <span class="small">{{
+                '{a} su {b} pronti' | t: { a: s.ready.length, b: s.tier.count }
+              }}</span>
+            </span>
+            @if (done) {
+              <span class="tag" data-tone="ok">{{ 'Pronto' | t }}</span>
+            } @else {
+              <span class="tag" data-tone="act">{{
+                'Mancano {n}' | t: { n: s.tier.count - s.ready.length }
+              }}</span>
+            }
+          </summary>
+
+          <div class="body">
+            @if (s.tier.note) {
+              <p class="small muted">{{ s.tier.note | t }}</p>
+            }
+
+            @if (summary(s); as sum) {
+              <p class="sum">{{ 'Da farmare:' | t }} {{ sum }}</p>
+            }
+            @if (empty(s); as n) {
+              <p class="small warn">
+                {{
+                  'Nel roster non ci sono abbastanza personaggi con questi tratti: ne servono altri {n}.'
+                    | t: { n }
+                }}
+              </p>
+            }
+
+            @for (q of s.squads; track $index; let i = $index) {
+              <div class="squad">
+                <h3 class="squad-head">
+                  <span class="cap">{{ 'Squadra {n}' | t: { n: i + 1 } }}</span>
+                  @if (q.name) {
+                    <span class="team">{{ q.name }}</span>
+                  }
+                  <span class="small muted">{{
+                    '{a} su {b} pronti' | t: { a: readyIn(q), b: q.slots.length }
+                  }}</span>
+                </h3>
+                <ol class="slots">
+                  @for (slot of q.slots; track $index) {
+                    @if (slot) {
+                      <li class="slot" [class.todo]="slot.gaps.length">
+                        <app-character-avatar
+                          [name]="slot.entry.name"
+                          [portrait]="slot.entry.portrait"
+                          [traits]="slot.entry.traits"
+                        />
+                        <span class="who">
+                          <a [routerLink]="['/roster', slot.entry.id]">{{ slot.entry.name }}</a>
+                          @if (slot.gaps.length) {
+                            <span class="gaps">
+                              @for (g of slot.gaps; track g.kind) {
+                                <span class="chip">{{ gapLabel(g) }}</span>
+                              }
+                            </span>
+                          } @else {
+                            <span class="ok-line"><app-icon name="check" />{{ 'pronto' | t }}</span>
+                          }
+                        </span>
+                      </li>
+                    } @else {
+                      <li class="slot empty">{{ 'posto libero' | t }}</li>
+                    }
+                  }
+                </ol>
+              </div>
+            }
+
+            @if (reserves(s); as list) {
+              @if (list.length) {
+                <p class="small muted">
+                  {{ 'Altri pronti:' | t }}
+                  @for (e of list; track e.id; let last = $last) {
+                    <a [routerLink]="['/roster', e.id]">{{ e.name }}</a
+                    >{{ last ? '' : ' · ' }}
+                  }
+                </p>
+              }
+            }
+
+            <p class="tiny muted">
+              {{ confidenceLabels[s.tier.confidence] }} ·
+              @if (s.tier.confidence === 'API') {
+                {{ 'aggiornati dal gioco' | t }}
+              } @else if (s.tier.source.startsWith('http')) {
+                <a [href]="s.tier.source" target="_blank" rel="noopener">{{ 'fonte' | t }}</a>
+              } @else {
+                {{ 'base di conoscenza, dicembre 2026' | t }}
+              }
+            </p>
+          </div>
+        </details>
+      }
+    </section>
+  }
+}

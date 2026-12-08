@@ -27,6 +27,11 @@ export const routes: Routes = [
         loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
       },
       {
+        path: 'todo',
+        title: 'Da fare · MSF Assistant',
+        loadComponent: () => import('./features/todo/todo').then((m) => m.Todo),
+      },
+      {
         path: 'roster',
         title: 'Roster · MSF Assistant',
         loadComponent: () => import('./features/roster/roster').then((m) => m.Roster),
@@ -79,14 +84,16 @@ export const routes: Routes = [
         ],
       },
       {
-        // Sviluppo: what to farm, key characters and the roster analysis.
+        // Sviluppo: what to farm, key characters, the roster analysis and the mode requirements.
         path: 'farming',
         loadComponent: () => import('./layout/section/section').then((m) => m.Section),
         data: {
           tabs: [
             { path: '/farming', label: 'Farming' },
             { path: '/farming/key', label: 'Personaggi chiave' },
+            { path: '/farming/unlock', label: 'Da sbloccare' },
             { path: '/farming/analysis', label: 'Analisi' },
+            { path: '/farming/requirements', label: 'Requisiti' },
           ],
         },
         children: [
@@ -102,9 +109,20 @@ export const routes: Routes = [
               import('./features/key-characters/key-characters').then((m) => m.KeyCharacters),
           },
           {
+            path: 'unlock',
+            title: 'Da sbloccare · MSF Assistant',
+            loadComponent: () => import('./features/unlock/unlock').then((m) => m.Unlock),
+          },
+          {
             path: 'analysis',
             title: 'Analisi · MSF Assistant',
             loadComponent: () => import('./features/analysis/analysis').then((m) => m.Analysis),
+          },
+          {
+            path: 'requirements',
+            title: 'Requisiti · MSF Assistant',
+            loadComponent: () =>
+              import('./features/requirements/requirements').then((m) => m.Requirements),
           },
         ],
       },

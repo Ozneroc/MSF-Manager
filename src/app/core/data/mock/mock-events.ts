@@ -20,7 +20,14 @@ export function mockEvents(nowMs: number): EventInfo[] {
         brackets: [
           {
             objective: {
-              progress: { completedTier: 6, goalTier: 7, points: 18_400, goal: 25_000 },
+              progress: {
+                completedTier: 6,
+                goalTier: 7,
+                points: 18_400,
+                goal: 25_000,
+                claimableTiers: [5, 6],
+                claimableTiersPremium: [6],
+              },
             },
           },
         ],
@@ -40,7 +47,14 @@ export function mockEvents(nowMs: number): EventInfo[] {
         brackets: [
           {
             objective: {
-              progress: { completedTier: 3, goalTier: 4, points: 4_250, goal: 6_000, rank: 412 },
+              progress: {
+                completedTier: 3,
+                goalTier: 4,
+                points: 4_250,
+                goal: 6_000,
+                rank: 412,
+                claimableTiers: [3],
+              },
             },
           },
         ],

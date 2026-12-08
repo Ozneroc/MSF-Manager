@@ -9,6 +9,7 @@ import {
   ItemQuantity,
   PlayerCard,
   PotentialTarget,
+  RaidInfo,
   ShardDrops,
   SquadsInfo,
   TeamOrder,
@@ -25,6 +26,7 @@ import { MOCK_INVENTORY, MOCK_UPGRADE_DATA } from './mock-farming';
 import { MOCK_PLAYER } from './mock-player';
 import { MOCK_ROSTER } from './mock-roster';
 import { MOCK_LEVEL_CAPS, mockPotential } from './mock-potential';
+import { MOCK_DDS, MOCK_RAIDS } from './mock-raids';
 import { MOCK_TEAM_ORDER } from './mock-teams';
 
 /** Simulated network latency so loading states are visible during development. */
@@ -82,5 +84,13 @@ export class MockMsfDataSource extends MsfDataSource {
 
   getPotential(characterId: string, target: PotentialTarget): Observable<CharacterPotential> {
     return of(mockPotential(characterId, target)).pipe(delay(LATENCY_MS));
+  }
+
+  getDarkDimensions(): Observable<RaidInfo[]> {
+    return of(MOCK_DDS).pipe(delay(LATENCY_MS));
+  }
+
+  getRaids(): Observable<RaidInfo[]> {
+    return of(MOCK_RAIDS).pipe(delay(LATENCY_MS));
   }
 }

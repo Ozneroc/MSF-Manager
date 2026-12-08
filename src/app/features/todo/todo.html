@@ -1,0 +1,135 @@
+<header class="page-header">
+  <div>
+    <h1>{{ 'Da fare' | t }}</h1>
+    <p>
+      {{
+        'Quello che i dati di gioco dicono che hai in sospeso, dal più urgente: premi da riscuotere, eventi in scadenza, personaggi pronti, livelli delle modalità ancora scoperti.'
+          | t
+      }}
+    </p>
+  </div>
+</header>
+
+<section class="figures" [attr.aria-label]="'Riepilogo' | t">
+  <app-stat-tile [label]="'Da riscuotere' | t" [value]="'' + claims().length" />
+  <app-stat-tile [label]="'Eventi' | t" [value]="'' + running().length" />
+  <app-stat-tile [label]="'Personaggi pronti' | t" [value]="'' + ready().length" />
+  <app-stat-tile [label]="'Modalità' | t" [value]="'' + modes().length" />
+</section>
+
+<section class="block">
+  <h2 class="rule-head">{{ 'Premi da riscuotere' | t }}</h2>
+  @if (eventsStatus() !== 'loaded') {
+    <p class="muted">{{ 'Caricamento…' | t }}</p>
+  } @else {
+    <ul class="list">
+      @for (x of claims(); track x.event.id) {
+        <li>
+          <a class="item" routerLink="/events" [queryParams]="{ tipo: groupOf(x.event.type) }">
+            <span class="tag" data-tone="act">{{ 'Riscuoti' | t }}</span>
+            <span class="main">
+              <strong>{{ x.event.name }}</strong>
+              <span class="small">{{ x.text }}</span>
+            </span>
+            <app-icon name="chevron" class="go" />
+          </a>
+        </li>
+      } @empty {
+        <li class="muted empty">{{ 'Nessun premio in sospeso.' | t }}</li>
+      }
+    </ul>
+  }
+</section>
+
+<section class="block">
+  <h2 class="rule-head">{{ 'Eventi da portare avanti' | t }}</h2>
+  @if (eventsStatus() === 'loaded') {
+    <ul class="list">
+      @for (x of running(); track x.event.id) {
+        <li>
+          <a class="item" routerLink="/events" [queryParams]="{ tipo: groupOf(x.event.type) }">
+            @if (x.kind === 'risk') {
+              <span class="tag" data-tone="time">{{ 'In scadenza' | t }}</span>
+            } @else {
+              <span class="tag" data-tone="quiet">{{ 'Da iniziare' | t }}</span>
+            }
+            <span class="main">
+              <strong>{{ x.event.name }}</strong>
+              <span class="small">{{ x.text }}</span>
+            </span>
+            <app-icon name="chevron" class="go" />
+          </a>
+        </li>
+      } @empty {
+        <li class="muted empty">
+          {{ 'Nessun evento in scadenza o da iniziare tra quelli per cui sei idoneo.' | t }}
+        </li>
+      }
+    </ul>
+  }
+</section>
+
+<section class="block">
+  <h2 class="rule-head">{{ 'Personaggi pronti' | t }}</h2>
+  @if (farmingStatus() === 'loaded') {
+    <ul class="list">
+      @for (x of ready(); track x.characterId) {
+        <li>
+          <a class="item" [routerLink]="x.link">
+            <span class="tag" data-tone="act">{{ labels[x.kind] }}</span>
+            <span class="main">
+              <strong>{{ x.name }}</strong>
+              <span class="small">{{ x.text }}</span>
+            </span>
+            <app-icon name="chevron" class="go" />
+          </a>
+        </li>
+      } @empty {
+        <li class="muted empty">
+          {{ 'Nessun personaggio da promuovere o obiettivo completo.' | t }}
+        </li>
+      }
+    </ul>
+  } @else if (farmingStatus() === 'error') {
+    <p class="muted">{{ "Impossibile caricare l'inventario." | t }}</p>
+  } @else {
+    <p class="muted">{{ 'Caricamento…' | t }}</p>
+  }
+</section>
+
+<section class="block">
+  <h2 class="rule-head">{{ 'Modalità: prossimo livello' | t }}</h2>
+  @if (rosterStatus() === 'loaded') {
+    <ul class="list">
+      @for (s of modes(); track s.tier.id) {
+        <li>
+          <a class="item" routerLink="/farming/requirements">
+            <span class="tag" data-tone="key">{{ s.tier.name | t }}</span>
+            <span class="main">
+              <strong>{{ s.tier.mode }}</strong>
+              <span class="small">
+                {{
+                  'Mancano {n} personaggi su {b}'
+                    | t: { n: s.tier.count - s.ready.length, b: s.tier.count }
+                }}
+                @if (summary(s); as sum) {
+                  · {{ 'da farmare:' | t }} {{ sum }}
+                }
+              </span>
+            </span>
+            <app-icon name="chevron" class="go" />
+          </a>
+        </li>
+      } @empty {
+        <li class="muted empty">{{ 'Tutti i livelli in elenco sono coperti.' | t }}</li>
+      }
+    </ul>
+  }
+</section>
+
+<p class="tiny muted limits">
+  {{
+    'Le API del gioco non danno obiettivi giornalieri e settimanali, avanzamento di campagne, Dark Dimension e raid, achievement, premi del negozio e tentativi rimasti: quelli vanno controllati nel gioco.'
+      | t
+  }}
+</p>

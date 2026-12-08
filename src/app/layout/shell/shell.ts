@@ -49,6 +49,7 @@ export class Shell {
 
   protected readonly nav: NavItem[] = [
     { path: '/dashboard', label: 'Bacheca' },
+    { path: '/todo', label: 'Da fare' },
     { path: '/roster', label: 'Roster' },
     { path: '/events', label: 'Eventi' },
     { path: '/squads', label: 'Squadre' },

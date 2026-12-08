@@ -24,14 +24,29 @@ export interface EventSquads {
 const keysOf = (traits: CharacterFilter['allTraits']) =>
   (traits ?? []).map((t) => traitKey(normalizeTrait(t).id));
 
-/** Checks one filter: trait/character membership, then stat minimums. */
-export function checkFilter(entry: RosterEntry, filter: CharacterFilter): FilterCheck {
+/** Trait and character membership of a filter, stat minimums aside. */
+export function filterFits(entry: RosterEntry, filter: CharacterFilter): boolean {
   const has = (key: string) => entry.traitKeys.includes(key);
-  const fits =
+  return (
     keysOf(filter.allTraits).every(has) &&
     (!filter.anyTraits?.length || keysOf(filter.anyTraits).some(has)) &&
     !keysOf(filter.exceptTraits).some(has) &&
-    (!filter.anyCharacters?.length || filter.anyCharacters.includes(entry.id));
+    (!filter.anyCharacters?.length || filter.anyCharacters.includes(entry.id))
+  );
+}
+
+/** Whether a filter limits who can play (traits or characters), not only stats. */
+export const filterLimits = (f: CharacterFilter): boolean =>
+  !!(
+    f.allTraits?.length ||
+    f.anyTraits?.length ||
+    f.exceptTraits?.length ||
+    f.anyCharacters?.length
+  );
+
+/** Checks one filter: trait/character membership, then stat minimums. */
+export function checkFilter(entry: RosterEntry, filter: CharacterFilter): FilterCheck {
+  const fits = filterFits(entry, filter);
 
   const shortfalls: string[] = [];
   if (!entry.unlocked) shortfalls.push(t('bloccato'));

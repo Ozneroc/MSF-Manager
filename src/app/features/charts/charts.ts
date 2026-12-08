@@ -1,11 +1,20 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { lang, t, tPlural } from '../../core/i18n/i18n';
 import { TPipe } from '../../core/i18n/t.pipe';
 import { MAX_YELLOW_STARS } from '../../core/state/game-rules';
-import { BarDatum, gearRange, histogram, powerByOrigin, powerTop } from '../../core/state/charts';
+import {
+  BarDatum,
+  PowerAxis,
+  gearRange,
+  histogram,
+  powerByOrigin,
+  powerScatter,
+  powerTop,
+} from '../../core/state/charts';
 import { RosterStore } from '../../core/state/roster.store';
 import { formatNumber } from '../../shared/pipes/compact-number.pipe';
 import { BarChart } from '../../shared/ui/bar-chart';
+import { ScatterChart } from '../../shared/ui/scatter-chart';
 
 const TOP = 15;
 const MAX_RED_STARS = 7;
@@ -15,7 +24,7 @@ const characters = (n: number) => tPlural(n, '{n} personaggio', '{n} personaggi'
 /** The roster drawn: power of the strongest, power per origin, gear tiers and stars. */
 @Component({
   selector: 'app-charts',
-  imports: [TPipe, BarChart],
+  imports: [TPipe, BarChart, ScatterChart],
   templateUrl: './charts.html',
   styleUrl: './charts.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,6 +36,19 @@ export class Charts {
   protected readonly status = this.roster.status;
   protected readonly compact = (n: number) => formatNumber(n, 'compact');
   protected readonly full = (n: number) => formatNumber(n);
+
+  /** What the scatter chart puts power against. */
+  protected readonly axis = signal<PowerAxis>('gear');
+  protected readonly axes = computed(() => {
+    lang();
+    return [
+      { id: 'gear' as const, label: t('Gear'), format: (n: number) => `G${n}` },
+      { id: 'level' as const, label: t('Livello'), format: (n: number) => String(n) },
+      { id: 'stars' as const, label: t('Stelle'), format: (n: number) => `${n}★` },
+    ];
+  });
+  protected readonly axisInfo = computed(() => this.axes().find((a) => a.id === this.axis())!);
+  protected readonly scatter = computed(() => powerScatter(this.roster.entries(), this.axis()));
 
   protected readonly power = computed(() => powerTop(this.roster.entries(), TOP));
 

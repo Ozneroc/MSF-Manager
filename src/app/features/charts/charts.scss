@@ -12,6 +12,20 @@
   margin-top: 0;
 }
 
+.scatter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 24px;
+
+  .small {
+    max-width: 60ch;
+    margin: 0;
+  }
+}
+
 .small {
   margin: 0 0 12px;
 }

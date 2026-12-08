@@ -86,7 +86,7 @@ Generato dalla specifica; omessi i parametri di formato comuni (`lang`, `itemFor
 | ✓ | GET | `/game/v1/characters` | Characters | Characters | paged | mission=false|true|both, trait, status, charInfo=none|full, costumes=none|full, abilityKits=none|full|basic|special|ultimate|passive|noLevels|max, gearTiers=none|full, charAdoption=none|full, starItem |
 |  | GET | `/game/v1/characters/array/{characterIdArray}` | Character | Characters |  | mission=false|true, charInfo=none|full, costumes=none|full, abilityKits=none|full|basic|special|ultimate|passive|noLevels|max, gearTiers=none|full, charAdoption=none|full, flexFields |
 |  | GET | `/game/v1/characters/{characterId}` | Character | Characters |  | mission=false|true, charInfo=none|full, costumes=none|full, abilityKits=none|full|basic|special|ultimate|passive|noLevels|max, gearTiers=none|full, charAdoption=none|full, starItems=none|full |
-|  | GET | `/game/v1/dds` | Dark Dimensions | Combat | paged | nodeInfo=none|part|full, nodeReqs=none|full, nodeRewards=none|full, raidInfo=none|full, raidMap=none|full, raidRewards=none|full, flexFields |
+| ✓ | GET | `/game/v1/dds` | Dark Dimensions | Combat | paged | nodeInfo=none|part|full, nodeReqs=none|full, nodeRewards=none|full, raidInfo=none|full, raidMap=none|full, raidRewards=none|full, flexFields |
 |  | GET | `/game/v1/dds/{ddId}` | Dark Dimension | Combat |  | nodeInfo=none|part|full, nodeReqs=none|full, nodeRewards=none|full, raidInfo=none|full, raidMap=none|full, raidRewards=none|full, nodeCombat=none|full, charInfo=none|full, flexFields |
 |  | GET | `/game/v1/dds/{ddId}/{roomId}` | Dark Dimension Room | Combat |  | nodeInfo=part|full, nodeReqs=none|full, nodeRewards=none|full, raidMap=none|full, nodeCombat=none|full, charInfo=none|full |
 |  | GET | `/game/v1/decorations` | Decorations | Globals |  |  |
@@ -109,7 +109,7 @@ Generato dalla specifica; omessi i parametri di formato comuni (`lang`, `itemFor
 |  | GET | `/game/v1/pickYourPoisons/{pypId}` | PickYourPoison | Combat |  | nodeInfo=none|part|full, nodeReqs=none|full, raidInfo=none|full, raidMap=none|full, raidDiffs=none|full, difficulty, nodeCombat=none|full, charInfo=none|full |
 |  | GET | `/game/v1/pickYourPoisons/{pypId}/{roomId}` | PickYourPoison Room | Combat |  | nodeInfo=part|full, nodeReqs=none|full, raidMap=none|full, difficulty, nodeCombat=none|full, charInfo=none|full |
 |  | GET | `/game/v1/raidGroups` | Raid Groups | Combat | paged |  |
-|  | GET | `/game/v1/raids` | Raids | Combat | paged | nodeInfo=none|part|full, nodeReqs=none|full, nodeRewards=none|full, raidInfo=none|full, raidMap=none|full, raidRewards=none|full, raidDiffs=none|full, groupId, flexFields |
+| ✓ | GET | `/game/v1/raids` | Raids | Combat | paged | nodeInfo=none|part|full, nodeReqs=none|full, nodeRewards=none|full, raidInfo=none|full, raidMap=none|full, raidRewards=none|full, raidDiffs=none|full, groupId, flexFields |
 |  | GET | `/game/v1/raids/{raidId}` | Raid | Combat |  | nodeInfo=none|part|full, nodeReqs=none|full, nodeRewards=none|full, raidInfo=none|full, raidMap=none|full, raidRewards=none|full, raidDiffs=none|full, difficulty, nodeCombat=none|full, charInfo=none|f |
 |  | GET | `/game/v1/raids/{raidId}/{roomId}` | Raid Room | Combat |  | nodeInfo=part|full, nodeReqs=none|full, nodeRewards=none|full, raidMap=none|full, difficulty, nodeCombat=none|full, charInfo=none|full |
 |  | GET | `/game/v1/scopes` | Scopes | Scopes | paged | scopeFormat=object|id |

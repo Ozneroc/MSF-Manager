@@ -443,6 +443,10 @@ roster · Team dalla meta), Sviluppo (Farming · Personaggi chiave · Analisi). 
 | `news.ts` / `news.store.ts` | Novità: istantanea del gioco vs ultima visita |
 | `teams-calc.ts` | abbinamento dei team al roster; team dal tratto quando mancano i nomi nei dati |
 | `level-caps.ts`, `potential.store.ts` | limiti di livello; potenza max (4 richieste alla volta) |
+| `tier-check.ts` + `data/mode-requirements.ts` | scheda «Requisiti» (Sviluppo, dal 7.12.2026): livelli di DD, raid, Trepidation Boss Raid e Breaker vs roster — pronti, personaggi più vicini da farmare (gear, livello, stelle, ISO-8 sulla scala cumulativa 1–16); i requisiti vengono da «Requisiti delle modalità» qui sopra: aggiornali insieme |
+| `api-mode-tiers.ts` + `mode-tiers.store.ts` | dal 7.12.2026: requisiti di DD (per nodo, `/game/v1/dds?nodeInfo=part&nodeReqs=full`) e raid (per difficoltà, `/game/v1/raids?raidInfo=full&raidDiffs=full`) letti dall'API; sostituiscono i livelli manuali di DD/raid quando l'API risponde. Forma dei dati verificata solo sulla demo |
+| `unlock-advice.ts` + `features/unlock` | scheda «Da sbloccare» (Sviluppo): bloccati in ordine di utilità — team noti (advisor), personaggi chiave, posti vuoti nelle squadre delle modalità, shard raccolti, evento in corso; diviso per `SOURCE_FACTOR` della fonte; fonti chiuse a parte |
+| `charts.ts` | pagina «Grafici»: barre, istogrammi e grafico a punti (potenza vs gear/livello/stelle) |
 
 **Costanti importanti**: `EFFORT` (base 1; 5 shard = 1 unità; livelli 0,5; abilità 0,05),
 `SOURCE_FACTOR` (evento 0,7, permanente 1, orb e finestra scaduta 1,5, a pagamento 3, endgame 4,

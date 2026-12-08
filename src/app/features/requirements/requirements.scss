@@ -1,0 +1,181 @@
+.group {
+  margin-bottom: 32px;
+}
+
+.tier {
+  border-bottom: 1px solid var(--rule);
+
+  &[open] summary {
+    background: var(--paper-2);
+  }
+}
+
+/* The closed row: tier, what it asks, how many are ready, the verdict. */
+summary {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1.6fr) minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 8px;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    background: var(--paper-2);
+  }
+
+  .tag {
+    justify-self: end;
+  }
+}
+
+.name {
+  font-weight: 800;
+}
+
+.need {
+  color: var(--ink-2);
+}
+
+.count {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.small {
+  font-size: 0.93rem;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 16px 134px;
+
+  p {
+    margin: 0;
+  }
+
+  .cap {
+    margin: 6px 0 0;
+  }
+}
+
+.sum {
+  font-weight: 600;
+}
+
+.squad {
+  margin-top: 6px;
+}
+
+.squad-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.team {
+  font-weight: 800;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A member: solid ink when ready, an outline with what it lacks when still to farm. */
+.slot {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border-top: 2px solid var(--cyan);
+  background: var(--paper-2);
+
+  app-character-avatar {
+    --avatar-size: 28px;
+  }
+
+  &.todo {
+    border-top-color: var(--magenta);
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  &.empty {
+    align-items: center;
+    justify-content: center;
+    border-top: 2px dashed var(--ink-3);
+    background: none;
+    color: var(--ink-3);
+    font-size: 0.86rem;
+  }
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+
+  a {
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.gaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ok-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--cyan-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  --icon-size: 14px;
+}
+
+@media (max-width: 760px) {
+  summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+
+  .need,
+  .count {
+    grid-column: 1 / -1;
+  }
+
+  .tag {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .body {
+    padding-left: 8px;
+  }
+
+  .slots {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
