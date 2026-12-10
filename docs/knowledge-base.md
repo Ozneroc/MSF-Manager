@@ -358,6 +358,16 @@ Colli di bottiglia senza fonte di shard: Whiplash, Blade (Mighty), Moon Girl, Jo
   (Breaker), Magik (Breaker). Tier list di novembre assente (la più recente Pocket Gamer 7.10,
   precedente alle rielaborazioni).
 
+**Saghe di Apocalypse — i quattro Cavalieri** (ricerca del 10.12.2026, 3P, fonti 2022–2023): saghe
+Pestilence, War, Famine, Death; team richiesti Darkhold, Unlimited X-Men, Gamma, Death Seed (Death
+Seed: Archangel, Nemesis, Magneto, Psylocke, Dark Beast), più Spider-Weaver, Deathpool e Kestrel;
+difficoltà 1 G13, 2 G15, 3 G17 (due guide concordano su 13/15, una aggiunge 17); Apocalypse chiede
+i quattro Cavalieri a 5★+. Nessuna conferma che le saghe siano ancora uguali nel 2026. Il blog
+del 3.12.2026 (4–11 dicembre) non parla di Cavalieri. Fonti: [marvel.church sagas](https://www.marvel.church/msf-sagas/),
+[Scopely FAQ](https://scopely.helpshift.com/hc/en/46-marvel-strike-force/faq/6875-saga-requirements),
+[One Chilled Gamer](https://onechilledgamer.com/marvel-strike-force-apocalypse-saga/),
+[blog 4.12.2026](https://marvelstrikeforce.com/en/updates/blog-update-12-4-26).
+
 ## Domande aperte
 
 Cosa non si è riusciti ad accertare (non cercare alla cieca — controlla la data, magari ora si sa;
@@ -448,6 +458,10 @@ roster · Team dalla meta), Sviluppo (Farming · Personaggi chiave · Analisi). 
 | `unlock-advice.ts` + `features/unlock` | scheda «Da sbloccare» (Sviluppo): bloccati in ordine di utilità — team noti (advisor), personaggi chiave, posti vuoti nelle squadre delle modalità, shard raccolti, evento in corso; diviso per `SOURCE_FACTOR` della fonte; fonti chiuse a parte |
 | `inventory.ts` + `inventory.store.ts` + `features/inventory` | scheda «Inventario» (Sviluppo, `/inventory` reindirizza; dal 10.12.2026): `/player/v1/inventory?itemFormat=object&pieceInfo=none` per nomi e icone, più una chiamata `itemFormat=id` per ogni `itemType` (GEAR, ISOITEM, SHARD, RS, COSTUME, CONSUMABLE, ABILITY_MATERIAL) per classificare; ciò che non è in nessun tipo = «Valute». Che le valute stiano davvero nell'inventario non è verificato sull'API reale |
 | `live-meta.ts` + `meta.store.ts` | dal 10.12.2026 la meta dell'advisor (Farming, Personaggi chiave, Da sbloccare, squadre nella scheda personaggio) = `known-meta.ts` pesato con `/game/v1/analysis/teamOrder` di Raid, Guerra, Crucible, Arena, Torre, Blitz: forza = 0,5 × tier della ricerca (S 1 / A 0,75 / B 0,5) + 0,5 × popolarità (prime 3 squadre 1, fino alla 10ª 0,75, poi 0,5; team messo dalla ricerca in una modalità ma non tra le prime 15 lì: 0,3). Le prime 5 squadre di una modalità che nessun team noto copre (≥4 membri in comune) diventano team «dai giocatori», contati come B nella ricerca (al massimo A). Senza dati dell'API resta la sola ricerca. «Build più usata» nella classifica: adozione ISO-8 e T4 dai kit (`communityBuild` in `insights.ts`) |
+| `history.ts` + `history.store.ts` + `features/charts/progress-history` | dal 10.12.2026: fotografia del roster al giorno in IndexedDB (`history:v1:<nome giocatore>`, fuori dal prefisso `player:` quindi resta dopo il logout; max 366), presa dalla shell a ogni caricamento del roster; in Grafici «Andamento»: potenza totale nel tempo (7/30/90 giorni), cosa è cambiato, «fermi da 28 giorni» tra i personaggi in classifica. La demo mostra uno storico inventato (`mock-history.ts`) |
+| `item-usage.ts` + `features/inventory/item-detail` | clic su un oggetto dell'Inventario: chi del roster deve ancora equipaggiarlo (`/game/v1/items/{id}/characters?charInfo=full`: tier → 6 slot), slot da riempire vs posseduti, quanto serve agli obiettivi di farming. Non conta il gear in cui l'oggetto si combina |
+| `api-mode-tiers.ts` (torri, PYP) | dal 10.12.2026 anche `/game/v1/survivalTowers` e `/game/v1/pickYourPoisons` (`nodeInfo=part&nodeReqs=full`) → livelli della pagina Requisiti, come i nodi della DD |
+| `data/mode-teams.ts` + `mode-teams.ts` + `features/requirements/mode-advice` | team e personaggi consigliati dalla community per DD (per livello), raid, Breaker e le saghe dei Cavalieri, mostrati in Requisiti e controllati sul roster (team noti dalla meta, altrimenti i migliori 5 del tratto con quel nome) |
 | `charts.ts` | pagina «Grafici»: barre, istogrammi e grafico a punti (potenza vs gear/livello/stelle) |
 
 **Costanti importanti**: `EFFORT` (base 1; 5 shard = 1 unità; livelli 0,5; abilità 0,05),

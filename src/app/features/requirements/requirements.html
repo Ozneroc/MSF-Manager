@@ -10,7 +10,7 @@
     @if (fromApi()) {
       <p class="small muted">
         {{
-          'Dark Dimension e raid: requisiti letti dai dati del gioco, nodo per nodo. Gli altri vengono dalla ricerca.'
+          'Dark Dimension, raid, Torri di sopravvivenza e Pick Your Poison: requisiti letti dai dati del gioco, nodo per nodo. Gli altri vengono dalla ricerca.'
             | t
         }}
       </p>
@@ -26,6 +26,9 @@
   @for (g of groups(); track g.mode) {
     <section class="group">
       <h2 class="rule-head">{{ g.mode }}</h2>
+      @if (g.advice.length) {
+        <app-mode-advice [items]="g.advice" />
+      }
 
       @for (s of g.tiers; track s.tier.id) {
         @let done = s.ready.length >= s.tier.count;
@@ -131,6 +134,13 @@
           </div>
         </details>
       }
+    </section>
+  }
+
+  @for (o of others(); track o.advice.id) {
+    <section class="group">
+      <h2 class="rule-head">{{ o.advice.title | t }}</h2>
+      <app-mode-advice [items]="[o]" [titles]="false" />
     </section>
   }
 }

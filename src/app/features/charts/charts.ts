@@ -1,3 +1,4 @@
+import { ProgressHistory } from './progress-history/progress-history';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { lang, t, tPlural } from '../../core/i18n/i18n';
 import { TPipe } from '../../core/i18n/t.pipe';
@@ -24,7 +25,7 @@ const characters = (n: number) => tPlural(n, '{n} personaggio', '{n} personaggi'
 /** The roster drawn: power of the strongest, power per origin, gear tiers and stars. */
 @Component({
   selector: 'app-charts',
-  imports: [TPipe, BarChart, ScatterChart],
+  imports: [ProgressHistory, TPipe, BarChart, ScatterChart],
   templateUrl: './charts.html',
   styleUrl: './charts.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -91,3 +91,10 @@ export interface InventoryItem extends ItemObject {
   quantity: number;
   type: InventoryType;
 }
+
+/** Mirrors API schema ItemCharacterInfo (`/game/v1/items/{itemId}/characters`). */
+export interface ItemCharacterInfo {
+  character: { id: string; name?: string; portrait?: string };
+  /** Gear tier (from "1") → the six slots, true where the item goes. */
+  equips?: Record<string, boolean[]>;
+}

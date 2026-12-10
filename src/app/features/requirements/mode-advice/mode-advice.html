@@ -1,0 +1,81 @@
+<div class="advice">
+  <h3 class="cap">{{ 'Team e personaggi consigliati dalla community' | t }}</h3>
+  @for (r of items(); track r.advice.id) {
+    <div class="item">
+      <p class="lead">
+        @if (titles()) {
+          <strong>{{ r.advice.title | t }}</strong>
+        }
+        @if (r.advice.note) {
+          <span>{{ r.advice.note | t }}</span>
+        }
+      </p>
+
+      @for (team of r.teams; track team.name) {
+        <div class="team">
+          <span class="team-name">
+            <strong>{{ team.name }}</strong>
+            @if (team.members.length) {
+              <span class="small muted">{{
+                '{a} su {b} nel roster' | t: { a: team.owned, b: team.members.length }
+              }}</span>
+            } @else {
+              <span class="small muted">{{ 'non trovato nei dati del gioco' | t }}</span>
+            }
+          </span>
+          <span class="members">
+            @for (m of team.members; track m.id) {
+              @if (m.entry && !m.unknown) {
+                <a
+                  class="chip"
+                  [class.missing]="!m.owned"
+                  [routerLink]="['/roster', m.id]"
+                  [title]="m.owned ? 'G' + m.entry.gearTier : ('da sbloccare' | t)"
+                  >{{ m.name }}
+                  @if (m.owned) {
+                    <span class="g">G{{ m.entry.gearTier }}</span>
+                  }
+                </a>
+              } @else {
+                <span class="chip missing">{{ m.name }}</span>
+              }
+            }
+          </span>
+        </div>
+      }
+
+      @if (r.characters.length) {
+        <div class="team">
+          <span class="team-name"
+            ><strong>{{ 'Personaggi' | t }}</strong></span
+          >
+          <span class="members">
+            @for (c of r.characters; track c.name) {
+              @if (c.entry; as e) {
+                <a class="chip" [class.missing]="!e.unlocked" [routerLink]="['/roster', e.id]"
+                  >{{ e.name }}
+                  @if (e.unlocked) {
+                    <span class="g">G{{ e.gearTier }}</span>
+                  }
+                </a>
+              } @else {
+                <span class="chip missing" [title]="'non trovato nei dati del gioco' | t">{{
+                  c.name
+                }}</span>
+              }
+            }
+          </span>
+        </div>
+      }
+
+      <p class="tiny muted">
+        {{ confidenceLabels[r.advice.confidence] }} · {{ r.advice.asOf | t }} ·
+        @if (r.advice.source.startsWith('http')) {
+          <a [href]="r.advice.source" target="_blank" rel="noopener">{{ 'fonte' | t }}</a>
+        } @else {
+          {{ 'report di ricerca' | t }}
+        }
+      </p>
+    </div>
+  }
+</div>

@@ -27,6 +27,7 @@ import {
   EventInfo,
   INVENTORY_TYPES,
   InventoryItem,
+  ItemCharacterInfo,
   InventoryType,
   IndexedCosts,
   ItemObject,
@@ -269,6 +270,15 @@ export class ApiMsfDataSource extends MsfDataSource {
     );
   }
 
+  getItemCharacters(itemId: string): Observable<ItemCharacterInfo[]> {
+    return this.cache.gameData(`itemChars:v1:${itemId}`, 'chars', () =>
+      this.pagedEnvelope<ItemCharacterInfo>(
+        `/game/v1/items/${encodeURIComponent(itemId)}/characters`,
+        { charInfo: 'full' },
+      ),
+    );
+  }
+
   getUpgradeData(): Observable<UpgradeData> {
     // Only the fields the calculator uses, one request each (the whole object is large).
     // Item objects (names, icons) are kept so costs can be labelled; sub-pieces are not needed.
@@ -314,6 +324,29 @@ export class ApiMsfDataSource extends MsfDataSource {
       () =>
         this.pagedEnvelope<RaidInfo>(
           '/game/v1/dds',
+          { nodeInfo: 'part', nodeReqs: 'full', raidInfo: 'full' },
+          RAID_PAGE_SIZE,
+        ),
+      (data) => Array.isArray(data) && data.length > 0,
+    );
+  }
+
+  getSurvivalTowers(): Observable<RaidInfo[]> {
+    return this.nodeMaps('towers:v1', '/game/v1/survivalTowers');
+  }
+
+  getPickYourPoisons(): Observable<RaidInfo[]> {
+    return this.nodeMaps('pyps:v1', '/game/v1/pickYourPoisons');
+  }
+
+  /** Maps of nodes with names and requirements only (rewards would exceed the size limit). */
+  private nodeMaps(key: string, path: string): Observable<RaidInfo[]> {
+    return this.cache.gameData(
+      key,
+      'nodes',
+      () =>
+        this.pagedEnvelope<RaidInfo>(
+          path,
           { nodeInfo: 'part', nodeReqs: 'full', raidInfo: 'full' },
           RAID_PAGE_SIZE,
         ),

@@ -1,0 +1,86 @@
+<svg
+  [attr.width]="width()"
+  [attr.height]="height"
+  [attr.viewBox]="'0 0 ' + width() + ' ' + height"
+  role="img"
+  tabindex="0"
+  [attr.aria-label]="caption()"
+  (pointermove)="track($event)"
+  (pointerleave)="active.set(null)"
+  (keydown)="step($event)"
+  (focus)="active.set(points().length - 1)"
+  (blur)="active.set(null)"
+>
+  @for (v of ticks(); track v) {
+    <line
+      class="grid"
+      [attr.x1]="pad.left"
+      [attr.x2]="width() - pad.right"
+      [attr.y1]="y()(v)"
+      [attr.y2]="y()(v)"
+    />
+    <text class="tick" text-anchor="end" [attr.x]="pad.left - 8" [attr.y]="y()(v) + 4">
+      {{ format()(v) }}
+    </text>
+  }
+  @for (p of dayTicks(); track p.day; let i = $index; let n = $count) {
+    <text
+      class="tick"
+      [attr.text-anchor]="i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'"
+      [attr.x]="p.cx"
+      [attr.y]="height - 8"
+    >
+      {{ dayFormat()(p.day) }}
+    </text>
+  }
+  <path class="line" [attr.d]="path()" />
+  @if (last(); as p) {
+    <circle class="end" [attr.cx]="p.cx" [attr.cy]="p.cy" r="4" />
+    <text class="end-label" text-anchor="end" [attr.x]="p.cx" [attr.y]="p.cy - 10">
+      {{ format()(p.value) }}
+    </text>
+  }
+  @if (current(); as p) {
+    <line
+      class="cursor"
+      [attr.x1]="p.cx"
+      [attr.x2]="p.cx"
+      [attr.y1]="pad.top"
+      [attr.y2]="height - pad.bottom"
+    />
+    <circle class="on" [attr.cx]="p.cx" [attr.cy]="p.cy" r="5.5" />
+  }
+</svg>
+
+@if (current(); as p) {
+  <div
+    class="tip"
+    aria-live="polite"
+    [style.left.px]="p.cx"
+    [style.top.px]="p.cy"
+    [class.below]="p.cy < 70"
+  >
+    <strong>{{ format()(p.value) }}</strong>
+    <span>{{ dayFormat()(p.day) }}</span>
+  </div>
+}
+
+<details class="table-view">
+  <summary>{{ 'Tabella' | t }}</summary>
+  <table>
+    <thead>
+      <tr>
+        <th>{{ 'Data' | t }}</th>
+        <th class="num">{{ valueHeader() }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of rows(); track p.day) {
+        <tr>
+          <td>{{ dayFormat()(p.day) }}</td>
+          <td class="num">{{ format()(p.value) }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</details>

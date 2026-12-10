@@ -8,6 +8,7 @@ import {
   CharacterPotential,
   EventInfo,
   InventoryItem,
+  ItemCharacterInfo,
   ItemQuantity,
   PlayerCard,
   PotentialTarget,
@@ -73,6 +74,10 @@ export class SessionMsfDataSource extends MsfDataSource {
     return this.source.getInventoryDetails();
   }
 
+  getItemCharacters(itemId: string): Observable<ItemCharacterInfo[]> {
+    return this.source.getItemCharacters(itemId);
+  }
+
   getUpgradeData(): Observable<UpgradeData> {
     return this.source.getUpgradeData();
   }
@@ -95,5 +100,13 @@ export class SessionMsfDataSource extends MsfDataSource {
 
   getRaids(): Observable<RaidInfo[]> {
     return this.source.getRaids();
+  }
+
+  getSurvivalTowers(): Observable<RaidInfo[]> {
+    return this.source.getSurvivalTowers();
+  }
+
+  getPickYourPoisons(): Observable<RaidInfo[]> {
+    return this.source.getPickYourPoisons();
   }
 }

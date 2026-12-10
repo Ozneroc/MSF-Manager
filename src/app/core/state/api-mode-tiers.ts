@@ -5,6 +5,8 @@ import { DEFAULT_SQUAD_SIZE, describeRequirements } from './requirements';
 import { isoLabel } from './tier-check';
 
 const DDS_SOURCE = '/game/v1/dds';
+const TOWERS_SOURCE = '/game/v1/survivalTowers';
+const PYP_SOURCE = '/game/v1/pickYourPoisons';
 const RAIDS_SOURCE = '/game/v1/raids';
 /** Node names listed in a row before "+n". */
 const MAX_NAMES = 3;
@@ -40,12 +42,25 @@ function tier(id: string, mode: string, name: string, req: Requirements, source:
   };
 }
 
+const DD_NOTE =
+  'In una Dark Dimension ogni personaggio gioca un nodo solo: le squadre dei diversi nodi possono ripetere gli stessi personaggi, scegli tu dove usarli.';
+
+/** Dark Dimension tiers from the game data (see `roomTiers`). */
+export const ddTiers = (dds: RaidInfo[]) => roomTiers(dds, DDS_SOURCE, DD_NOTE);
+
+/** Survival Tower floors with requirements (see `roomTiers`). */
+export const towerTiers = (towers: RaidInfo[]) => roomTiers(towers, TOWERS_SOURCE);
+
+/** Pick Your Poison rooms with requirements (see `roomTiers`). */
+export const pypTiers = (maps: RaidInfo[]) => roomTiers(maps, PYP_SOURCE);
+
 /**
- * Dark Dimension tiers from the game data: the nodes of each Dark Dimension, grouped when
- * they ask the same, one squad each.
+ * Tiers from maps of nodes (Dark Dimensions, Survival Towers, Pick Your Poison): the nodes of
+ * each map, grouped when they ask the same, one squad each; without node requirements, those
+ * of the difficulties.
  */
-export function ddTiers(dds: RaidInfo[]): ModeTier[] {
-  return dds.flatMap((dd) => {
+function roomTiers(maps: RaidInfo[], source: string, note?: string): ModeTier[] {
+  return maps.flatMap((dd) => {
     const mode = dd.name ?? dd.id;
     const groups = new Map<string, { req: Requirements; names: string[] }>();
     for (const [roomId, node] of Object.entries(dd.rooms ?? {})) {
@@ -61,7 +76,7 @@ export function ddTiers(dds: RaidInfo[]): ModeTier[] {
       // No node-specific requirements: those of the difficulties, if any.
       return Object.entries(dd.difficulties ?? {}).flatMap(([n, d]) =>
         hasFilters(d.requirements)
-          ? [tier(`${dd.id}:${n}`, mode, d.name ?? `D${n}`, d.requirements, DDS_SOURCE)]
+          ? [tier(`${dd.id}:${n}`, mode, d.name ?? `D${n}`, d.requirements, source)]
           : [],
       );
     }
@@ -70,8 +85,8 @@ export function ddTiers(dds: RaidInfo[]): ModeTier[] {
       const names = g.names.slice(0, MAX_NAMES).join(', ');
       const name = more > 0 ? `${names} +${more}` : names;
       return {
-        ...tier(`${dd.id}:${i}`, mode, name, g.req, DDS_SOURCE),
-        note: 'In una Dark Dimension ogni personaggio gioca un nodo solo: le squadre dei diversi nodi possono ripetere gli stessi personaggi, scegli tu dove usarli.',
+        ...tier(`${dd.id}:${i}`, mode, name, g.req, source),
+        note,
       };
     });
   });
@@ -102,13 +117,20 @@ export function raidTiers(raids: RaidInfo[]): ModeTier[] {
  * The tiers to show: game data where the API gave it, the researched ones otherwise.
  * API Dark Dimensions replace the researched Dark Dimension tiers, API raids the raid ones.
  */
-export function mergeModeTiers(manual: ModeTier[], dds: RaidInfo[], raids: RaidInfo[]): ModeTier[] {
+export function mergeModeTiers(
+  manual: ModeTier[],
+  dds: RaidInfo[],
+  raids: RaidInfo[],
+  towers: RaidInfo[] = [],
+  pyps: RaidInfo[] = [],
+): ModeTier[] {
   const dd = ddTiers(dds);
   const raid = raidTiers(raids);
+  const others = [...towerTiers(towers), ...pypTiers(pyps)];
   const kept = manual.filter((x) => {
     if (dd.length && /dark dimension/i.test(x.mode)) return false;
     if (raid.length && /raid/i.test(x.mode)) return false;
     return true;
   });
-  return [...dd, ...raid, ...kept];
+  return [...dd, ...raid, ...others, ...kept];
 }

@@ -15,6 +15,8 @@ export class ModeTiersStore {
   private readonly data = inject(MsfDataSource);
   private readonly _dds = signal<RaidInfo[]>([]);
   private readonly _raids = signal<RaidInfo[]>([]);
+  private readonly _towers = signal<RaidInfo[]>([]);
+  private readonly _pyps = signal<RaidInfo[]>([]);
   private readonly _status = signal<LoadStatus>('idle');
 
   readonly status = this._status.asReadonly();
@@ -23,7 +25,7 @@ export class ModeTiersStore {
 
   readonly tiers = computed(() => {
     lang();
-    return mergeModeTiers(MODE_TIERS, this._dds(), this._raids());
+    return mergeModeTiers(MODE_TIERS, this._dds(), this._raids(), this._towers(), this._pyps());
   });
 
   /** Loads once; a failed call leaves the researched tiers in place. */
@@ -31,12 +33,17 @@ export class ModeTiersStore {
     if (this._status() !== 'idle') return;
     this._status.set('loading');
     const safe = <T>(o: Observable<T[]>) => o.pipe(catchError(() => of([] as T[])));
-    forkJoin([safe(this.data.getDarkDimensions()), safe(this.data.getRaids())]).subscribe(
-      ([dds, raids]) => {
-        this._dds.set(dds);
-        this._raids.set(raids);
-        this._status.set('loaded');
-      },
-    );
+    forkJoin([
+      safe(this.data.getDarkDimensions()),
+      safe(this.data.getRaids()),
+      safe(this.data.getSurvivalTowers()),
+      safe(this.data.getPickYourPoisons()),
+    ]).subscribe(([dds, raids, towers, pyps]) => {
+      this._dds.set(dds);
+      this._raids.set(raids);
+      this._towers.set(towers);
+      this._pyps.set(pyps);
+      this._status.set('loaded');
+    });
   }
 }

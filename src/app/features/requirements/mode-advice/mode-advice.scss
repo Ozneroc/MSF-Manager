@@ -1,0 +1,77 @@
+:host {
+  display: block;
+}
+
+.advice {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--cyan);
+  background: var(--paper-2);
+}
+
+.cap {
+  margin: 0 0 8px;
+}
+
+.item + .item {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+p {
+  margin: 0 0 6px;
+}
+
+.lead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  color: var(--ink-2);
+
+  strong {
+    color: var(--ink);
+  }
+}
+
+.small {
+  font-size: 0.86rem;
+}
+
+.team {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 4px 0;
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.team-name {
+  display: flex;
+  flex-direction: column;
+}
+
+.members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chip {
+  text-decoration: none;
+
+  &.missing {
+    border-style: dashed;
+    color: var(--ink-3);
+  }
+}
+
+.g {
+  margin-left: 4px;
+  color: var(--cyan-ink);
+  font-weight: 800;
+}

@@ -15,6 +15,8 @@
 } @else if (status() !== 'loaded') {
   <p class="state-message">{{ 'Caricamento roster…' | t }}</p>
 } @else {
+  <app-progress-history />
+
   <div class="grid">
     <section class="wide">
       <h2 class="rule-head">{{ 'I {n} personaggi più forti' | t: { n: top } }}</h2>

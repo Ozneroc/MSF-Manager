@@ -1,0 +1,95 @@
+<section class="history">
+  <h2 class="rule-head">{{ 'Andamento' | t }}</h2>
+  @if (list().length < 2) {
+    <p class="muted">
+      {{
+        'Lo storico parte da oggi: ogni volta che apri l’app salvo in questo browser una fotografia del roster. Fra qualche giorno qui vedrai la potenza nel tempo e cosa è cambiato.'
+          | t
+      }}
+    </p>
+  } @else {
+    <div class="controls">
+      <p class="small muted">
+        {{
+          'Dalle fotografie del roster salvate in questo browser, una al giorno: {n} finora.'
+            | t: { n: list().length }
+        }}
+      </p>
+      <nav class="segmented" [attr.aria-label]="'Periodo' | t">
+        @for (p of periods; track p) {
+          <button type="button" [attr.aria-pressed]="period() === p" (click)="period.set(p)">
+            {{ periodLabel(p) }}
+          </button>
+        }
+      </nav>
+    </div>
+
+    @if (gained(); as g) {
+      <div class="figures">
+        <app-stat-tile
+          [label]="'Potenza guadagnata' | t"
+          [value]="(g.power >= 0 ? '+' : '') + (g.power | compactNumber)"
+          [hint]="'dal {d}' | t: { d: day(base()!.day) }"
+        />
+        <app-stat-tile [label]="'Personaggi migliorati' | t" [value]="'' + changes().length" />
+        <app-stat-tile [label]="'Nuovi sblocchi' | t" [value]="'' + g.unlocked" />
+      </div>
+    }
+
+    <app-line-chart
+      [points]="points()"
+      [caption]="'Potenza totale nel tempo' | t"
+      [valueHeader]="'Potenza totale' | t"
+      [format]="compact"
+      [dayFormat]="day"
+    />
+
+    <div class="cols">
+      <div>
+        <h3 class="cap">{{ 'Cosa è cambiato' | t }}</h3>
+        @if (changes().length) {
+          <ul class="changes">
+            @for (c of changes().slice(0, maxChanges); track c.id) {
+              <li>
+                <a [routerLink]="['/roster', c.id]">{{ c.name }}</a>
+                <span class="steps">
+                  @for (s of c.steps; track s.kind) {
+                    <span class="chip">{{ stepLabel(s) }}</span>
+                  }
+                </span>
+                <span class="gain">+{{ c.power | compactNumber }}</span>
+              </li>
+            }
+          </ul>
+          @if (changes().length > maxChanges) {
+            <p class="small muted">
+              {{ 'E altri {n}.' | t: { n: changes().length - maxChanges } }}
+            </p>
+          }
+        } @else {
+          <p class="muted small">{{ 'Nessun miglioramento nel periodo.' | t }}</p>
+        }
+      </div>
+      <div>
+        <h3 class="cap">{{ 'Fermi da {n} giorni' | t: { n: stallDays } }}</h3>
+        <p class="small muted">
+          {{ 'Personaggi ancora da sviluppare secondo la classifica, ma invariati.' | t }}
+        </p>
+        @if (stalled().length) {
+          <ul class="changes">
+            @for (s of stalled().slice(0, maxChanges); track s.entry.id) {
+              <li>
+                <a [routerLink]="['/roster', s.entry.id]">{{ s.entry.name }}</a>
+                <span class="small muted">{{ 'invariato dal {d}' | t: { d: day(s.since) } }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="muted small">
+            {{ 'Nessuno: o lo storico è troppo corto, o stai facendo progressi ovunque.' | t }}
+          </p>
+        }
+      </div>
+    </div>
+  }
+</section>

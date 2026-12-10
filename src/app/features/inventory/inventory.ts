@@ -14,6 +14,7 @@ import { InventoryStore } from '../../core/state/inventory.store';
 import { RosterStore } from '../../core/state/roster.store';
 import { CompactNumberPipe } from '../../shared/pipes/compact-number.pipe';
 import { StatTile } from '../../shared/ui/stat-tile';
+import { ItemDetail } from './item-detail/item-detail';
 
 /** Figures at the top: the largest currencies. */
 const TOP_CURRENCIES = 6;
@@ -21,7 +22,7 @@ const TOP_CURRENCIES = 6;
 /** Everything the player owns: currencies, materials, gear, ISO-8, shards, orbs, costumes. */
 @Component({
   selector: 'app-inventory',
-  imports: [TPipe, RouterLink, StatTile, CompactNumberPipe],
+  imports: [TPipe, RouterLink, StatTile, CompactNumberPipe, ItemDetail],
   templateUrl: './inventory.html',
   styleUrl: './inventory.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,6 +37,8 @@ export class Inventory {
   protected readonly sort = signal<InventorySort>('quantity');
   protected readonly filter = signal<InventoryType | 'all'>('all');
   protected readonly labels = INVENTORY_LABELS;
+  /** The item whose details are open. */
+  protected readonly selected = signal<InventoryItem | undefined>(undefined);
 
   protected readonly currencies = computed(() =>
     this.store

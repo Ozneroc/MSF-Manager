@@ -48,3 +48,30 @@ export const MOCK_RAIDS: RaidInfo[] = [
     },
   },
 ];
+
+/** Shape of GET /game/v1/survivalTowers?nodeInfo=part&nodeReqs=full (subset). */
+export const MOCK_TOWERS: RaidInfo[] = [
+  {
+    id: 'ST_Wakanda',
+    name: 'Survival Tower: Wakanda',
+    rooms: {
+      F1: { name: 'Piano 1', ...node(14, [tr('Wakandan')]) },
+      F2: { name: 'Piano 2', ...node(14, [tr('Wakandan')]) },
+      F3: { name: 'Piano 3', ...node(15, [tr('Hero')]) },
+      F4: { name: 'Piano 4', isBoss: true, ...node(16, [tr('Wakandan')]) },
+    },
+  },
+];
+
+/** Shape of GET /game/v1/pickYourPoisons?nodeInfo=part&nodeReqs=full (subset). */
+export const MOCK_PYPS: RaidInfo[] = [
+  {
+    id: 'PYP_Symbiote',
+    name: 'Pick Your Poison: Symbiote',
+    rooms: {
+      R1: { name: 'Stanza 1', ...node(15, [tr('Symbiote')]) },
+      R2: { name: 'Stanza 2', ...node(15, [tr('SpiderVerse', 'Spider-Verse')]) },
+      R3: { name: 'Stanza 3', ...node(16, [tr('Villain')]) },
+    },
+  },
+];

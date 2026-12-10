@@ -1,4 +1,4 @@
-import { InventoryItem, InventoryType, itemId } from '../../models';
+import { InventoryItem, InventoryType, ItemCharacterInfo, itemId } from '../../models';
 import { MOCK_CHARACTERS } from './mock-characters';
 import { MOCK_INVENTORY } from './mock-farming';
 
@@ -57,4 +57,23 @@ export function mockInventoryDetails(): InventoryItem[] {
     line('COSTUME', 'COSTUME_IronMan_Modern', 'Iron Man — Moderno', 1),
     line('COSTUME', 'COSTUME_Storm_Classic', 'Storm — Classico', 1),
   ];
+}
+
+/**
+ * Shape of GET /game/v1/items/{itemId}/characters (subset): demo gear goes to the characters
+ * of its origin, at its tier, in one or two slots.
+ */
+export function mockItemCharacters(itemId: string): ItemCharacterInfo[] {
+  const m = /^GEAR_T(\d+)_([A-Z]+)$/.exec(itemId);
+  if (!m) return [];
+  const tier = m[1];
+  const origin = m[2][0] + m[2].slice(1).toLowerCase();
+  return MOCK_CHARACTERS.filter((c) =>
+    c.traits?.some((t) => typeof t !== 'string' && t.id === origin),
+  ).map((c, i) => {
+    const slots = [false, false, false, false, false, false];
+    slots[i % 6] = true;
+    if (i % 3 === 0) slots[(i + 3) % 6] = true;
+    return { character: { id: c.id, name: c.name }, equips: { [tier]: slots } };
+  });
 }

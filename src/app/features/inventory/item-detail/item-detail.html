@@ -1,0 +1,97 @@
+<dialog #dialog class="sheet" (close)="closed.emit()" [attr.aria-label]="item()?.name ?? ''">
+  @if (item(); as x) {
+    <header class="head">
+      <div>
+        <span class="cap"
+          >{{ labels[x.type] }}
+          @if (x.tier) {
+            · T{{ x.tier }}
+          }
+        </span>
+        <h2>{{ x.name ?? x.id }}</h2>
+        <p class="small muted">
+          {{ 'Ne hai {n}' | t: { n: (x.quantity | compactNumber: 'full') } }}
+        </p>
+      </div>
+      <button type="button" class="close" (click)="dialog.close()" [attr.aria-label]="'Chiudi' | t">
+        ✕
+      </button>
+    </header>
+
+    @if (x.description) {
+      <p class="small">{{ x.description }}</p>
+    }
+
+    @if (forGoals(); as g) {
+      <p class="line">
+        <strong>{{ 'Per i tuoi obiettivi di farming:' | t }}</strong>
+        {{ 'servono {a}, ne mancano {b}' | t: { a: g.needed, b: g.missing } }}
+      </p>
+    }
+
+    @if (x.type === 'GEAR') {
+      @switch (status()) {
+        @case ('loading') {
+          <p class="muted">{{ 'Cerco chi lo usa…' | t }}</p>
+        }
+        @case ('error') {
+          <p class="muted">{{ 'Impossibile sapere chi lo usa.' | t }}</p>
+        }
+        @case ('loaded') {
+          @let u = usage();
+          @if (u.users.length) {
+            <p class="line">
+              <strong>{{
+                'Serve ancora a {n} personaggi del roster: {s} slot.'
+                  | t: { n: u.users.length, s: u.slots }
+              }}</strong>
+              @if (x.quantity >= u.slots) {
+                <span class="tag" data-tone="ok">{{ 'ne hai abbastanza' | t }}</span>
+              } @else {
+                <span class="tag" data-tone="act">{{
+                  'ne mancano {n}' | t: { n: u.slots - x.quantity }
+                }}</span>
+              }
+            </p>
+            <ul class="users">
+              @for (p of u.users; track p.id) {
+                <li>
+                  <a [routerLink]="['/roster', p.id]" (click)="dialog.close()">{{ p.name }}</a>
+                  <span class="small muted">
+                    @if (p.entry?.unlocked) {
+                      G{{ p.entry!.gearTier }} →
+                    } @else {
+                      {{ 'bloccato' | t }} ·
+                    }
+                    @for (tier of p.tiers; track tier; let last = $last) {
+                      T{{ tier }}{{ last ? '' : ', ' }}
+                    }
+                  </span>
+                  <span class="small">{{ slots(p.slots) }}</span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="line">
+              {{ 'Nessun personaggio del roster lo deve ancora equipaggiare.' | t }}
+              @if (x.quantity) {
+                <span class="tag" data-tone="quiet">{{ 'in eccesso' | t }}</span>
+              }
+            </p>
+          }
+          @if (u.past) {
+            <p class="small muted">
+              {{ '{n} personaggi hanno già superato i tier che lo usano.' | t: { n: u.past } }}
+            </p>
+          }
+          <p class="tiny muted">
+            {{
+              'Conta solo dove si equipaggia direttamente, non i pezzi di gear in cui si combina.'
+                | t
+            }}
+          </p>
+        }
+      }
+    }
+  }
+</dialog>

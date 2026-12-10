@@ -1,6 +1,6 @@
 import { ModeTier } from '../data/mode-requirements';
 import { RaidInfo, RosterEntry } from '../models';
-import { ddTiers, mergeModeTiers, raidTiers } from './api-mode-tiers';
+import { ddTiers, mergeModeTiers, raidTiers, towerTiers } from './api-mode-tiers';
 import { checkTier } from './tier-check';
 
 const hero = { id: 'Hero', name: 'Hero' };
@@ -91,5 +91,12 @@ describe('api mode tiers', () => {
     expect(s.toFarm.map((x) => [x.entry.id, x.gaps])).toEqual([
       ['B', [{ kind: 'gearTier', from: 15, to: 17 }]],
     ]);
+  });
+
+  it('reads Survival Tower floors like Dark Dimension nodes, without the DD note', () => {
+    const [floor] = towerTiers([{ ...dd, id: 'ST', name: 'Tower' }]);
+    expect(floor.mode).toBe('Tower');
+    expect(floor.note).toBeUndefined();
+    expect(floor.source).toBe('/game/v1/survivalTowers');
   });
 });

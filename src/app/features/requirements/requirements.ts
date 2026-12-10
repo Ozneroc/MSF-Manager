@@ -1,9 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ModeTier } from '../../core/data/mode-requirements';
+import { MODE_TEAMS } from '../../core/data/mode-teams';
 import { lang, t, translated } from '../../core/i18n/i18n';
 import { TPipe } from '../../core/i18n/t.pipe';
 import { ModeTiersStore } from '../../core/state/mode-tiers.store';
+import { MetaStore } from '../../core/state/meta.store';
+import { ResolvedModeTeams, adviceFor, resolveAdvice } from '../../core/state/mode-teams';
+import { ModeAdvice } from './mode-advice/mode-advice';
 import { RosterStore } from '../../core/state/roster.store';
 import {
   TierSquad,
@@ -19,13 +23,14 @@ import { ProgressBar } from '../../shared/ui/progress-bar';
 
 interface ModeGroup {
   mode: string;
+  advice: ResolvedModeTeams[];
   tiers: (TierStatus & { open: boolean })[];
 }
 
 /** Game modes tier by tier: who is ready and what to farm for the places still missing. */
 @Component({
   selector: 'app-requirements',
-  imports: [TPipe, RouterLink, ProgressBar, CharacterAvatar, Icon],
+  imports: [TPipe, RouterLink, ProgressBar, CharacterAvatar, Icon, ModeAdvice],
   templateUrl: './requirements.html',
   styleUrl: './requirements.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,6 +38,7 @@ interface ModeGroup {
 export class Requirements {
   private readonly roster = inject(RosterStore);
   private readonly modeTiers = inject(ModeTiersStore);
+  private readonly meta = inject(MetaStore);
 
   protected readonly fromApi = this.modeTiers.fromApi;
 
@@ -44,12 +50,22 @@ export class Requirements {
     const roster = this.roster.entries();
     const groups = new Map<string, ModeGroup>();
     for (const tier of this.modeTiers.tiers()) {
-      const group = groups.get(tier.mode) ?? { mode: tier.mode, tiers: [] };
+      const group = groups.get(tier.mode) ?? { mode: tier.mode, advice: [], tiers: [] };
       groups.set(tier.mode, group);
       const s = checkTier(tier, roster);
       // The first tier not yet covered opens; the covered ones and the later ones stay closed.
       const open = !group.tiers.some((x) => x.open || x.ready.length < x.tier.count);
       group.tiers.push({ ...s, open: open && s.ready.length < tier.count });
+    }
+    const known = this.meta.known();
+    for (const g of groups.values()) {
+      const raid = g.tiers.some((x) => x.tier.source === '/game/v1/raids');
+      g.advice = adviceFor(
+        MODE_TEAMS,
+        g.mode,
+        g.tiers.map((x) => x.tier.name),
+        raid,
+      ).map((a) => resolveAdvice(a, known, roster));
     }
     return [...groups.values()];
   });
@@ -57,7 +73,18 @@ export class Requirements {
   constructor() {
     this.roster.load();
     this.modeTiers.load();
+    this.meta.load();
   }
+
+  /** Challenges with no tiers of their own here, e.g. the Horsemen sagas. */
+  protected readonly others = computed(() => {
+    lang();
+    const known = this.meta.known();
+    const roster = this.roster.entries();
+    return MODE_TEAMS.filter((a) => a.scope.kind === 'other').map((a) =>
+      resolveAdvice(a, known, roster),
+    );
+  });
 
   protected readyIn(q: TierSquad): number {
     return q.slots.filter((x) => x && !x.gaps.length).length;

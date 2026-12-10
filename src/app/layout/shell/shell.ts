@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, DOCUMENT, computed, inject } from '
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { FarmingStore } from '../../core/state/farming.store';
+import { HistoryStore } from '../../core/state/history.store';
 import { InventoryStore } from '../../core/state/inventory.store';
 import { PlayerStore } from '../../core/state/player.store';
 import { RosterStore } from '../../core/state/roster.store';
@@ -46,6 +47,8 @@ export class Shell {
   private readonly roster = inject(RosterStore);
   private readonly farming = inject(FarmingStore);
   private readonly inventory = inject(InventoryStore);
+  /** Created with the shell, so a roster snapshot is saved whatever page loads the roster. */
+  private readonly history = inject(HistoryStore);
   private readonly teams = inject(TeamsStore);
   private readonly squads = inject(SquadsStore);
 

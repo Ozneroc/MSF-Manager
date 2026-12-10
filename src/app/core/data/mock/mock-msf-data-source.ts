@@ -7,6 +7,7 @@ import {
   CharacterPotential,
   EventInfo,
   InventoryItem,
+  ItemCharacterInfo,
   ItemQuantity,
   PlayerCard,
   PotentialTarget,
@@ -24,11 +25,11 @@ import { mockEvents } from './mock-events';
 import { MOCK_KITS } from './mock-kits';
 import { MOCK_SQUADS } from './mock-squads';
 import { MOCK_INVENTORY, MOCK_UPGRADE_DATA } from './mock-farming';
-import { mockInventoryDetails } from './mock-inventory';
+import { mockInventoryDetails, mockItemCharacters } from './mock-inventory';
 import { MOCK_PLAYER } from './mock-player';
 import { MOCK_ROSTER } from './mock-roster';
 import { MOCK_LEVEL_CAPS, mockPotential } from './mock-potential';
-import { MOCK_DDS, MOCK_RAIDS } from './mock-raids';
+import { MOCK_DDS, MOCK_PYPS, MOCK_RAIDS, MOCK_TOWERS } from './mock-raids';
 import { MOCK_TEAM_ORDER } from './mock-teams';
 
 /** Simulated network latency so loading states are visible during development. */
@@ -76,6 +77,10 @@ export class MockMsfDataSource extends MsfDataSource {
     return of(mockInventoryDetails()).pipe(delay(LATENCY_MS));
   }
 
+  getItemCharacters(itemId: string): Observable<ItemCharacterInfo[]> {
+    return of(mockItemCharacters(itemId)).pipe(delay(LATENCY_MS));
+  }
+
   getUpgradeData(): Observable<UpgradeData> {
     return of(MOCK_UPGRADE_DATA).pipe(delay(LATENCY_MS));
   }
@@ -98,5 +103,13 @@ export class MockMsfDataSource extends MsfDataSource {
 
   getRaids(): Observable<RaidInfo[]> {
     return of(MOCK_RAIDS).pipe(delay(LATENCY_MS));
+  }
+
+  getSurvivalTowers(): Observable<RaidInfo[]> {
+    return of(MOCK_TOWERS).pipe(delay(LATENCY_MS));
+  }
+
+  getPickYourPoisons(): Observable<RaidInfo[]> {
+    return of(MOCK_PYPS).pipe(delay(LATENCY_MS));
   }
 }

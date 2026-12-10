@@ -74,7 +74,9 @@
                   }}</span>
                 }
               } @else {
-                <span class="name" [title]="x.description ?? x.id">{{ x.name ?? x.id }}</span>
+                <button type="button" class="name open" (click)="selected.set(x)">
+                  {{ x.name ?? x.id }}
+                </button>
                 @if (x.tier) {
                   <span class="tiny muted">T{{ x.tier }}</span>
                 }
@@ -91,3 +93,5 @@
     <p class="muted">{{ 'Nessun oggetto corrisponde alla ricerca.' | t }}</p>
   }
 }
+
+<app-item-detail [item]="selected()" (closed)="selected.set(undefined)" />

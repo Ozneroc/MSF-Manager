@@ -6,6 +6,7 @@ import {
   CharacterPotential,
   EventInfo,
   InventoryItem,
+  ItemCharacterInfo,
   ItemQuantity,
   PlayerCard,
   PotentialTarget,
@@ -60,6 +61,9 @@ export abstract class MsfDataSource {
    */
   abstract getInventoryDetails(): Observable<InventoryItem[]>;
 
+  /** GET /game/v1/items/{itemId}/characters — who equips an item, at which tiers and slots. */
+  abstract getItemCharacters(itemId: string): Observable<ItemCharacterInfo[]>;
+
   /** GET /game/v1/upgradeData */
   abstract getUpgradeData(): Observable<UpgradeData>;
 
@@ -74,6 +78,12 @@ export abstract class MsfDataSource {
 
   /** GET /game/v1/raids?raidInfo=full&raidDiffs=full — raids and the requirements of each difficulty. */
   abstract getRaids(): Observable<RaidInfo[]>;
+
+  /** GET /game/v1/survivalTowers?nodeInfo=part&nodeReqs=full — floors and their requirements. */
+  abstract getSurvivalTowers(): Observable<RaidInfo[]>;
+
+  /** GET /game/v1/pickYourPoisons?nodeInfo=part&nodeReqs=full — rooms and their requirements. */
+  abstract getPickYourPoisons(): Observable<RaidInfo[]>;
 
   /** GET /game/v1/characterInstances/{id} — power at 7★ with max gear/abilities for the level. */
   abstract getPotential(
