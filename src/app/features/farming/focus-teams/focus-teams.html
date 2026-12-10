@@ -7,6 +7,14 @@
           | t
       }}
     </p>
+    @if (liveModes(); as modes) {
+      <p class="muted small">
+        {{
+          'Forza nella meta: la ricerca su guide e post ufficiali, unita alle squadre che i giocatori salvano di più adesso in {modes} (dati del gioco).'
+            | t: { modes }
+        }}
+      </p>
+    }
     @if (tiers().length) {
       <div class="profile small">
         <span>
@@ -39,6 +47,12 @@
           <div>
             <strong>{{ plan.team.name }}</strong>
             <span class="muted small">{{ modes(plan) }}</span>
+            @if (plan.team.origin === 'api') {
+              <span class="tag" data-tone="key">{{ 'dai giocatori' | t }}</span>
+            }
+            @if (popularity(plan); as pop) {
+              <span class="small pop">{{ 'Tra le più usate:' | t }} {{ pop }}</span>
+            }
           </div>
           <span class="tier" [attr.data-tier]="plan.tier">{{ plan.tier }}</span>
         </header>
@@ -68,9 +82,13 @@
           }
         </ul>
         <footer class="plan-foot">
-          <a class="muted small" [href]="plan.team.source" target="_blank" rel="noopener">
-            {{ 'fonte ↗' | t }}
-          </a>
+          @if (plan.team.source.startsWith('http')) {
+            <a class="muted small" [href]="plan.team.source" target="_blank" rel="noopener">
+              {{ 'fonte ↗' | t }}
+            </a>
+          } @else {
+            <span class="muted small">{{ 'squadre salvate dai giocatori' | t }}</span>
+          }
           @if (allInGoals(plan)) {
             <span class="ok small">{{ 'Negli obiettivi ✓' | t }}</span>
           } @else {

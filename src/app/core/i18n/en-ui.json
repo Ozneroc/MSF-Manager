@@ -718,5 +718,14 @@
   "Quantità": "Quantity",
   "Tipo di oggetto": "Item type",
   "{a}/{b} per {s}★": "{a}/{b} for {s}★",
-  "Nessun oggetto corrisponde alla ricerca.": "No item matches the search."
+  "Nessun oggetto corrisponde alla ricerca.": "No item matches the search.",
+  "{name} (dai giocatori)": "{name} (from players)",
+  "{name} e compagni": "{name} and co.",
+  "{iso} (la tua: {mine})": "{iso} (yours: {mine})",
+  "Build più usata: {build}": "Most used build: {build}",
+  "Forza nella meta: la ricerca su guide e post ufficiali, unita alle squadre che i giocatori salvano di più adesso in {modes} (dati del gioco).": "Meta strength: research on guides and official posts, combined with the squads players save most right now in {modes} (game data).",
+  "dai giocatori": "from players",
+  "Tra le più usate:": "Among the most used:",
+  "n. {n} in {mode}": "#{n} in {mode}",
+  "squadre salvate dai giocatori": "squads saved by players"
 }

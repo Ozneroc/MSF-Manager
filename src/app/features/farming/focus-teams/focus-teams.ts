@@ -44,6 +44,22 @@ export class FocusTeams {
   protected readonly playerLevel = this.advisor.playerLevel;
   protected readonly levelCap = this.advisor.levelCap;
 
+  /** Modes whose players' data weighs the teams, e.g. "Raid, Guerra, Arena". */
+  protected readonly liveModes = computed(() =>
+    this.advisor
+      .liveTabs()
+      .map((tab) => MODE_LABELS[tab])
+      .join(', '),
+  );
+
+  /** "squadra n. 1 in Raid · n. 3 in Arena", from the players' saved squads. */
+  protected popularity(plan: TeamPlan): string {
+    return (plan.team.popular ?? [])
+      .slice(0, 2)
+      .map((p) => t('n. {n} in {mode}', { n: p.rank + 1, mode: MODE_LABELS[p.tab] }))
+      .join(' · ');
+  }
+
   /**
    * Gear tiers around the frontier with how hard they are for this player — none past what
    * the player's level allows.

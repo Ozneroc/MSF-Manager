@@ -39,6 +39,9 @@
                 }
               </div>
               <span class="small">{{ action(rec) }}</span>
+              @if (build(rec); as b) {
+                <span class="small build">{{ b }}</span>
+              }
               <span class="muted small">
                 {{ teamsOf(rec) }}
                 @if (rec.estimated) {

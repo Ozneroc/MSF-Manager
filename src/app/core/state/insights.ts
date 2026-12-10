@@ -169,3 +169,33 @@ function median(values: number[]): number {
   const mid = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
+
+/** Below this share a choice is not "what players do". */
+const MIN_BUILD_SHARE = 0.3;
+/** T4 abilities listed at most. */
+const MAX_T4 = 2;
+
+/** How most players build a character (API adoption), and whether this one follows it. */
+export interface CommunityBuild {
+  iso?: { cls: IsoClass; share: number; mine: boolean };
+  /** Abilities players most often take to T4, most common first. */
+  t4: { key: AbilityKey; share: number }[];
+}
+
+export function communityBuild(
+  entry: RosterEntry,
+  kit: CharacterKit | undefined,
+): CommunityBuild | undefined {
+  const isos = (Object.entries(kit?.isoAdoption ?? {}) as [IsoClass, number][]).sort(
+    (a, b) => b[1] - a[1],
+  );
+  const [cls, share] = isos[0] ?? [];
+  const iso =
+    cls && share >= MIN_BUILD_SHARE ? { cls, share, mine: entry.iso.active === cls } : undefined;
+  const t4 = (Object.entries(kit?.t4Adoption ?? {}) as [AbilityKey, number][])
+    .filter(([, s]) => s >= MIN_BUILD_SHARE)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, MAX_T4)
+    .map(([key, s]) => ({ key, share: s }));
+  return iso || t4.length ? { iso, t4 } : undefined;
+}

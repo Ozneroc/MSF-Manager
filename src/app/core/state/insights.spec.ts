@@ -1,5 +1,5 @@
 import { CharacterKit, CharacterPotential, IsoClass, RosterEntry } from '../models';
-import { abilityOrder, isoAdvice, isoLagging, potentialSummary } from './insights';
+import { abilityOrder, communityBuild, isoAdvice, isoLagging, potentialSummary } from './insights';
 import { toRosterEntry } from './roster.mapper';
 
 const entry = (
@@ -87,5 +87,20 @@ describe('insights', () => {
     expect(order.offOrder).toBe(true); // basic is maxed before the passive
     const done = entry('Y', 1);
     expect(abilityOrder(done, kit, max)).toBeUndefined();
+  });
+});
+
+describe('communityBuild', () => {
+  it('names the most used ISO class and T4 abilities', () => {
+    const entry = { iso: { active: 'striker', level: 5 } } as unknown as RosterEntry;
+    const b = communityBuild(entry, {
+      id: 'X',
+      traits: [],
+      texts: {},
+      isoAdoption: { fortifier: 0.7, striker: 0.3 },
+      t4Adoption: { special: 0.8, ultimate: 0.4, basic: 0.1 },
+    });
+    expect(b?.iso).toEqual({ cls: 'fortifier', share: 0.7, mine: false });
+    expect(b?.t4.map((x) => x.key)).toEqual(['special', 'ultimate']);
   });
 });

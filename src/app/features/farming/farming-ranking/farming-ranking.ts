@@ -6,6 +6,11 @@ import {
   actionSummary,
   teamsSummary,
 } from '../../../core/state/advisor';
+import { KitsStore } from '../../../core/state/kits.store';
+import { communityBuild } from '../../../core/state/insights';
+import { ISO_CLASS_LABELS } from '../../../core/state/roster.mapper';
+import { ABILITY_LABELS } from '../../../core/state/game-rules';
+import { t } from '../../../core/i18n/i18n';
 import { AdvisorStore } from '../../../core/state/advisor.store';
 import { offerSummary } from '../../../core/state/event-rewards';
 import { goalCovers, recommendedGoal } from '../../../core/state/goals';
@@ -29,6 +34,36 @@ const PREVIEW = 8;
 export class FarmingRanking {
   protected readonly store = inject(FarmingStore);
   private readonly advisor = inject(AdvisorStore);
+  private readonly kits = inject(KitsStore);
+
+  constructor() {
+    this.kits.load();
+  }
+
+  /**
+   * "Build più usata: ISO Fortifier 68% (la tua: Striker) · T4 Speciale 82%": how most
+   * players build it (API adoption), for upgrade actions.
+   */
+  protected build(rec: Recommendation): string | undefined {
+    if (rec.kind !== 'upgrade') return undefined;
+    const b = communityBuild(rec.entry, this.kits.byId().get(rec.entry.id));
+    if (!b) return undefined;
+    const pct = (s: number) => `${Math.round(s * 100)}%`;
+    const parts: string[] = [];
+    if (b.iso) {
+      const iso = `ISO ${ISO_CLASS_LABELS[b.iso.cls]} ${pct(b.iso.share)}`;
+      const mine = rec.entry.iso.active;
+      parts.push(
+        b.iso.mine || !mine
+          ? iso
+          : t('{iso} (la tua: {mine})', { iso, mine: ISO_CLASS_LABELS[mine] }),
+      );
+    }
+    if (b.t4.length) {
+      parts.push(`T4 ${b.t4.map((x) => `${ABILITY_LABELS[x.key]} ${pct(x.share)}`).join(', ')}`);
+    }
+    return t('Build più usata: {build}', { build: parts.join(' · ') });
+  }
 
   protected readonly kindLabels = RECOMMENDATION_LABELS;
   protected readonly action = actionSummary;

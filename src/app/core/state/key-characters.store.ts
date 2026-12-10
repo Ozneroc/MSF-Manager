@@ -1,6 +1,5 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { KEY_CHARACTERS } from '../data/key-characters';
-import { KNOWN_META } from '../data/known-meta';
 import { AdvisorStore } from './advisor.store';
 import { keyCharacterRows } from './key-characters';
 import { PotentialStore } from './potential.store';
@@ -18,7 +17,7 @@ export class KeyCharactersStore {
   readonly rows = computed(() =>
     keyCharacterRows(
       KEY_CHARACTERS,
-      KNOWN_META,
+      this.advisor.known(),
       this.roster.entries(),
       (e) => this.potentials.get(e, this.playerLevel()),
       this.advisor.byId(),

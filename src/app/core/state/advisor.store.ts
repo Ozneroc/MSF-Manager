@@ -1,7 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { CHARACTER_SOURCES } from '../data/character-sources';
 import { KEY_CHARACTERS } from '../data/key-characters';
-import { KNOWN_META } from '../data/known-meta';
 import { RosterEntry } from '../models';
 import {
   Advice,
@@ -24,6 +23,7 @@ import { memberPower } from './potential-calc';
 import { FarmingStore } from './farming.store';
 import { ShardDropsStore } from './shard-drops.store';
 import { PlayerStore } from './player.store';
+import { MetaStore } from './meta.store';
 import { PotentialStore } from './potential.store';
 import { RosterStore } from './roster.store';
 
@@ -37,6 +37,11 @@ export class AdvisorStore {
   private readonly potentials = inject(PotentialStore);
   private readonly farming = inject(FarmingStore);
   private readonly drops = inject(ShardDropsStore);
+  private readonly meta = inject(MetaStore);
+
+  /** Researched teams weighed by what players use now (see `live-meta.ts`). */
+  readonly known = this.meta.known;
+  readonly liveTabs = this.meta.liveTabs;
 
   readonly playerLevel = this.player.level;
   /** Max gear tier and ability levels at the player's level (undefined if not loaded). */
@@ -87,7 +92,7 @@ export class AdvisorStore {
     this.farming.status() === 'loaded'
       ? advise({
           roster: this.roster.entries(),
-          known: KNOWN_META,
+          known: this.meta.known(),
           keys: KEY_CHARACTERS,
           potentialOf: (e) => this.potentials.get(e, this.playerLevel()),
           potentialAtStarsOf: (e) => this.potentials.get(e, this.playerLevel(), true),
@@ -116,7 +121,7 @@ export class AdvisorStore {
   readonly completions = computed<TeamCompletion[]>(() =>
     this.farming.status() === 'loaded'
       ? completableTeams(
-          KNOWN_META,
+          this.meta.known(),
           this.roster.entries(),
           this.farming.upgrade(),
           this.farming.inventory(),
@@ -146,6 +151,7 @@ export class AdvisorStore {
 
   load(): void {
     this.drops.load();
+    this.meta.load();
     this.farming.load();
     this.player.load();
   }
@@ -157,7 +163,7 @@ export class AdvisorStore {
   ensurePotentials(): void {
     // The level is known once the player card loaded (or failed and the roster stands in).
     if (this.roster.status() !== 'loaded' || this.playerLevel() === undefined) return;
-    const candidates = advisorCandidates(KNOWN_META, KEY_CHARACTERS, this.roster.entries());
+    const candidates = advisorCandidates(this.meta.known(), KEY_CHARACTERS, this.roster.entries());
     this.potentials.ensure(candidates, this.playerLevel());
     this.potentials.ensure(
       candidates.filter((e) => e.yellowStars < MAX_YELLOW_STARS),

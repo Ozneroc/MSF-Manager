@@ -72,6 +72,12 @@
   > div {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .pop {
+    color: var(--cyan-ink);
   }
 
   strong {

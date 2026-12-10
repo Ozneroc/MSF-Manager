@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { KNOWN_META } from '../../../core/data/known-meta';
+import { MetaStore } from '../../../core/state/meta.store';
 import { ModeTiersStore } from '../../../core/state/mode-tiers.store';
 import { lang } from '../../../core/i18n/i18n';
 import { TPipe } from '../../../core/i18n/t.pipe';
@@ -23,6 +23,7 @@ export class CharacterSquads {
   private readonly roster = inject(RosterStore);
   private readonly squads = inject(SquadsStore);
   private readonly modeTiers = inject(ModeTiersStore);
+  private readonly meta = inject(MetaStore);
 
   readonly entry = input.required<RosterEntry>();
 
@@ -33,7 +34,7 @@ export class CharacterSquads {
     return characterSquads({
       entry: this.entry(),
       roster: this.roster.entries(),
-      known: KNOWN_META,
+      known: this.meta.known(),
       saved: this.squads.saved(),
       tiers: this.modeTiers.tiers(),
     });
@@ -64,5 +65,6 @@ export class CharacterSquads {
   constructor() {
     this.squads.loadSaved();
     this.modeTiers.load();
+    this.meta.load();
   }
 }

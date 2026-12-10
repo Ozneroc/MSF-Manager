@@ -124,6 +124,8 @@ export interface TeamContext {
   nearlyCompletes: boolean;
   /** 0–1: owned others count 0.75, done ones 1. */
   readiness: number;
+  /** Found only in what players save (API team analysis), not in the research. */
+  fromPlayers?: boolean;
 }
 
 /** Level, gear tier and ability levels an upgrade action aims for. */
@@ -480,6 +482,7 @@ function teamContexts(
           name: team.name,
           modes: team.modes,
           tier: team.tier ?? 'A',
+          fromPlayers: team.origin === 'api',
           focus: isFocus,
           weight,
           others: others.length,
@@ -638,7 +641,10 @@ function abilityNeeds(
  * "Focus · completa Amazing Avengers, Symbiote Six (resto pronto)" — the best two teams.
  */
 export function teamsSummary(rec: Recommendation, limit = 2): string {
-  const parts = rec.teams.slice(0, limit).map((team) => {
+  const parts = rec.teams.slice(0, limit).map((t0) => {
+    const team = t0.fromPlayers
+      ? { ...t0, name: t('{name} (dai giocatori)', { name: t0.name }) }
+      : t0;
     if (team.completes) return t('completa {name}', { name: team.name });
     if (team.nearlyCompletes) return t('{name} (dopo ne manca ancora 1)', { name: team.name });
     if (team.ownedOthers < team.others) {

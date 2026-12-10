@@ -41,6 +41,15 @@ export interface KnownTeam {
   /** Line-up advice (who goes where); the team's guide in `team-guides.ts` is preferred. */
   lineup?: string;
   source: string;
+  /**
+   * Set by `live-meta.ts`, not here: 0–1 strength mixing the researched tier with how much
+   * players use the team now; replaces the tier's weight in the ranking.
+   */
+  strength?: number;
+  /** Set by `live-meta.ts`: where players use it most, from the API's team analysis. */
+  popular?: { tab: TeamTab; rank: number }[];
+  /** Set by `live-meta.ts`: 'api' = found only in what players use, not in the research. */
+  origin?: 'api';
 }
 
 export const KNOWN_META_AS_OF = '29 novembre 2026';

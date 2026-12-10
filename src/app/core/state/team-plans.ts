@@ -58,7 +58,8 @@ export interface TeamPlan {
 export function teamWeight(team: KnownTeam): number {
   const values = team.modes.map((m) => MODE_VALUE[m]);
   const best = values.length ? Math.max(...values) : MODE_VALUE.blitz;
-  return TIER_WEIGHTS[team.tier ?? 'A'] * (best + EXTRA_MODE * Math.max(0, values.length - 1));
+  const strength = team.strength ?? TIER_WEIGHTS[team.tier ?? 'A'];
+  return strength * (best + EXTRA_MODE * Math.max(0, values.length - 1));
 }
 
 /**
