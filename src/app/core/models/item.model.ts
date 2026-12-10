@@ -72,3 +72,22 @@ export function forEachRewardItem(
   for (const child of reward.oneOf ?? []) forEachRewardItem(child, visit, multiplier * pulls, true);
   forEachRewardItem(reward.chanceOf, visit, multiplier * pulls, true);
 }
+
+/** Inventory filters of `/player/v1/inventory?itemType=`; OTHER = in none of them (currencies). */
+export const INVENTORY_TYPES = [
+  'GEAR',
+  'ISOITEM',
+  'SHARD',
+  'RS',
+  'COSTUME',
+  'CONSUMABLE',
+  'ABILITY_MATERIAL',
+] as const;
+
+export type InventoryType = (typeof INVENTORY_TYPES)[number] | 'OTHER';
+
+/** One inventory line with its item's details and type. */
+export interface InventoryItem extends ItemObject {
+  quantity: number;
+  type: InventoryType;
+}

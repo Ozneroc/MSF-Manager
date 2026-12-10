@@ -6,6 +6,7 @@ import {
   CharacterKit,
   CharacterPotential,
   EventInfo,
+  InventoryItem,
   ItemQuantity,
   PlayerCard,
   PotentialTarget,
@@ -23,6 +24,7 @@ import { mockEvents } from './mock-events';
 import { MOCK_KITS } from './mock-kits';
 import { MOCK_SQUADS } from './mock-squads';
 import { MOCK_INVENTORY, MOCK_UPGRADE_DATA } from './mock-farming';
+import { mockInventoryDetails } from './mock-inventory';
 import { MOCK_PLAYER } from './mock-player';
 import { MOCK_ROSTER } from './mock-roster';
 import { MOCK_LEVEL_CAPS, mockPotential } from './mock-potential';
@@ -68,6 +70,10 @@ export class MockMsfDataSource extends MsfDataSource {
 
   getInventory(): Observable<ItemQuantity[]> {
     return of(MOCK_INVENTORY).pipe(delay(LATENCY_MS));
+  }
+
+  getInventoryDetails(): Observable<InventoryItem[]> {
+    return of(mockInventoryDetails()).pipe(delay(LATENCY_MS));
   }
 
   getUpgradeData(): Observable<UpgradeData> {

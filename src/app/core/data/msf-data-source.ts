@@ -5,6 +5,7 @@ import {
   CharacterKit,
   CharacterPotential,
   EventInfo,
+  InventoryItem,
   ItemQuantity,
   PlayerCard,
   PotentialTarget,
@@ -52,6 +53,12 @@ export abstract class MsfDataSource {
 
   /** GET /player/v1/inventory */
   abstract getInventory(): Observable<ItemQuantity[]>;
+
+  /**
+   * GET /player/v1/inventory with item names and icons, each item typed by the `itemType`
+   * filters (items in none of them, such as currencies, are OTHER).
+   */
+  abstract getInventoryDetails(): Observable<InventoryItem[]>;
 
   /** GET /game/v1/upgradeData */
   abstract getUpgradeData(): Observable<UpgradeData>;

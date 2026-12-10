@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, DOCUMENT, computed, inject } from '
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { FarmingStore } from '../../core/state/farming.store';
+import { InventoryStore } from '../../core/state/inventory.store';
 import { PlayerStore } from '../../core/state/player.store';
 import { RosterStore } from '../../core/state/roster.store';
 import { SquadsStore } from '../../core/state/squads.store';
@@ -44,6 +45,7 @@ export class Shell {
   private readonly document = inject(DOCUMENT);
   private readonly roster = inject(RosterStore);
   private readonly farming = inject(FarmingStore);
+  private readonly inventory = inject(InventoryStore);
   private readonly teams = inject(TeamsStore);
   private readonly squads = inject(SquadsStore);
 
@@ -70,6 +72,7 @@ export class Shell {
     this.player.refresh();
     this.roster.refresh();
     this.farming.refresh();
+    this.inventory.refresh();
     this.teams.refresh();
     this.squads.refresh();
   }

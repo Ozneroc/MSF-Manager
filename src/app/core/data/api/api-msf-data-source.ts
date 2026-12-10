@@ -25,6 +25,9 @@ import {
   CharacterPotential,
   EpisodicInfo,
   EventInfo,
+  INVENTORY_TYPES,
+  InventoryItem,
+  InventoryType,
   IndexedCosts,
   ItemObject,
   ItemQuantity,
@@ -231,6 +234,38 @@ export class ApiMsfDataSource extends MsfDataSource {
   getInventory(): Observable<ItemQuantity[]> {
     return this.cache.playerData('inventory', (since) =>
       this.envelope<ItemQuantity[]>('/player/v1/inventory', withSince({ itemFormat: 'id' }, since)),
+    );
+  }
+
+  getInventoryDetails(): Observable<InventoryItem[]> {
+    const path = '/player/v1/inventory';
+    // Ids per type are small; the names and icons come once, from the unfiltered list.
+    const typed = INVENTORY_TYPES.map((type) =>
+      this.pagedEnvelope<ItemQuantity>(path, { itemFormat: 'id', itemType: type }).pipe(
+        map((res) => ({ type, ids: res.data.map((q) => itemId(q.item)) })),
+      ),
+    );
+    return forkJoin({
+      all: this.pagedEnvelope<ItemQuantity>(path, { itemFormat: 'object', pieceInfo: 'none' }),
+      typed: forkJoin(typed),
+    }).pipe(
+      tap(({ all }) => this.cache.noteMeta(all.meta)),
+      map(({ all, typed }) => {
+        const typeOf = new Map<string, InventoryType>();
+        for (const { type, ids } of typed) for (const id of ids) if (id) typeOf.set(id, type);
+        return all.data.flatMap((q): InventoryItem[] => {
+          const item = typeof q.item === 'string' ? { id: q.item } : q.item;
+          if (!item?.id) return [];
+          return [
+            {
+              ...item,
+              icon: resolveImg(item.icon, all.meta?.baseImgUrl),
+              quantity: q.quantity ?? 0,
+              type: typeOf.get(item.id) ?? 'OTHER',
+            },
+          ];
+        });
+      }),
     );
   }
 

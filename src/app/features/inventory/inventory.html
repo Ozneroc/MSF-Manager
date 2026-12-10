@@ -1,0 +1,93 @@
+<header class="page-header">
+  <div>
+    <h1>{{ 'Inventario' | t }}</h1>
+    <p>
+      {{
+        'Tutte le valute e tutti gli oggetti del tuo account, divisi per tipo come nel gioco.' | t
+      }}
+    </p>
+  </div>
+</header>
+
+@if (status() === 'error') {
+  <p class="state-message">{{ "Impossibile caricare l'inventario." | t }}</p>
+} @else if (status() !== 'loaded') {
+  <p class="state-message">{{ 'Caricamento inventario…' | t }}</p>
+} @else {
+  @if (currencies().length) {
+    <section class="figures" [attr.aria-label]="'Valute principali' | t">
+      @for (c of currencies(); track c.id) {
+        <app-stat-tile [label]="c.name ?? c.id" [value]="c.quantity | compactNumber" />
+      }
+    </section>
+  }
+
+  <section class="filters" [attr.aria-label]="'Filtri' | t">
+    <input
+      type="search"
+      [placeholder]="'Cerca oggetto…' | t"
+      [attr.aria-label]="'Cerca oggetto' | t"
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+    />
+    <select
+      [attr.aria-label]="'Ordinamento' | t"
+      [value]="sort()"
+      (change)="sort.set($any($event.target).value)"
+    >
+      <option value="quantity">{{ 'Quantità' | t }}</option>
+      <option value="name">{{ 'Nome' | t }}</option>
+    </select>
+  </section>
+
+  <nav class="segmented" [attr.aria-label]="'Tipo di oggetto' | t">
+    <button type="button" [attr.aria-pressed]="filter() === 'all'" (click)="pick('all')">
+      {{ 'Tutti' | t }} <span class="count">{{ total() }}</span>
+    </button>
+    @for (type of types(); track type) {
+      <button type="button" [attr.aria-pressed]="filter() === type" (click)="pick(type)">
+        {{ labels[type] }} <span class="count">{{ countOf(type) }}</span>
+      </button>
+    }
+  </nav>
+
+  @for (g of groups(); track g.type) {
+    <section class="group">
+      <h2 class="rule-head">
+        {{ labels[g.type] }} <span class="muted small">{{ g.items.length }}</span>
+      </h2>
+      <ul class="items">
+        @for (x of g.items; track x.id) {
+          @let who = characterOf(x);
+          <li class="item" [class.empty]="!x.quantity">
+            @if (x.icon) {
+              <img class="icon" [src]="x.icon" alt="" loading="lazy" />
+            } @else {
+              <span class="icon blank" aria-hidden="true">{{ (x.name ?? x.id).charAt(0) }}</span>
+            }
+            <span class="what">
+              @if (who) {
+                <a class="name" [routerLink]="['/roster', who.id]">{{ who.name }}</a>
+                @if (nextOf(who); as n) {
+                  <span class="tiny muted">{{
+                    '{a}/{b} per {s}★' | t: { a: n.owned, b: n.needed, s: n.stars }
+                  }}</span>
+                }
+              } @else {
+                <span class="name" [title]="x.description ?? x.id">{{ x.name ?? x.id }}</span>
+                @if (x.tier) {
+                  <span class="tiny muted">T{{ x.tier }}</span>
+                }
+              }
+            </span>
+            <span class="qty" [title]="x.quantity | compactNumber: 'full'">{{
+              x.quantity | compactNumber
+            }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  } @empty {
+    <p class="muted">{{ 'Nessun oggetto corrisponde alla ricerca.' | t }}</p>
+  }
+}

@@ -7,6 +7,7 @@ import {
   CharacterKit,
   CharacterPotential,
   EventInfo,
+  InventoryItem,
   ItemQuantity,
   PlayerCard,
   PotentialTarget,
@@ -66,6 +67,10 @@ export class SessionMsfDataSource extends MsfDataSource {
 
   getInventory(): Observable<ItemQuantity[]> {
     return this.source.getInventory();
+  }
+
+  getInventoryDetails(): Observable<InventoryItem[]> {
+    return this.source.getInventoryDetails();
   }
 
   getUpgradeData(): Observable<UpgradeData> {

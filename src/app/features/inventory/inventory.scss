@@ -1,0 +1,82 @@
+:host {
+  display: block;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+
+  input {
+    flex: 1 1 220px;
+    max-width: 360px;
+  }
+}
+
+.segmented {
+  margin-bottom: 24px;
+}
+
+.group {
+  margin-bottom: 28px;
+}
+
+.small {
+  font-size: 0.93rem;
+}
+
+/* Dense columns of rows: icon, name, quantity. */
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  column-gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+
+  &.empty {
+    color: var(--ink-3);
+  }
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.blank {
+  display: grid;
+  place-items: center;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-weight: 800;
+}
+
+.what {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qty {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}

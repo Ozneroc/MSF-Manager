@@ -704,5 +704,19 @@
   "Nessun personaggio bloccato utile ai team noti o alle modalità.": "No locked character is useful to known teams or modes.",
   "Utili ma per ora non farmabili": "Useful, but not farmable for now",
   "Altri {n} personaggi bloccati non sono in team noti né servono alle modalità.": "{n} other locked characters are in no known team and no mode needs them.",
-  "In una Dark Dimension ogni personaggio gioca un nodo solo: le squadre dei diversi nodi possono ripetere gli stessi personaggi, scegli tu dove usarli.": "In a Dark Dimension each character plays one node only: squads of different nodes may repeat the same characters, you choose where to use them."
+  "In una Dark Dimension ogni personaggio gioca un nodo solo: le squadre dei diversi nodi possono ripetere gli stessi personaggi, scegli tu dove usarli.": "In a Dark Dimension each character plays one node only: squads of different nodes may repeat the same characters, you choose where to use them.",
+  "Inventario": "Inventory",
+  "Valute": "Currencies",
+  "Materiali abilità": "Ability materials",
+  "ISO-8": "ISO-8",
+  "Consumabili e orb": "Consumables and orbs",
+  "Costumi": "Costumes",
+  "Tutte le valute e tutti gli oggetti del tuo account, divisi per tipo come nel gioco.": "All the currencies and items on your account, split by type as in the game.",
+  "Valute principali": "Main currencies",
+  "Cerca oggetto…": "Search item…",
+  "Cerca oggetto": "Search item",
+  "Quantità": "Quantity",
+  "Tipo di oggetto": "Item type",
+  "{a}/{b} per {s}★": "{a}/{b} for {s}★",
+  "Nessun oggetto corrisponde alla ricerca.": "No item matches the search."
 }

@@ -90,6 +90,7 @@ export const routes: Routes = [
         data: {
           tabs: [
             { path: '/farming', label: 'Farming' },
+            { path: '/farming/inventory', label: 'Inventario' },
             { path: '/farming/key', label: 'Personaggi chiave' },
             { path: '/farming/unlock', label: 'Da sbloccare' },
             { path: '/farming/analysis', label: 'Analisi' },
@@ -107,6 +108,11 @@ export const routes: Routes = [
             title: 'Personaggi chiave · MSF Assistant',
             loadComponent: () =>
               import('./features/key-characters/key-characters').then((m) => m.KeyCharacters),
+          },
+          {
+            path: 'inventory',
+            title: 'Inventario · MSF Assistant',
+            loadComponent: () => import('./features/inventory/inventory').then((m) => m.Inventory),
           },
           {
             path: 'unlock',
@@ -133,6 +139,7 @@ export const routes: Routes = [
       },
       // Old addresses (bookmarks, earlier links).
       { path: 'farming/charts', redirectTo: 'charts' },
+      { path: 'inventory', redirectTo: 'farming/inventory' },
       { path: 'teams', redirectTo: 'squads/meta' },
       { path: 'key-characters', redirectTo: 'farming/key' },
       { path: 'analysis', redirectTo: 'farming/analysis' },
