@@ -1,0 +1,63 @@
+<dialog
+  #dialog
+  class="sheet"
+  [attr.aria-label]="'Ricerca globale' | t"
+  (click)="onDialogClick($event)"
+>
+  <div class="field">
+    <app-icon name="search" />
+    <input
+      #input
+      type="text"
+      enterkeyhint="go"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-controls="search-results"
+      [attr.aria-expanded]="flat().length > 0"
+      [attr.aria-activedescendant]="activeId()"
+      [placeholder]="'Personaggi, team, oggetti, eventi, pagine…' | t"
+      [value]="query()"
+      (input)="onInput(input.value)"
+      (keydown)="onKey($event)"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <button type="button" class="close" [attr.aria-label]="'Chiudi' | t" (click)="close()">
+      <app-icon name="close" />
+    </button>
+  </div>
+
+  <ul id="search-results" class="results" role="listbox" [attr.aria-label]="'Risultati' | t">
+    @for (group of groups(); track group.kind) {
+      <li class="cap group" role="presentation">{{ kindLabels[group.kind] }}</li>
+      @for (entry of group.entries; track entry.id) {
+        <li
+          class="option"
+          role="option"
+          [id]="optionId(entry)"
+          [attr.aria-selected]="activeId() === optionId(entry)"
+          (click)="go(entry)"
+          (mousemove)="hover(entry)"
+        >
+          @if (entry.image) {
+            <img [src]="entry.image" alt="" loading="lazy" />
+          } @else {
+            <span class="dot" [attr.data-kind]="entry.kind" aria-hidden="true"></span>
+          }
+          <span class="text">
+            <span class="title">{{ entry.title }}</span>
+            @if (entry.detail) {
+              <span class="detail">{{ entry.detail }}</span>
+            }
+          </span>
+        </li>
+      }
+    } @empty {
+      <li class="empty" role="presentation">
+        {{ 'Nessun risultato per «{q}»' | t: { q: query() } }}
+      </li>
+    }
+  </ul>
+
+  <p class="hint">{{ '↑↓ per scegliere · Invio per aprire · Esc per chiudere' | t }}</p>
+</dialog>

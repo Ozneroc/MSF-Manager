@@ -1,0 +1,148 @@
+:host {
+  display: contents;
+}
+
+.sheet {
+  width: min(620px, calc(100vw - 24px));
+  max-height: min(640px, calc(100dvh - 48px));
+  margin-top: 8vh;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.35);
+  }
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 16px;
+  border-bottom: 2px solid var(--ink);
+  --icon-size: 20px;
+
+  &:focus-within {
+    border-bottom-color: var(--magenta);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.1rem;
+    outline: none;
+  }
+}
+
+.close {
+  width: 36px;
+  padding: 0;
+  --icon-size: 16px;
+}
+
+.results {
+  flex: 1;
+  margin: 0;
+  padding: 6px 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.group {
+  padding: 10px 16px 4px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+
+  &[aria-selected='true'] {
+    border-left-color: var(--magenta);
+    background: var(--paper-2);
+  }
+
+  img,
+  .dot {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 2px;
+    object-fit: cover;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    margin-inline: 11px;
+    background: var(--rule);
+
+    &[data-kind='page'] {
+      background: var(--ink);
+    }
+
+    &[data-kind='team'] {
+      background: var(--cyan);
+    }
+
+    &[data-kind='event'] {
+      background: var(--magenta);
+    }
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail {
+  color: var(--ink-2);
+  font-size: 0.86rem;
+}
+
+.empty {
+  padding: 20px 16px;
+  color: var(--ink-2);
+}
+
+.hint {
+  margin: 0;
+  padding: 8px 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  .sheet {
+    margin-top: 12px;
+  }
+
+  .hint {
+    display: none;
+  }
+}

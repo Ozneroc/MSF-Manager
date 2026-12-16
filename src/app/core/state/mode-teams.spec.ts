@@ -1,6 +1,6 @@
 import { ModeTeams } from '../data/mode-teams';
 import { RosterEntry } from '../models';
-import { adviceFor, ddLevel, resolveAdvice } from './mode-teams';
+import { adviceFor, ddLevel, modeFamily, resolveAdvice, sameChallenge } from './mode-teams';
 
 const advice = (id: string, scope: ModeTeams['scope']): ModeTeams => ({
   id,
@@ -49,5 +49,25 @@ describe('mode teams', () => {
     const r = resolveAdvice({ ...advice('x', { kind: 'other' }), teams: ['Gamma'] }, [], roster);
     expect(r.teams[0].members.length).toBe(3);
     expect(r.teams[0].owned).toBe(2);
+  });
+});
+
+describe('modeFamily', () => {
+  it('splits Dark Dimension, raids and trials', () => {
+    expect(modeFamily('Dark Dimension VIII', ['/game/v1/dds'])).toBe('dd');
+    expect(modeFamily('Dark Dimension')).toBe('dd');
+    expect(modeFamily('Annihilation', ['/game/v1/raids'])).toBe('raid');
+    expect(modeFamily('Trepidation Boss Raid')).toBe('raid');
+    expect(modeFamily('Survival Tower: Wakanda', ['/game/v1/survivalTowers'])).toBe('trials');
+    expect(modeFamily('Breaker: Sabretooth')).toBe('trials');
+  });
+});
+
+describe('sameChallenge', () => {
+  it('matches a Trial whatever the game calls it', () => {
+    expect(sameChallenge('Old Man Logan Trials', 'OLD MAN LOGAN')).toBe(true);
+    expect(sameChallenge('Old Man Logan Trials', 'Old Man Logan Trials')).toBe(true);
+    expect(sameChallenge('Nova Trials', 'Supernova Blitz')).toBe(false);
+    expect(sameChallenge('Nova Trials', 'Shadow King Trials')).toBe(false);
   });
 });

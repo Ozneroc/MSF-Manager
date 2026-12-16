@@ -13,6 +13,7 @@ import { Lang, lang, setLang, translated } from '../../core/i18n/i18n';
 import { Theme, cycleTheme, theme } from '../../core/theme';
 import { Icon, IconName } from '../../shared/ui/icon';
 import { TPipe } from '../../core/i18n/t.pipe';
+import { SearchButton } from '../search/search-button';
 
 interface NavItem {
   path: string;
@@ -33,7 +34,15 @@ const THEME_ICONS: Record<Theme, IconName> = {
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, CompactNumberPipe, TPipe, Icon],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    CompactNumberPipe,
+    TPipe,
+    Icon,
+    SearchButton,
+  ],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,13 +62,11 @@ export class Shell {
   private readonly squads = inject(SquadsStore);
 
   protected readonly nav: NavItem[] = [
-    { path: '/dashboard', label: 'Bacheca' },
-    { path: '/todo', label: 'Da fare' },
+    { path: '/today', label: 'Oggi' },
     { path: '/roster', label: 'Roster' },
-    { path: '/events', label: 'Eventi' },
     { path: '/squads', label: 'Squadre' },
     { path: '/farming', label: 'Sviluppo' },
-    { path: '/charts', label: 'Grafici' },
+    { path: '/modes', label: 'Modalità' },
   ];
 
   protected readonly themeLabel = computed(() => THEME_LABELS[theme()]);

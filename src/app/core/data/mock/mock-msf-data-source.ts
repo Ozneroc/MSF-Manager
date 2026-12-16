@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
-import { Observable, delay, of } from 'rxjs';
+import { Observable, delay, from, of } from 'rxjs';
 import {
   CharacterInfo,
+  EventChallenge,
   CharacterInstance,
   CharacterKit,
   CharacterPotential,
@@ -111,5 +112,10 @@ export class MockMsfDataSource extends MsfDataSource {
 
   getPickYourPoisons(): Observable<RaidInfo[]> {
     return of(MOCK_PYPS).pipe(delay(LATENCY_MS));
+  }
+
+  getEventChallenges(): Observable<EventChallenge[]> {
+    // A separate chunk (loading it is the latency): the demo Trial is not worth the initial bundle.
+    return from(import('./mock-challenges').then((m) => m.mockEventChallenges()));
   }
 }

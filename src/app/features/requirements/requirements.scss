@@ -1,3 +1,30 @@
+.views {
+  margin-bottom: 24px;
+}
+
+/* First level: Dark Dimension, Raid, Trials — underlined tabs, lighter than the section's. */
+.families {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+
+  button {
+    padding: 6px 14px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: none;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink-2);
+
+    &[aria-pressed='true'] {
+      border-color: var(--magenta);
+      color: var(--ink);
+    }
+  }
+}
+
 .group {
   margin-bottom: 32px;
 }

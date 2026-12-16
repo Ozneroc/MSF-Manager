@@ -120,130 +120,149 @@
     <h1>Farming</h1>
     <p>
       {{
-        "Imposta obiettivi per i personaggi. Calcolo quanti shard e materiali mancano nell'inventario."
+        "Su chi investire ora e gli obiettivi salvati, con gli shard e i materiali che mancano nell'inventario."
           | t
       }}
     </p>
   </div>
 </header>
 
-@if (store.status() === 'loaded') {
-  <app-focus-teams />
-}
+<nav class="segmented views" [attr.aria-label]="'Parte della pagina' | t">
+  <button
+    type="button"
+    [attr.aria-pressed]="view.current() === 'consigli'"
+    (click)="view.set('consigli')"
+  >
+    {{ 'Cosa farmare' | t }}
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="view.current() === 'obiettivi'"
+    (click)="view.set('obiettivi')"
+  >
+    {{ 'I tuoi obiettivi' | t }} ({{ store.plans().length }})
+  </button>
+</nav>
 
-<app-farming-ranking />
-
-@if (store.status() === 'loaded') {
-  <app-team-completions />
-}
-
-<section class="form">
-  <h2 class="rule-head">{{ 'Nuovo obiettivo' | t }}</h2>
-  <div class="form-row">
-    <select
-      [attr.aria-label]="'Personaggio' | t"
-      [value]="selectedId()"
-      (change)="select($any($event.target).value)"
-    >
-      <option value="">{{ 'Scegli personaggio…' | t }}</option>
-      @for (c of characters(); track c.id) {
-        <option [value]="c.id">
-          {{ c.name }} {{ c.unlocked ? '· ' + c.yellowStars + '★' : '· ' + ('bloccato' | t) }}
-        </option>
-      }
-    </select>
-
-    @if (selected(); as s) {
-      <label class="field">
-        <span>{{ 'Stelle' | t }}</span>
-        <select [value]="targetYellow()" (change)="targetYellow.set(+$any($event.target).value)">
-          @for (n of yellowOptions(); track n) {
-            <option [value]="n">{{ n }}★</option>
-          }
-        </select>
-      </label>
-
-      @if (s.unlocked) {
-        @for (key of abilityKeys; track key) {
-          <label class="field">
-            <span>{{ abilityLabels[key] }}</span>
-            <select
-              [value]="targetAbilities()[key]"
-              (change)="setAbility(key, +$any($event.target).value)"
-            >
-              @for (n of abilityOptions(key); track n) {
-                <option [value]="n">{{ n }}</option>
-              }
-            </select>
-          </label>
-        }
-      }
-
-      <button type="button" class="primary" (click)="save()">{{ 'Salva obiettivo' | t }}</button>
-    }
-  </div>
-</section>
-
-@switch (store.status()) {
-  @case ('error') {
-    <p class="state-message">
-      {{ "Impossibile caricare l'inventario o i dati dei potenziamenti." | t }}
-    </p>
+@if (view.current() === 'consigli') {
+  @if (store.status() === 'loaded') {
+    <app-focus-teams />
   }
-  @case ('loaded') {
-    @if (store.plans().length) {
-      <section class="totals">
-        <h2 class="rule-head">{{ 'Mancano in totale' | t }}</h2>
-        @if (missingTotals().length) {
-          <table>
-            <thead>
-              <tr>
-                <th>{{ 'Materiale' | t }}</th>
-                <th>{{ 'Servono' | t }}</th>
-                <th>{{ 'Hai' | t }}</th>
-                <th>{{ 'Mancano' | t }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (line of missingTotals(); track line.itemId) {
-                <tr>
-                  <td class="item">
-                    @if (line.icon) {
-                      <img [src]="line.icon" alt="" />
-                    }
-                    {{ line.name }}
-                  </td>
-                  <td>{{ line.needed | compactNumber: 'full' }}</td>
-                  <td>{{ line.owned | compactNumber: 'full' }}</td>
-                  <td class="missing">{{ line.missing | compactNumber: 'full' }}</td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        } @else {
-          <p class="ok">
-            {{ 'Hai tutti i materiali per gli obiettivi salvati (shard esclusi). ✓' | t }}
-          </p>
-        }
-      </section>
 
-      @for (group of groups(); track group.id) {
-        @if (group.plans.length) {
-          <h2 class="section-title">{{ group.label | t }} ({{ group.plans.length }})</h2>
-          <section class="goals">
-            @for (plan of group.plans; track plan.goal.characterId) {
-              <ng-container *ngTemplateOutlet="goalCard; context: { $implicit: plan }" />
-            }
-          </section>
+  <app-farming-ranking />
+
+  @if (store.status() === 'loaded') {
+    <app-team-completions />
+  }
+} @else {
+  <section class="form">
+    <h2 class="rule-head">{{ 'Nuovo obiettivo' | t }}</h2>
+    <div class="form-row">
+      <select
+        [attr.aria-label]="'Personaggio' | t"
+        [value]="selectedId()"
+        (change)="select($any($event.target).value)"
+      >
+        <option value="">{{ 'Scegli personaggio…' | t }}</option>
+        @for (c of characters(); track c.id) {
+          <option [value]="c.id">
+            {{ c.name }} {{ c.unlocked ? '· ' + c.yellowStars + '★' : '· ' + ('bloccato' | t) }}
+          </option>
         }
+      </select>
+
+      @if (selected(); as s) {
+        <label class="field">
+          <span>{{ 'Stelle' | t }}</span>
+          <select [value]="targetYellow()" (change)="targetYellow.set(+$any($event.target).value)">
+            @for (n of yellowOptions(); track n) {
+              <option [value]="n">{{ n }}★</option>
+            }
+          </select>
+        </label>
+
+        @if (s.unlocked) {
+          @for (key of abilityKeys; track key) {
+            <label class="field">
+              <span>{{ abilityLabels[key] }}</span>
+              <select
+                [value]="targetAbilities()[key]"
+                (change)="setAbility(key, +$any($event.target).value)"
+              >
+                @for (n of abilityOptions(key); track n) {
+                  <option [value]="n">{{ n }}</option>
+                }
+              </select>
+            </label>
+          }
+        }
+
+        <button type="button" class="primary" (click)="save()">{{ 'Salva obiettivo' | t }}</button>
       }
-    } @else {
+    </div>
+  </section>
+
+  @switch (store.status()) {
+    @case ('error') {
       <p class="state-message">
-        {{ 'Non hai ancora obiettivi. Scegli un personaggio qui sopra.' | t }}
+        {{ "Impossibile caricare l'inventario o i dati dei potenziamenti." | t }}
       </p>
     }
-  }
-  @default {
-    <p class="state-message">{{ 'Caricamento inventario…' | t }}</p>
+    @case ('loaded') {
+      @if (store.plans().length) {
+        <section class="totals">
+          <h2 class="rule-head">{{ 'Mancano in totale' | t }}</h2>
+          @if (missingTotals().length) {
+            <table>
+              <thead>
+                <tr>
+                  <th>{{ 'Materiale' | t }}</th>
+                  <th>{{ 'Servono' | t }}</th>
+                  <th>{{ 'Hai' | t }}</th>
+                  <th>{{ 'Mancano' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (line of missingTotals(); track line.itemId) {
+                  <tr>
+                    <td class="item">
+                      @if (line.icon) {
+                        <img [src]="line.icon" alt="" />
+                      }
+                      {{ line.name }}
+                    </td>
+                    <td>{{ line.needed | compactNumber: 'full' }}</td>
+                    <td>{{ line.owned | compactNumber: 'full' }}</td>
+                    <td class="missing">{{ line.missing | compactNumber: 'full' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          } @else {
+            <p class="ok">
+              {{ 'Hai tutti i materiali per gli obiettivi salvati (shard esclusi). ✓' | t }}
+            </p>
+          }
+        </section>
+
+        @for (group of groups(); track group.id) {
+          @if (group.plans.length) {
+            <h2 class="section-title">{{ group.label | t }} ({{ group.plans.length }})</h2>
+            <section class="goals">
+              @for (plan of group.plans; track plan.goal.characterId) {
+                <ng-container *ngTemplateOutlet="goalCard; context: { $implicit: plan }" />
+              }
+            </section>
+          }
+        }
+      } @else {
+        <p class="state-message">
+          {{ 'Non hai ancora obiettivi. Scegli un personaggio qui sopra.' | t }}
+        </p>
+      }
+    }
+    @default {
+      <p class="state-message">{{ 'Caricamento inventario…' | t }}</p>
+    }
   }
 }

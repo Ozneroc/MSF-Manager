@@ -146,7 +146,7 @@ export class AuthService {
   }
 
   /** Redirects the browser to the Scopely login/consent page. */
-  async login(returnUrl = '/dashboard'): Promise<void> {
+  async login(returnUrl = '/today'): Promise<void> {
     const pending: PendingLogin = {
       verifier: randomString(64),
       state: randomString(32),

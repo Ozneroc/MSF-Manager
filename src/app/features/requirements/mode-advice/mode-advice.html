@@ -11,10 +11,21 @@
         }
       </p>
 
+      @if (r.advice.missions?.length) {
+        <ul class="missions small">
+          @for (m of r.advice.missions; track m) {
+            <li>{{ m | t }}</li>
+          }
+        </ul>
+      }
+
       @for (team of r.teams; track team.name) {
         <div class="team">
           <span class="team-name">
             <strong>{{ team.name }}</strong>
+            @if (team.required) {
+              <span class="tag" data-tone="act">{{ 'Richiesto' | t }}</span>
+            }
             @if (team.members.length) {
               <span class="small muted">{{
                 '{a} su {b} nel roster' | t: { a: team.owned, b: team.members.length }

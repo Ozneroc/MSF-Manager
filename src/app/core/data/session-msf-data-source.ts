@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
 import {
   CharacterInfo,
+  EventChallenge,
   CharacterInstance,
   CharacterKit,
   CharacterPotential,
@@ -108,5 +109,9 @@ export class SessionMsfDataSource extends MsfDataSource {
 
   getPickYourPoisons(): Observable<RaidInfo[]> {
     return this.source.getPickYourPoisons();
+  }
+
+  getEventChallenges(): Observable<EventChallenge[]> {
+    return this.source.getEventChallenges();
   }
 }

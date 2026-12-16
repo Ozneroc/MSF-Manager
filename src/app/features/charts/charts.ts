@@ -16,6 +16,7 @@ import { RosterStore } from '../../core/state/roster.store';
 import { formatNumber } from '../../shared/pipes/compact-number.pipe';
 import { BarChart } from '../../shared/ui/bar-chart';
 import { ScatterChart } from '../../shared/ui/scatter-chart';
+import { viewParam } from '../../shared/view-param';
 
 const TOP = 15;
 const MAX_RED_STARS = 7;
@@ -32,6 +33,14 @@ const characters = (n: number) => tPlural(n, '{n} personaggio', '{n} personaggi'
 })
 export class Charts {
   private readonly roster = inject(RosterStore);
+
+  /** One part at a time: progress over time, power, distribution of gear and stars. */
+  protected readonly view = viewParam(['andamento', 'potenza', 'distribuzione'] as const);
+  protected readonly views = [
+    { id: 'andamento' as const, label: 'Andamento' },
+    { id: 'potenza' as const, label: 'Potenza' },
+    { id: 'distribuzione' as const, label: 'Distribuzione' },
+  ];
 
   protected readonly top = TOP;
   protected readonly status = this.roster.status;

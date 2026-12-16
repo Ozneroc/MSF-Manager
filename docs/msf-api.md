@@ -49,6 +49,7 @@ Nulla di tutto ciò è stato ancora verificato sull'API reale (nessun accesso al
 | `/player/v1/events` | `objRewards=full, itemFormat=id, pieceInfo=none` | eventi del giocatore con ricompense delle soglie e progresso |
 | `/game/v1/events` | `itemFormat=id, pieceInfo=none`, pagine da 25 | tutti gli eventi del gioco (anche quelli per cui il giocatore non è idoneo) |
 | `/game/v1/episodics/campaign` + `/{type}/{id}` | `nodeRewards=full, nodeInfo=part, itemFormat=id`; con 472 per capitoli `/{id}/{n}` | dove droppano gli shard (nodi delle campagne e delle campagne evento da `EventInfo.episodic.ids`) |
+| `/game/v1/episodics/{type}/{id}` (da `EventInfo.episodic` di `/game/v1/events`) | `nodeReqs=full, nodeInfo=part, itemFormat=id, pieceInfo=none`; stesso fallback 472 | requisiti dei nodi degli eventi a missioni (Trials: capitolo = difficoltà? da verificare sull'API reale) → `getEventChallenges` → `episodicTiers` |
 | `/game/v1/orbRewards/{itemId}` + `/game/v1/items/{itemId}` | `itemFormat=id` | contenuto degli orb (orb riconosciuto da «orb» nell'id; NOT_FOUND = non è un orb) e nome |
 | `/player/v1/squads` | `since` | squadre salvate del giocatore per scheda (solo lettura — non si possono salvare squadre tramite API) |
 | `/game/v1/analysis/teamOrder/{tab}` | — | disposizioni di squadra più comuni tra i giocatori (in beta a volte vuoto / 5xx — fallback `known-meta.ts`) |

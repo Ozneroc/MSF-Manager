@@ -1,6 +1,6 @@
 import { RaidInfo, Requirements, TraitObject } from '../../models';
 
-const tr = (id: string, name = id): TraitObject => ({ id, name });
+export const tr = (id: string, name = id): TraitObject => ({ id, name });
 
 const node = (gearTier: number, traits: TraitObject[], extra: Partial<Requirements> = {}) => ({
   requirements: {

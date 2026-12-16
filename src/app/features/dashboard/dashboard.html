@@ -1,46 +1,35 @@
 <header class="page-header">
   <div>
-    <h1>{{ 'Bacheca' | t }}</h1>
+    <h1>{{ 'Oggi' | t }}</h1>
     <p>
       <span class="date">{{ dateline() }}</span> ·
-      {{ "Riepilogo dell'account e degli eventi in corso." | t }}
+      {{ 'Prima le cose da fare adesso, poi le novità e il tuo account.' | t }}
     </p>
   </div>
 </header>
 
-@if (player.card(); as card) {
-  <section class="figures" [attr.aria-label]="'Account' | t">
-    <app-stat-tile
-      label="TCP"
-      [value]="card.tcp | compactNumber"
-      [hint]="'Total collection power' | t"
-    />
-    <app-stat-tile label="STP" [value]="card.stp | compactNumber" [hint]="'Team più forte' | t" />
-    <app-stat-tile
-      [label]="'Personaggi' | t"
-      [value]="roster.summary().unlocked + ' / ' + roster.summary().total"
-      [hint]="'{n} al massimo delle stelle' | t: { n: card.charactersAtMaxStarRank ?? '–' }"
-    />
-    <app-stat-tile
-      [label]="'Gear medio' | t"
-      [value]="'G' + (roster.summary().averageGear | number: '1.1-1' : lang())"
-      [hint]="'{n} con diamanti' | t: { n: roster.summary().withDiamonds }"
-    />
-    <app-stat-tile
-      label="Arena"
-      [value]="'#' + (card.latestArena ?? '–')"
-      [hint]="('Migliore:' | t) + ' #' + (card.bestArena ?? '–')"
-    />
-    <app-stat-tile
-      label="Blitz"
-      [value]="'#' + (card.latestBlitz ?? '–')"
-      [hint]="'{n} vittorie' | t: { n: card.blitzWins | compactNumber: 'full' }"
-    />
+@if (urgent().length) {
+  <section class="urgent" [attr.aria-label]="'Subito' | t">
+    <h2 class="rule-head">
+      {{ 'Subito' | t }}
+      <a routerLink="/today/todo" class="head-link">{{ 'Tutto da fare →' | t }}</a>
+    </h2>
+    <ul class="urgent-list">
+      @for (x of urgent(); track x.event.id + x.kind) {
+        <li>
+          <a routerLink="/today/events" [queryParams]="{ tipo: groupOf(x.event.type) }">
+            @if (x.kind === 'claim') {
+              <span class="tag" data-tone="act">{{ 'Riscuoti' | t }}</span>
+            } @else {
+              <span class="tag" data-tone="time">{{ 'In scadenza' | t }}</span>
+            }
+            <strong>{{ x.event.name }}</strong>
+            <span class="small muted">{{ x.text }}</span>
+          </a>
+        </li>
+      }
+    </ul>
   </section>
-} @else if (player.status() === 'error') {
-  <p class="state-message">{{ 'Impossibile caricare il profilo.' | t }}</p>
-} @else {
-  <p class="state-message">{{ 'Caricamento…' | t }}</p>
 }
 
 <div class="lead">
@@ -93,76 +82,15 @@
     }
   </section>
 
-  <aside class="side">
-    <app-news-card />
-    <app-data-status />
-  </aside>
-</div>
-
-@if (focusPlans().length) {
-  <h2 class="rule-head">
-    {{ 'Focus — su cosa investire ora' | t }}
-    <a routerLink="/farming" class="head-link">Farming →</a>
-  </h2>
-  <div class="focus">
-    @for (plan of focusPlans(); track plan.team.name) {
-      <article class="team">
-        <header class="team-head">
-          <span class="tier">{{ plan.tier }}</span>
-          <strong>{{ plan.team.name }}</strong>
-          <span class="pct">{{ (plan.closeness * 100).toFixed(0) }}%</span>
-        </header>
-        <app-color-bar [patches]="patches(plan)" />
-        <ol class="team-members">
-          @for (m of plan.members; track m.member.id) {
-            <li [class.missing]="!m.member.entry?.unlocked">{{ m.member.name }}</li>
-          }
-        </ol>
-      </article>
-    }
-  </div>
-}
-
-<div class="columns">
-  <section>
-    <h2 class="rule-head">
-      {{ 'Personaggi più forti' | t }}
-      <a routerLink="/roster" class="head-link">{{ 'Tutto il roster →' | t }}</a>
-    </h2>
-    <ol class="top-list">
-      @for (entry of roster.topByPower(); track entry.id) {
-        <li>
-          <a [routerLink]="['/roster', entry.id]" class="top-item">
-            <app-character-avatar
-              [name]="entry.name"
-              [portrait]="entry.portrait"
-              [traits]="entry.traits"
-              style="--avatar-size: 32px"
-            />
-            <span class="name">{{ entry.name }}</span>
-            <app-star-rating
-              [yellow]="entry.yellowStars"
-              [red]="entry.redStars"
-              [diamonds]="entry.diamonds"
-              style="--star-size: 9px"
-            />
-            <app-gear-badge [tier]="entry.gearTier" />
-            <span class="power">{{ entry.power | compactNumber }}</span>
-          </a>
-        </li>
-      } @empty {
-        <li class="muted empty">{{ 'Nessun dato.' | t }}</li>
-      }
-    </ol>
-  </section>
-
-  <section>
+  <section class="side">
     <h2 class="rule-head">
       {{ 'Eventi attivi' | t }}
-      <a routerLink="/events" class="head-link">{{ 'Tutti →' | t }}</a>
+      <a routerLink="/today/events" class="head-link">{{
+        'Tutti ({n}) →' | t: { n: player.activeEvents().length }
+      }}</a>
     </h2>
     <ul class="event-list">
-      @for (event of player.activeEvents(); track event.id) {
+      @for (event of activeEvents(); track event.id) {
         <li>
           <div class="event-row">
             <span class="chip">{{ typeLabels[event.type] ?? event.type }}</span>
@@ -182,4 +110,50 @@
       }
     </ul>
   </section>
+</div>
+
+<div class="lower">
+  <app-news-card />
+  <div>
+    <h2 class="rule-head">{{ 'Account' | t }}</h2>
+    @if (player.card(); as card) {
+      <section class="figures account" [attr.aria-label]="'Account' | t">
+        <app-stat-tile
+          label="TCP"
+          [value]="card.tcp | compactNumber"
+          [hint]="'Total collection power' | t"
+        />
+        <app-stat-tile
+          label="STP"
+          [value]="card.stp | compactNumber"
+          [hint]="'Team più forte' | t"
+        />
+        <app-stat-tile
+          [label]="'Personaggi' | t"
+          [value]="roster.summary().unlocked + ' / ' + roster.summary().total"
+          [hint]="'{n} al massimo delle stelle' | t: { n: card.charactersAtMaxStarRank ?? '–' }"
+        />
+        <app-stat-tile
+          [label]="'Gear medio' | t"
+          [value]="'G' + (roster.summary().averageGear | number: '1.1-1' : lang())"
+          [hint]="'{n} con diamanti' | t: { n: roster.summary().withDiamonds }"
+        />
+        <app-stat-tile
+          label="Arena"
+          [value]="'#' + (card.latestArena ?? '–')"
+          [hint]="('Migliore:' | t) + ' #' + (card.bestArena ?? '–')"
+        />
+        <app-stat-tile
+          label="Blitz"
+          [value]="'#' + (card.latestBlitz ?? '–')"
+          [hint]="'{n} vittorie' | t: { n: card.blitzWins | compactNumber: 'full' }"
+        />
+      </section>
+    } @else if (player.status() === 'error') {
+      <p class="state-message">{{ 'Impossibile caricare il profilo.' | t }}</p>
+    } @else {
+      <p class="state-message">{{ 'Caricamento…' | t }}</p>
+    }
+    <app-data-status />
+  </div>
 </div>

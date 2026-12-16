@@ -175,6 +175,13 @@
   }
 }
 
+@media (max-width: 420px) {
+  /* The footer and the sign-in button already say it is the demo. */
+  .session > .tag {
+    display: none;
+  }
+}
+
 @media (max-width: 380px) {
   .sections a {
     font-stretch: 88%;

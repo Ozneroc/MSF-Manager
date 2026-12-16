@@ -3,12 +3,12 @@ import { Observable, catchError, forkJoin, of } from 'rxjs';
 import { MODE_TIERS } from '../data/mode-requirements';
 import { MsfDataSource } from '../data/msf-data-source';
 import { lang } from '../i18n/i18n';
-import { LoadStatus, RaidInfo } from '../models';
+import { EventChallenge, LoadStatus, RaidInfo } from '../models';
 import { mergeModeTiers } from './api-mode-tiers';
 
 /**
- * Mode tiers for the Requirements page: Dark Dimensions and raids from the game data, the
- * researched tiers (`MODE_TIERS`) for the rest and whenever the API gives nothing.
+ * Mode tiers for the Modes page: Dark Dimensions, raids, towers, Pick Your Poison and the
+ * missions of running events (Trials) from the game data, the researched tiers (`MODE_TIERS`) for the rest and whenever the API gives nothing.
  */
 @Injectable({ providedIn: 'root' })
 export class ModeTiersStore {
@@ -17,6 +17,7 @@ export class ModeTiersStore {
   private readonly _raids = signal<RaidInfo[]>([]);
   private readonly _towers = signal<RaidInfo[]>([]);
   private readonly _pyps = signal<RaidInfo[]>([]);
+  private readonly _challenges = signal<EventChallenge[]>([]);
   private readonly _status = signal<LoadStatus>('idle');
 
   readonly status = this._status.asReadonly();
@@ -25,7 +26,14 @@ export class ModeTiersStore {
 
   readonly tiers = computed(() => {
     lang();
-    return mergeModeTiers(MODE_TIERS, this._dds(), this._raids(), this._towers(), this._pyps());
+    return mergeModeTiers(
+      MODE_TIERS,
+      this._dds(),
+      this._raids(),
+      this._towers(),
+      this._pyps(),
+      this._challenges(),
+    );
   });
 
   /** Loads once; a failed call leaves the researched tiers in place. */
@@ -38,7 +46,9 @@ export class ModeTiersStore {
       safe(this.data.getRaids()),
       safe(this.data.getSurvivalTowers()),
       safe(this.data.getPickYourPoisons()),
-    ]).subscribe(([dds, raids, towers, pyps]) => {
+      safe(this.data.getEventChallenges()),
+    ]).subscribe(([dds, raids, towers, pyps, challenges]) => {
+      this._challenges.set(challenges);
       this._dds.set(dds);
       this._raids.set(raids);
       this._towers.set(towers);

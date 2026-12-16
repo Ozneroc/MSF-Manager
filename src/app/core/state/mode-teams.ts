@@ -7,6 +7,8 @@ export interface AdviceTeam {
   name: string;
   members: TeamMember[];
   owned: number;
+  /** The challenge demands this team (`ModeTeams.required`). */
+  required?: boolean;
 }
 
 export interface ResolvedModeTeams {
@@ -17,6 +19,28 @@ export interface ResolvedModeTeams {
 }
 
 const ROMAN: Record<string, number> = { V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
+
+/** How the Modes page groups modes: Dark Dimension, raids, and the trials (everything else). */
+export type ModeFamily = 'dd' | 'raid' | 'trials';
+export const MODE_FAMILIES: readonly ModeFamily[] = ['dd', 'raid', 'trials'];
+
+/** "Old Man Logan Trials" and "OLD MAN LOGAN": the same challenge, "Trials" aside. */
+export function sameChallenge(title: string, mode: string): boolean {
+  const key = (s: string) => nameKey(s.replace(/\btrials?\b/gi, ''));
+  const a = key(title);
+  const b = key(mode);
+  return !!a && !!b && (a === b || b.startsWith(a));
+}
+
+/**
+ * The family of a mode from its name and its tiers' sources: Survival Towers, Pick Your
+ * Poison, Breaker and the sagas are trials.
+ */
+export function modeFamily(mode: string, sources: readonly string[] = []): ModeFamily {
+  if (sources.includes('/game/v1/dds') || /dark dimension/i.test(mode)) return 'dd';
+  if (sources.includes('/game/v1/raids') || /\braid\b/i.test(mode)) return 'raid';
+  return 'trials';
+}
 
 /** The Dark Dimension level a tier or mode name means: "DD8", "Dark Dimension VIII". */
 export function ddLevel(text: string): number | undefined {
@@ -47,7 +71,7 @@ export function adviceFor(
       case 'breaker':
         return /breaker/i.test(mode);
       case 'other':
-        return false;
+        return sameChallenge(a.title, mode);
     }
   });
 }
@@ -62,14 +86,24 @@ export function resolveAdvice(
   roster: RosterEntry[],
 ): ResolvedModeTeams {
   const byKnown = new Map(known.map((t) => [nameKey(t.name), t]));
-  const asTeams = advice.teams.map(
+  const required = new Set((advice.required ?? []).map(nameKey));
+  const names = [
+    ...(advice.required ?? []),
+    ...advice.teams.filter((n) => !required.has(nameKey(n))),
+  ];
+  const asTeams = names.map(
     (name): KnownTeam =>
       byKnown.get(nameKey(name)) ?? { name, modes: [], traits: [name], source: advice.source },
   );
   const resolved = new Map(resolveKnownTeams(asTeams, roster).map((r) => [r.team.name, r]));
-  const teams = asTeams.map((team) => {
+  const teams = asTeams.map((team, i) => {
     const members = resolved.get(team.name)?.members ?? [];
-    return { name: team.name, members, owned: members.filter((m) => m.owned).length };
+    return {
+      name: team.name,
+      members,
+      owned: members.filter((m) => m.owned).length,
+      ...(required.has(nameKey(names[i])) ? { required: true } : {}),
+    };
   });
   const byName = rosterByName(roster);
   const characters = (advice.characters ?? []).map((name) => ({

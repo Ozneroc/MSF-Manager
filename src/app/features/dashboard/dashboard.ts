@@ -5,22 +5,26 @@ import { AdvisorStore } from '../../core/state/advisor.store';
 import { FarmingStore } from '../../core/state/farming.store';
 import { PlayerStore } from '../../core/state/player.store';
 import { TODAY_LABELS, TodayKind, todayItems } from '../../core/state/today';
-import { TeamPlan } from '../../core/state/team-plans';
-import { ColorBar, ColorPatch } from '../../shared/ui/color-bar';
 import { Icon } from '../../shared/ui/icon';
 import { RosterStore } from '../../core/state/roster.store';
-import { EVENT_TYPE_LABELS, eventProgress, formatTimeLeft } from '../../core/state/event.utils';
+import {
+  EVENT_TYPE_LABELS,
+  eventGroup,
+  eventProgress,
+  formatTimeLeft,
+} from '../../core/state/event.utils';
+import { eventTodos } from '../../core/state/todo';
 import { CompactNumberPipe } from '../../shared/pipes/compact-number.pipe';
-import { CharacterAvatar } from '../../shared/ui/character-avatar';
-import { GearBadge } from '../../shared/ui/gear-badge';
 import { ProgressBar } from '../../shared/ui/progress-bar';
-import { StarRating } from '../../shared/ui/star-rating';
 import { StatTile } from '../../shared/ui/stat-tile';
 
 import { DataStatus } from './data-status/data-status';
 import { NewsCard } from './news-card/news-card';
 import { lang, locale } from '../../core/i18n/i18n';
 import { TPipe } from '../../core/i18n/t.pipe';
+
+const URGENT_MAX = 4;
+const EVENTS_MAX = 5;
 
 @Component({
   selector: 'app-dashboard',
@@ -32,11 +36,7 @@ import { TPipe } from '../../core/i18n/t.pipe';
     DecimalPipe,
     CompactNumberPipe,
     StatTile,
-    CharacterAvatar,
-    StarRating,
-    GearBadge,
     ProgressBar,
-    ColorBar,
     Icon,
   ],
   templateUrl: './dashboard.html',
@@ -67,7 +67,6 @@ export class Dashboard {
     stars: 'quiet',
     unlock: 'quiet',
   };
-  protected readonly focusPlans = this.advisor.focusPlans;
   protected readonly lang = lang;
   protected readonly today = computed(() =>
     todayItems(this.farming.plans(), this.farming.promotions(), this.advisor.recommendations()),
@@ -81,18 +80,23 @@ export class Dashboard {
   );
   protected readonly frontier = computed(() => this.advisor.progression().frontier);
 
+  /** Rewards to claim and events about to end: the first thing to do. */
+  protected readonly urgent = computed(() => {
+    lang();
+    const own = this.player.ownEventIds();
+    return eventTodos(this.player.activeEvents(), (id) => own.has(id))
+      .filter((x) => x.kind === 'claim' || x.kind === 'risk')
+      .slice(0, URGENT_MAX);
+  });
+  /** The events ending first; the Events page has the rest. */
+  protected readonly activeEvents = computed(() =>
+    [...this.player.activeEvents()].sort((a, b) => a.endTime - b.endTime).slice(0, EVENTS_MAX),
+  );
+  protected readonly groupOf = eventGroup;
+
   protected readonly typeLabels = EVENT_TYPE_LABELS;
   protected readonly progressOf = eventProgress;
   protected readonly timeLeft = formatTimeLeft;
-
-  protected patches(plan: TeamPlan): ColorPatch[] {
-    return plan.members.map((m) => ({
-      share: m.share,
-      done: m.done,
-      missing: !m.member.entry?.unlocked,
-      label: `${m.member.name}: ${(m.share * 100).toFixed(0)}%`,
-    }));
-  }
 
   constructor() {
     this.player.load();

@@ -29,6 +29,7 @@ import { FarmingRanking } from './farming-ranking/farming-ranking';
 import { FocusTeams } from './focus-teams/focus-teams';
 import { TeamCompletions } from './team-completions/team-completions';
 import { TPipe } from '../../core/i18n/t.pipe';
+import { viewParam } from '../../shared/view-param';
 
 const range = (from: number, to: number) =>
   Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);
@@ -56,6 +57,9 @@ export class Farming {
   private readonly player = inject(PlayerStore);
   private readonly potentials = inject(PotentialStore);
   private readonly advisor = inject(AdvisorStore);
+
+  /** Advice (focus, ranking, teams to complete) or the saved goals with their form. */
+  protected readonly view = viewParam(['consigli', 'obiettivi'] as const);
 
   protected readonly statusLabels = DEV_STATUS_LABELS;
   private readonly playerLevel = this.player.level;

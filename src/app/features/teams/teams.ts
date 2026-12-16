@@ -8,7 +8,8 @@ import {
   signal,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EventInfo, Requirements, RosterEntry, TeamTab } from '../../core/models';
 import { goalFor } from '../../core/state/farming-calc';
 import { AdvisorStore } from '../../core/state/advisor.store';
@@ -184,6 +185,13 @@ export class Teams {
     this.roster.load();
     this.player.load();
     this.teams.load(this.tab());
+    // "?tab=raids" (from the global search) opens that mode.
+    inject(ActivatedRoute)
+      .queryParamMap.pipe(takeUntilDestroyed())
+      .subscribe((q) => {
+        const tab = q.get('tab') as TeamTab | null;
+        if (tab && TAB_IDS.includes(tab) && tab !== this.tab()) this.select(tab);
+      });
     effect(() => {
       if (this.status() !== 'loaded' || !this.playerReady()) return;
       const entries = this.shownFits().flatMap((f) =>

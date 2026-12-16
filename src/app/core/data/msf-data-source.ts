@@ -1,5 +1,6 @@
 import { Observable } from 'rxjs';
 import {
+  EventChallenge,
   CharacterInfo,
   CharacterInstance,
   CharacterKit,
@@ -84,6 +85,13 @@ export abstract class MsfDataSource {
 
   /** GET /game/v1/pickYourPoisons?nodeInfo=part&nodeReqs=full — rooms and their requirements. */
   abstract getPickYourPoisons(): Observable<RaidInfo[]>;
+
+  /**
+   * The missions of running and announced episodic events (Trials, event campaigns, flash and
+   * unlock events) with their requirements: `/game/v1/events`, then
+   * `/game/v1/episodics/{type}/{id}?nodeReqs=full` for each.
+   */
+  abstract getEventChallenges(): Observable<EventChallenge[]>;
 
   /** GET /game/v1/characterInstances/{id} — power at 7★ with max gear/abilities for the level. */
   abstract getPotential(

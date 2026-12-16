@@ -1,12 +1,16 @@
+import { EventInfo, Requirements } from './event.model';
 import { ItemQuantity } from './item.model';
 
 /** Mirrors the API's episodic types (`/game/v1/episodics/{episodicType}`). */
 export type EpisodicType =
   'campaign' | 'eventCampaign' | 'challenge' | 'flashEvent' | 'unlockEvent' | 'otherEvent';
 
-/** Mirrors API schema NodeInfo (rewards subset). */
+/** Mirrors API schema NodeInfo (rewards and requirements subset). */
 export interface NodeInfo {
   name?: string;
+  isBoss?: boolean;
+  /** With `nodeReqs=full`. */
+  requirements?: Requirements;
   energyCost?: number;
   firstTimeRewards?: ItemQuantity;
   limitedRewards?: ItemQuantity;
@@ -16,6 +20,7 @@ export interface NodeInfo {
 
 /** Mirrors API schema ChapterInfo (subset): tier number → node. */
 export interface ChapterInfo {
+  requirements?: Requirements;
   numTiers?: number;
   tiers?: Record<string, NodeInfo>;
 }
@@ -26,6 +31,7 @@ export interface EpisodicInfo {
   name?: string;
   /** Prefix of node names, e.g. "HEROES" in "HEROES 1-1". */
   nodeName?: string;
+  requirements?: Requirements;
   numChapters?: number;
   chapters?: Record<string, ChapterInfo>;
 }
@@ -61,4 +67,13 @@ export interface OrbDrop {
 export interface ShardDrops {
   nodes: NodeDrop[];
   orbs: OrbDrop[];
+}
+
+/**
+ * A running or announced event's own missions (Trials, event campaigns, flash and unlock
+ * events) with their requirements, from `/game/v1/episodics/{type}/{id}?nodeReqs=full`.
+ */
+export interface EventChallenge {
+  event: Pick<EventInfo, 'id' | 'name' | 'startTime' | 'endTime'>;
+  episodic: EpisodicInfo;
 }

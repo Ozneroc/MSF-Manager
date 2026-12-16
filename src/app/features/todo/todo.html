@@ -25,7 +25,11 @@
     <ul class="list">
       @for (x of claims(); track x.event.id) {
         <li>
-          <a class="item" routerLink="/events" [queryParams]="{ tipo: groupOf(x.event.type) }">
+          <a
+            class="item"
+            routerLink="/today/events"
+            [queryParams]="{ tipo: groupOf(x.event.type) }"
+          >
             <span class="tag" data-tone="act">{{ 'Riscuoti' | t }}</span>
             <span class="main">
               <strong>{{ x.event.name }}</strong>
@@ -47,7 +51,11 @@
     <ul class="list">
       @for (x of running(); track x.event.id) {
         <li>
-          <a class="item" routerLink="/events" [queryParams]="{ tipo: groupOf(x.event.type) }">
+          <a
+            class="item"
+            routerLink="/today/events"
+            [queryParams]="{ tipo: groupOf(x.event.type) }"
+          >
             @if (x.kind === 'risk') {
               <span class="tag" data-tone="time">{{ 'In scadenza' | t }}</span>
             } @else {
@@ -103,7 +111,7 @@
     <ul class="list">
       @for (s of modes(); track s.tier.id) {
         <li>
-          <a class="item" routerLink="/farming/requirements">
+          <a class="item" routerLink="/modes">
             <span class="tag" data-tone="key">{{ s.tier.name | t }}</span>
             <span class="main">
               <strong>{{ s.tier.mode }}</strong>

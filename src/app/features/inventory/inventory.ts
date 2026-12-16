@@ -1,5 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { lang } from '../../core/i18n/i18n';
 import { TPipe } from '../../core/i18n/t.pipe';
 import { InventoryItem, InventoryType, RosterEntry } from '../../core/models';
@@ -92,9 +100,25 @@ export class Inventory {
     return this.farming.nextStars().get(entry.id);
   }
 
+  private readonly router = inject(Router);
+  /** "?item=ID" (from the global search) opens that item's details. */
+  private readonly itemParam = toSignal(inject(ActivatedRoute).queryParamMap);
+
   constructor() {
     this.store.load();
     this.farming.load();
+    effect(() => {
+      const id = this.itemParam()?.get('item');
+      const item = id && this.store.items().find((x) => x.id === id);
+      if (item) this.selected.set(item);
+    });
+  }
+
+  protected closeDetail(): void {
+    this.selected.set(undefined);
+    if (this.itemParam()?.has('item')) {
+      void this.router.navigate([], { queryParams: { item: null }, replaceUrl: true });
+    }
   }
 
   protected pick(type: InventoryType | 'all'): void {

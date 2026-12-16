@@ -333,6 +333,27 @@ Colli di bottiglia senza fonte di shard: Whiplash, Blade (Mighty), Moon Girl, Jo
   14.10, 19.10, 1.11 e 4.11. Dati inseriti il 4.11: fase 6 del Crucible, Winter Guard e Shadow
   Conclave, consigli di disposizione (Savage Land, Menace, Brimstone, Annihilators, FF (MCU)),
   voci delle fonti di Blob, Toad, Silver Samurai, Stryfe, Rogue e X-23 (`unknown`).
+- **Trials ed eventi a missioni (ricerca 10.12.2026)** — dati in
+  [`mode-teams.ts`](../src/app/core/data/mode-teams.ts) (voci `trial-*`, campi `required` = team
+  obbligatori, `missions` = squadra per missione). Elenco ufficiale delle mappe «Epic Campaigns &
+  Trials» (OFF, [maps](https://marvelstrikeforce.com/en/maps/shadowking_trials_01)): Nova, Black
+  Cat, Green Goblin (Classic), Cavalieri dell'Apocalisse, Old Man Logan, Shadow King.
+  - **Old Man Logan** (OFF, [guida](https://marvelstrikeforce.com/en/updates/new-player-guide-to-the-old-man-logan-trials),
+    [blog 15.5.2026](https://marvelstrikeforce.com/en/updates/blog-update-5-15-26),
+    [logan-you-still-have-time](https://marvelstrikeforce.com/en/updates/logan-you-still-have-time)):
+    dal livello 50, OML a 4★ con 8 missioni della difficoltà 8; richiesti Out of Time e Cabal,
+    consigliato Spider-Society; da maggio 2026 Out of Time accetta anche Global Mutants, Cabal
+    anche Emma Frost e Loki. 3P: [Sportskeeda](https://sportskeeda.com/esports/old-man-logan-trials-marvel-strike-force-difficulty-pacts-missions-explained).
+  - **Shadow King** (3P, [theriagames](https://theriagames.com/marvel-strike-force/guides/shadow-king-trials), feb. 2025 + blog maggio 2026):
+    Illuminati, Annihilators, Mercs for Money; utili Orcus, Cabal, Undying.
+  - **Green Goblin (Classic)** (OFF, [blog 10.11.2023](https://marvelstrikeforce.com/en/updates/blog-update-11-10-23)): New Avengers, Rebirth.
+  - **Black Cat** (3P, [theriagames](https://theriagames.com/marvel-strike-force/guides/blackcat-trials)): Knowhere, Sinister Six; utile Darkhold.
+  - **Nova** (OFF snippet [blog 12.5.2023](https://marvelstrikeforce.com/en/updates/blog-update-5-12-23);
+    3P [theriagames](https://theriagames.com/marvel-strike-force/guides/nova-trials),
+    [marvel.church](https://www.marvel.church/nova-trials/) solo snippet): Masters of Evil,
+    X-Factor; utili New Warriors, Gamma, Rebirth, Eternals.
+  - Non verificato: date 2026 dei prossimi ritorni, nomi esatti dei tratti nei dati di gioco
+    (Out of Time, Annihilators, Knowhere…), forma reale degli episodic Trials nell'API.
 - Nuovi team di Guerra (attacco): vedi [Squadre](#squadre-al-4112026-base-dei-team-al-29112026).
 - **Sabretooth (Breaker)**: Villain, Global, Mystic, Controller, Menace; Speed 124 (OFF).
   Corruption annulla il bonus dell'effetto positivo e non si può pulire, invertire né accorciare.
@@ -429,9 +450,16 @@ con `asOfLabel()`. Controllo: `npm run i18n:check` (statico) e, in Playwright,
 `window.__i18nMissing` (testi chiesti in inglese senza traduzione). I testi dell'API di gioco
 (nomi, descrizioni degli eventi) restano come li manda l'API.
 
-**Menu** (5): Bacheca (Oggi + Novità), Roster, Eventi, Squadre (Assistente · Guerra · Team dal
-roster · Team dalla meta), Sviluppo (Farming · Personaggi chiave · Analisi). I vecchi `/teams`,
-`/key-characters`, `/analysis` reindirizzano.
+**Menu** (5, dal 10.12.2026): Oggi `/today` (Bacheca · Da fare · Eventi), Roster `/roster`
+(Personaggi · Grafici · Analisi), Squadre (Assistente · Guerra · Team dal roster · Team dalla meta),
+Sviluppo `/farming` (Farming · Personaggi chiave · Da sbloccare · Inventario), Modalità `/modes`
+(requisiti e team consigliati). Le sottopagine sono route con `data.tabs` (`layout/section`); le
+pagine lunghe si dividono in viste con `?vista=` (`shared/view-param.ts`): Grafici (andamento /
+potenza / distribuzione), Farming (consigli / obiettivi), Modalità (prima la famiglia — Dark Dimension · Raid · Trials, cioè torri, Pick Your Poison, Breaker e saghe; `modeFamily` in `mode-teams.ts` — poi una modalità alla volta). La
+Bacheca mette in cima premi da riscuotere ed eventi in scadenza, poi «cosa farmare» ed eventi;
+Focus e personaggi più forti stanno in Farming e Grafici. I vecchi indirizzi (`/dashboard`,
+`/todo`, `/events`, `/charts`, `/farming/analysis`, `/farming/requirements`, `/teams`,
+`/key-characters`, `/analysis`, `/inventory`) reindirizzano.
 
 **Mappa del codice** (`src/app/core/state`):
 
@@ -445,7 +473,7 @@ roster · Team dalla meta), Sviluppo (Farming · Personaggi chiave · Analisi). 
 | `goals.ts` / `farming-calc.ts` / `farming.store.ts` | obiettivi di farming (stelle, abilità, gear, livello), unione degli obiettivi, materiali |
 | `synergy.ts` | sinergia dalle descrizioni delle abilità (tratti e nomi; rarità del tratto; senza menzioni dei nemici); «posizionale» solo con «adjacent allies», non con lo splash sui nemici |
 | `team-traits.ts` | quali tratti sono team (senza fazione, origine, ruolo, luogo, rarità e tratti di capitolo) |
-| `data-freshness.ts` | scheda «Stato dei dati manuali» in Bacheca: date «aggiornato al» dei dati manuali (avviso dopo 14 giorni) e fonti oltre la fine stimata senza stato certo; lo stesso più in dettaglio: `npm run data:review` (`scripts/data-review.mjs`) |
+| `data-freshness.ts` | scheda «Stato dei dati manuali» in Bacheca (Oggi): date «aggiornato al» dei dati manuali (avviso dopo 14 giorni) e fonti oltre la fine stimata senza stato certo; lo stesso più in dettaglio: `npm run data:review` (`scripts/data-review.mjs`) |
 | `war-plan.ts` | scheda «Guerra»: team della meta (difesa/attacco) vs roster — pronto / da sviluppare / con sostituto / lontano; sostituti dei mancanti (sinergia + stesso ruolo + plug-and-play da `key-characters` + forza, penalità per i non pronti); counter da `war-meta.ts` con la scelta migliore del giocatore |
 | `roster-teams.ts` | scheda «Team dal roster»: la cinquina migliore di ogni tratto-team (3–15 personaggi nel gioco; forza × sinergia × copertura protezione/cura/pulizia), riserva con costo di sostituzione, aggiunte, modalità «senza ripetizioni»; i personaggi delle squadre salvate di default solo segnalati (con le modalità), a scelta si escludono le squadre di una modalità o tutte — escluderle tutte nascondeva quasi tutto il roster (16.11) |
 | `squads.ts` / `squad-assistant.ts` / `squads.store.ts` | opzioni di squadra: team della meta, popolari, i tuoi e **team dal gioco** (la cinquina migliore di ogni tratto-team dal roster, dal 16.11); assistente (pronte / da farmare, Guerra difesa/attacco; proposte per modalità: Arena 3, Raid 5, Torre e Crucible 6, Guerra e Blitz 8; da farmare 6; suggerimento «abbassa la soglia» quando i personaggi pronti sono < 25; disposizione: giocatori → guida → il tuo ordine → «adjacent allies» al centro, Protector in angolo) |
@@ -453,15 +481,17 @@ roster · Team dalla meta), Sviluppo (Farming · Personaggi chiave · Analisi). 
 | `news.ts` / `news.store.ts` | Novità: istantanea del gioco vs ultima visita |
 | `teams-calc.ts` | abbinamento dei team al roster; team dal tratto quando mancano i nomi nei dati |
 | `level-caps.ts`, `potential.store.ts` | limiti di livello; potenza max (4 richieste alla volta) |
-| `tier-check.ts` + `data/mode-requirements.ts` | scheda «Requisiti» (Sviluppo, dal 7.12.2026): livelli di DD, raid, Trepidation Boss Raid e Breaker vs roster — pronti, personaggi più vicini da farmare (gear, livello, stelle, ISO-8 sulla scala cumulativa 1–16); i requisiti vengono da «Requisiti delle modalità» qui sopra: aggiornali insieme |
+| `tier-check.ts` + `data/mode-requirements.ts` | pagina «Modalità» (`/modes`, dal 7.12.2026; prima Sviluppo → Requisiti): livelli di DD, raid, Trepidation Boss Raid e Breaker vs roster — pronti, personaggi più vicini da farmare (gear, livello, stelle, ISO-8 sulla scala cumulativa 1–16); i requisiti vengono da «Requisiti delle modalità» qui sopra: aggiornali insieme |
 | `api-mode-tiers.ts` + `mode-tiers.store.ts` | dal 7.12.2026: requisiti di DD (per nodo, `/game/v1/dds?nodeInfo=part&nodeReqs=full`) e raid (per difficoltà, `/game/v1/raids?raidInfo=full&raidDiffs=full`) letti dall'API; sostituiscono i livelli manuali di DD/raid quando l'API risponde. Forma dei dati verificata solo sulla demo |
 | `unlock-advice.ts` + `features/unlock` | scheda «Da sbloccare» (Sviluppo): bloccati in ordine di utilità — team noti (advisor), personaggi chiave, posti vuoti nelle squadre delle modalità, shard raccolti, evento in corso; diviso per `SOURCE_FACTOR` della fonte; fonti chiuse a parte |
 | `inventory.ts` + `inventory.store.ts` + `features/inventory` | scheda «Inventario» (Sviluppo, `/inventory` reindirizza; dal 10.12.2026): `/player/v1/inventory?itemFormat=object&pieceInfo=none` per nomi e icone, più una chiamata `itemFormat=id` per ogni `itemType` (GEAR, ISOITEM, SHARD, RS, COSTUME, CONSUMABLE, ABILITY_MATERIAL) per classificare; ciò che non è in nessun tipo = «Valute». Che le valute stiano davvero nell'inventario non è verificato sull'API reale |
 | `live-meta.ts` + `meta.store.ts` | dal 10.12.2026 la meta dell'advisor (Farming, Personaggi chiave, Da sbloccare, squadre nella scheda personaggio) = `known-meta.ts` pesato con `/game/v1/analysis/teamOrder` di Raid, Guerra, Crucible, Arena, Torre, Blitz: forza = 0,5 × tier della ricerca (S 1 / A 0,75 / B 0,5) + 0,5 × popolarità (prime 3 squadre 1, fino alla 10ª 0,75, poi 0,5; team messo dalla ricerca in una modalità ma non tra le prime 15 lì: 0,3). Le prime 5 squadre di una modalità che nessun team noto copre (≥4 membri in comune) diventano team «dai giocatori», contati come B nella ricerca (al massimo A). Senza dati dell'API resta la sola ricerca. «Build più usata» nella classifica: adozione ISO-8 e T4 dai kit (`communityBuild` in `insights.ts`) |
-| `history.ts` + `history.store.ts` + `features/charts/progress-history` | dal 10.12.2026: fotografia del roster al giorno in IndexedDB (`history:v1:<nome giocatore>`, fuori dal prefisso `player:` quindi resta dopo il logout; max 366), presa dalla shell a ogni caricamento del roster; in Grafici «Andamento»: potenza totale nel tempo (7/30/90 giorni), cosa è cambiato, «fermi da 28 giorni» tra i personaggi in classifica. La demo mostra uno storico inventato (`mock-history.ts`) |
+| `history.ts` + `history.store.ts` + `features/charts/progress-history` | dal 10.12.2026: fotografia del roster al giorno in IndexedDB (`history:v1:<nome giocatore>`, fuori dal prefisso `player:` quindi resta dopo il logout; max 366), presa dalla shell a ogni caricamento del roster; in Roster → Grafici, vista «Andamento»: potenza totale nel tempo (7/30/90 giorni), cosa è cambiato, «fermi da 28 giorni» tra i personaggi in classifica. La demo mostra uno storico inventato (`mock-history.ts`) |
 | `item-usage.ts` + `features/inventory/item-detail` | clic su un oggetto dell'Inventario: chi del roster deve ancora equipaggiarlo (`/game/v1/items/{id}/characters?charInfo=full`: tier → 6 slot), slot da riempire vs posseduti, quanto serve agli obiettivi di farming. Non conta il gear in cui l'oggetto si combina |
 | `api-mode-tiers.ts` (torri, PYP) | dal 10.12.2026 anche `/game/v1/survivalTowers` e `/game/v1/pickYourPoisons` (`nodeInfo=part&nodeReqs=full`) → livelli della pagina Requisiti, come i nodi della DD |
 | `data/mode-teams.ts` + `mode-teams.ts` + `features/requirements/mode-advice` | team e personaggi consigliati dalla community per DD (per livello), raid, Breaker e le saghe dei Cavalieri, mostrati in Requisiti e controllati sul roster (team noti dalla meta, altrimenti i migliori 5 del tratto con quel nome) |
+| `state/search.ts` + `layout/search/*` | dal 10.12.2026: ricerca globale (Ctrl/⌘+K o «/», pulsante nella testata) su pagine (lette dal router), personaggi, team della meta, oggetti dell'inventario ed eventi; Invio apre `/roster/:id`, `/squads/meta?tab=…`, `/farming/inventory?item=…` (apre la scheda), `/today/events?tipo=…`. La finestra è un chunk caricato a riposo (`search-button.ts`, import dinamico: `@defer` sforava il budget iniziale) |
+| `state/api-mode-tiers.ts` `episodicTiers` + `getEventChallenges` (data source) | dal 10.12.2026: eventi a missioni (Trials) dall'API — episodic collegati a `/game/v1/events`, `nodeReqs=full`; nodi con gli stessi requisiti raggruppati, nome «capitolo-missione» se più capitoli. Demo: `mock/mock-challenges.ts` (chunk lazy, finto Trial di OML). I consigli si agganciano con `sameChallenge` (`mode-teams.ts`) |
 | `charts.ts` | pagina «Grafici»: barre, istogrammi e grafico a punti (potenza vs gear/livello/stelle) |
 
 **Costanti importanti**: `EFFORT` (base 1; 5 shard = 1 unità; livelli 0,5; abilità 0,05),

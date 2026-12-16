@@ -20,32 +20,71 @@ export const routes: Routes = [
     component: Shell,
     canActivate: [sessionGuard],
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+      { path: '', pathMatch: 'full', redirectTo: 'today' },
       {
-        path: 'dashboard',
-        title: 'Bacheca · MSF Assistant',
-        loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+        // Oggi: what to do now, the open tasks and the events.
+        path: 'today',
+        loadComponent: () => import('./layout/section/section').then((m) => m.Section),
+        data: {
+          tabs: [
+            { path: '/today', label: 'Bacheca' },
+            { path: '/today/todo', label: 'Da fare' },
+            { path: '/today/events', label: 'Eventi' },
+          ],
+        },
+        children: [
+          {
+            path: '',
+            title: 'Bacheca · MSF Assistant',
+            loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+          },
+          {
+            path: 'todo',
+            title: 'Da fare · MSF Assistant',
+            loadComponent: () => import('./features/todo/todo').then((m) => m.Todo),
+          },
+          {
+            path: 'events',
+            title: 'Eventi · MSF Assistant',
+            loadComponent: () => import('./features/events/events').then((m) => m.Events),
+          },
+        ],
       },
       {
-        path: 'todo',
-        title: 'Da fare · MSF Assistant',
-        loadComponent: () => import('./features/todo/todo').then((m) => m.Todo),
-      },
-      {
+        // Roster: the characters, the charts and the roster analysis.
         path: 'roster',
-        title: 'Roster · MSF Assistant',
-        loadComponent: () => import('./features/roster/roster').then((m) => m.Roster),
+        loadComponent: () => import('./layout/section/section').then((m) => m.Section),
+        data: {
+          tabs: [
+            { path: '/roster', label: 'Personaggi' },
+            { path: '/roster/charts', label: 'Grafici' },
+            { path: '/roster/analysis', label: 'Analisi' },
+          ],
+        },
+        children: [
+          {
+            path: '',
+            title: 'Roster · MSF Assistant',
+            loadComponent: () => import('./features/roster/roster').then((m) => m.Roster),
+          },
+          {
+            path: 'charts',
+            title: 'Grafici · MSF Assistant',
+            loadComponent: () => import('./features/charts/charts').then((m) => m.Charts),
+          },
+          {
+            path: 'analysis',
+            title: 'Analisi · MSF Assistant',
+            loadComponent: () => import('./features/analysis/analysis').then((m) => m.Analysis),
+          },
+        ],
       },
       {
+        // Outside the Roster section: a character page has no tabs.
         path: 'roster/:id',
         title: 'Personaggio · MSF Assistant',
         loadComponent: () =>
           import('./features/character-detail/character-detail').then((m) => m.CharacterDetail),
-      },
-      {
-        path: 'events',
-        title: 'Eventi · MSF Assistant',
-        loadComponent: () => import('./features/events/events').then((m) => m.Events),
       },
       {
         // Squadre: the squad assistant, War against the roster, the roster's teams and the meta teams.
@@ -84,17 +123,15 @@ export const routes: Routes = [
         ],
       },
       {
-        // Sviluppo: what to farm, key characters, the roster analysis and the mode requirements.
+        // Sviluppo: what to farm, the inventory, key characters and whom to unlock.
         path: 'farming',
         loadComponent: () => import('./layout/section/section').then((m) => m.Section),
         data: {
           tabs: [
             { path: '/farming', label: 'Farming' },
-            { path: '/farming/inventory', label: 'Inventario' },
             { path: '/farming/key', label: 'Personaggi chiave' },
             { path: '/farming/unlock', label: 'Da sbloccare' },
-            { path: '/farming/analysis', label: 'Analisi' },
-            { path: '/farming/requirements', label: 'Requisiti' },
+            { path: '/farming/inventory', label: 'Inventario' },
           ],
         },
         children: [
@@ -119,31 +156,29 @@ export const routes: Routes = [
             title: 'Da sbloccare · MSF Assistant',
             loadComponent: () => import('./features/unlock/unlock').then((m) => m.Unlock),
           },
-          {
-            path: 'analysis',
-            title: 'Analisi · MSF Assistant',
-            loadComponent: () => import('./features/analysis/analysis').then((m) => m.Analysis),
-          },
-          {
-            path: 'requirements',
-            title: 'Requisiti · MSF Assistant',
-            loadComponent: () =>
-              import('./features/requirements/requirements').then((m) => m.Requirements),
-          },
         ],
       },
       {
-        path: 'charts',
-        title: 'Grafici · MSF Assistant',
-        loadComponent: () => import('./features/charts/charts').then((m) => m.Charts),
+        // Modalità: mode requirements and the community's teams for them.
+        path: 'modes',
+        title: 'Modalità · MSF Assistant',
+        loadComponent: () =>
+          import('./features/requirements/requirements').then((m) => m.Requirements),
       },
       // Old addresses (bookmarks, earlier links).
-      { path: 'farming/charts', redirectTo: 'charts' },
+      { path: 'dashboard', redirectTo: 'today' },
+      { path: 'todo', redirectTo: 'today/todo' },
+      { path: 'events', redirectTo: 'today/events' },
+      { path: 'charts', redirectTo: 'roster/charts' },
+      { path: 'farming/charts', redirectTo: 'roster/charts' },
+      { path: 'farming/analysis', redirectTo: 'roster/analysis' },
+      { path: 'analysis', redirectTo: 'roster/analysis' },
+      { path: 'farming/requirements', redirectTo: 'modes' },
+      { path: 'requirements', redirectTo: 'modes' },
       { path: 'inventory', redirectTo: 'farming/inventory' },
       { path: 'teams', redirectTo: 'squads/meta' },
       { path: 'key-characters', redirectTo: 'farming/key' },
-      { path: 'analysis', redirectTo: 'farming/analysis' },
-      { path: '**', redirectTo: 'dashboard' },
+      { path: '**', redirectTo: 'today' },
     ],
   },
 ];

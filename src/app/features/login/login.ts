@@ -46,6 +46,6 @@ export class Login {
     const url = this.returnUrl();
     return url?.startsWith('/') && !url.startsWith('//') && !url.startsWith('/login')
       ? url
-      : '/dashboard';
+      : '/today';
   }
 }

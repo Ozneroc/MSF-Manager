@@ -1,6 +1,6 @@
 import { ModeTier } from '../data/mode-requirements';
-import { RaidInfo, RosterEntry } from '../models';
-import { ddTiers, mergeModeTiers, raidTiers, towerTiers } from './api-mode-tiers';
+import { EventChallenge, RaidInfo, RosterEntry } from '../models';
+import { ddTiers, episodicTiers, mergeModeTiers, raidTiers, towerTiers } from './api-mode-tiers';
 import { checkTier } from './tier-check';
 
 const hero = { id: 'Hero', name: 'Hero' };
@@ -98,5 +98,45 @@ describe('api mode tiers', () => {
     expect(floor.mode).toBe('Tower');
     expect(floor.note).toBeUndefined();
     expect(floor.source).toBe('/game/v1/survivalTowers');
+  });
+});
+
+describe('episodicTiers', () => {
+  const req = (gearTier?: number) => ({
+    maxCharacters: 5,
+    anyCharacterFilters: [{ anyTraits: [hero], gearTier }],
+  });
+  const challenge = (chapters: EventChallenge['episodic']['chapters']): EventChallenge => ({
+    event: { id: 'e1', name: 'Old Man Logan Trials', startTime: 0, endTime: 1 },
+    episodic: { id: 'OML', chapters },
+  });
+
+  it('groups the missions of one chapter that ask the same, by their names', () => {
+    const tiers = episodicTiers([
+      challenge({
+        '1': {
+          tiers: {
+            '1': { name: 'Missione 1' },
+            '2': { name: 'Missione 2', requirements: req() },
+            '3': { name: 'Missione 3', requirements: req() },
+          },
+        },
+      }),
+    ]);
+    expect(tiers.map((x) => [x.mode, x.name])).toEqual([
+      ['Old Man Logan Trials', 'Missione 2, Missione 3'],
+    ]);
+    expect(tiers[0].source).toBe('/game/v1/episodics');
+  });
+
+  it('names nodes difficulty-mission across chapters and falls back to chapter requirements', () => {
+    const tiers = episodicTiers([
+      challenge({
+        '8': { requirements: req(15), tiers: { '2': {} } },
+        '9': { tiers: { '2': { requirements: req(16) } } },
+      }),
+    ]);
+    expect(tiers.map((x) => x.name)).toEqual(['8-2', '9-2']);
+    expect(tiers[0].note).toBeTruthy();
   });
 });

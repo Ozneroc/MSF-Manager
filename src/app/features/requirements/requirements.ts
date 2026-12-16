@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { viewParam } from '../../shared/view-param';
 import { RouterLink } from '@angular/router';
 import { ModeTier } from '../../core/data/mode-requirements';
 import { MODE_TEAMS } from '../../core/data/mode-teams';
@@ -6,7 +7,15 @@ import { lang, t, translated } from '../../core/i18n/i18n';
 import { TPipe } from '../../core/i18n/t.pipe';
 import { ModeTiersStore } from '../../core/state/mode-tiers.store';
 import { MetaStore } from '../../core/state/meta.store';
-import { ResolvedModeTeams, adviceFor, resolveAdvice } from '../../core/state/mode-teams';
+import {
+  MODE_FAMILIES,
+  ModeFamily,
+  ResolvedModeTeams,
+  adviceFor,
+  modeFamily,
+  resolveAdvice,
+  sameChallenge,
+} from '../../core/state/mode-teams';
 import { ModeAdvice } from './mode-advice/mode-advice';
 import { RosterStore } from '../../core/state/roster.store';
 import {
@@ -23,11 +32,28 @@ import { ProgressBar } from '../../shared/ui/progress-bar';
 
 interface ModeGroup {
   mode: string;
+  family: ModeFamily;
   advice: ResolvedModeTeams[];
   tiers: (TierStatus & { open: boolean })[];
 }
 
 /** Game modes tier by tier: who is ready and what to farm for the places still missing. */
+const FAMILY_LABELS: Record<ModeFamily, string> = translated({
+  dd: 'Dark Dimension',
+  raid: 'Raid',
+  trials: 'Trials',
+});
+
+/** "Dark Dimension VIII" → "dark-dimension-viii": the mode in `?vista=`. */
+function modeId(name: string): string {
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 @Component({
   selector: 'app-requirements',
   imports: [TPipe, RouterLink, ProgressBar, CharacterAvatar, Icon, ModeAdvice],
@@ -50,7 +76,12 @@ export class Requirements {
     const roster = this.roster.entries();
     const groups = new Map<string, ModeGroup>();
     for (const tier of this.modeTiers.tiers()) {
-      const group = groups.get(tier.mode) ?? { mode: tier.mode, advice: [], tiers: [] };
+      const group = groups.get(tier.mode) ?? {
+        mode: tier.mode,
+        family: 'trials' as ModeFamily,
+        advice: [],
+        tiers: [],
+      };
       groups.set(tier.mode, group);
       const s = checkTier(tier, roster);
       // The first tier not yet covered opens; the covered ones and the later ones stay closed.
@@ -59,6 +90,10 @@ export class Requirements {
     }
     const known = this.meta.known();
     for (const g of groups.values()) {
+      g.family = modeFamily(
+        g.mode,
+        g.tiers.map((x) => x.tier.source),
+      );
       const raid = g.tiers.some((x) => x.tier.source === '/game/v1/raids');
       g.advice = adviceFor(
         MODE_TEAMS,
@@ -69,6 +104,49 @@ export class Requirements {
     }
     return [...groups.values()];
   });
+
+  /** Every mode in page order (families first), with its family; the sagas are trials. */
+  private readonly modes = computed(() =>
+    MODE_FAMILIES.flatMap((family) => [
+      ...this.groups()
+        .filter((g) => g.family === family)
+        .map((g) => ({ id: modeId(g.mode), family })),
+      ...(family === 'trials'
+        ? this.others().map((o) => ({ id: modeId(o.advice.id), family }))
+        : []),
+    ]),
+  );
+
+  /** One mode at a time, in `?vista=`; its family follows from it. */
+  protected readonly view = viewParam(() => this.modes().map((m) => m.id));
+  protected readonly family = computed(
+    () => this.modes().find((m) => m.id === this.view.current())?.family ?? 'dd',
+  );
+  protected readonly families = computed(() =>
+    MODE_FAMILIES.filter((f) => this.modes().some((m) => m.family === f)),
+  );
+  protected readonly familyLabels = FAMILY_LABELS;
+  protected readonly modeId = modeId;
+
+  /** Modes of the family shown, for the second row of buttons. */
+  protected inFamily(id: string): boolean {
+    return this.modes().find((m) => m.id === id)?.family === this.family();
+  }
+
+  protected readonly familyCount = computed(
+    () => this.modes().filter((m) => m.family === this.family()).length,
+  );
+
+  /** A family's button opens its first mode. */
+  protected pickFamily(family: ModeFamily): void {
+    const first = this.modes().find((m) => m.family === family);
+    if (first) this.view.set(first.id);
+  }
+
+  /** Tiers covered, for the mode buttons. */
+  protected doneIn(g: ModeGroup): number {
+    return g.tiers.filter((x) => x.ready.length >= x.tier.count).length;
+  }
 
   constructor() {
     this.roster.load();
@@ -81,9 +159,11 @@ export class Requirements {
     lang();
     const known = this.meta.known();
     const roster = this.roster.entries();
-    return MODE_TEAMS.filter((a) => a.scope.kind === 'other').map((a) =>
-      resolveAdvice(a, known, roster),
-    );
+    const modes = this.groups().map((g) => g.mode);
+    // A Trial running now is a mode of its own (from the game data), with its advice there.
+    return MODE_TEAMS.filter(
+      (a) => a.scope.kind === 'other' && !modes.some((m) => sameChallenge(a.title, m)),
+    ).map((a) => resolveAdvice(a, known, roster));
   });
 
   protected readyIn(q: TierSquad): number {

@@ -53,6 +53,10 @@ p {
 .team-name {
   display: flex;
   flex-direction: column;
+
+  .tag {
+    align-self: flex-start;
+  }
 }
 
 .members {
@@ -74,4 +78,14 @@ p {
   margin-left: 4px;
   color: var(--cyan-ink);
   font-weight: 800;
+}
+
+.missions {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  line-height: 1.45;
+
+  li + li {
+    margin-top: 2px;
+  }
 }

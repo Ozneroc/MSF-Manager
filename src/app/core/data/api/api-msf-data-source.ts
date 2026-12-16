@@ -24,6 +24,7 @@ import {
   CharacterKit,
   CharacterPotential,
   EpisodicInfo,
+  EventChallenge,
   EventInfo,
   INVENTORY_TYPES,
   InventoryItem,
@@ -200,7 +201,12 @@ export class ApiMsfDataSource extends MsfDataSource {
             return from(refs).pipe(
               mergeMap(
                 (ref) =>
-                  this.episodicRewards(ref).pipe(
+                  this.episodicNodes(ref, {
+                    itemFormat: 'id',
+                    nodeInfo: 'part',
+                    nodeRewards: 'full',
+                    pieceInfo: 'none',
+                  }).pipe(
                     map((info) => ({ ref, info })),
                     catchError(() => EMPTY),
                   ),
@@ -457,16 +463,30 @@ export class ApiMsfDataSource extends MsfDataSource {
       );
   }
 
-  /** One episodic with its node rewards; chapter by chapter when the whole is too large (472). */
-  private episodicRewards(ref: EpisodicRef): Observable<EpisodicInfo> {
+  getEventChallenges(): Observable<EventChallenge[]> {
+    const params = { itemFormat: 'id', nodeInfo: 'part', nodeReqs: 'full', pieceInfo: 'none' };
+    return this.getGameEvents().pipe(
+      switchMap((events) =>
+        from(events.flatMap((event) => linkedEpisodics([event]).map((ref) => ({ event, ref })))),
+      ),
+      mergeMap(
+        ({ event, ref }) =>
+          this.episodicNodes(ref, params).pipe(
+            map((episodic): EventChallenge => ({ event, episodic })),
+            catchError(() => EMPTY),
+          ),
+        CRAWL_CONCURRENCY,
+      ),
+      toArray(),
+    );
+  }
+
+  /** One episodic with the node details `params` asks for; by chapter when too large (472). */
+  private episodicNodes(
+    ref: EpisodicRef,
+    params: Record<string, string>,
+  ): Observable<EpisodicInfo> {
     const path = `/game/v1/episodics/${ref.type}/${encodeURIComponent(ref.id)}`;
-    const params = {
-      itemFormat: 'id',
-      nodeInfo: 'part',
-      nodeRewards: 'full',
-      nodeReqs: 'none',
-      pieceInfo: 'none',
-    };
     return this.envelope<EpisodicInfo>(path, params).pipe(
       map((res) => res.data),
       catchError((error: unknown) => {

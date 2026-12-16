@@ -1,6 +1,6 @@
 import { ModeTier } from '../data/mode-requirements';
 import { t } from '../i18n/i18n';
-import { RaidInfo, RaidNodeInfo, Requirements } from '../models';
+import { EventChallenge, RaidInfo, RaidNodeInfo, Requirements } from '../models';
 import { DEFAULT_SQUAD_SIZE, describeRequirements } from './requirements';
 import { isoLabel } from './tier-check';
 
@@ -8,6 +8,7 @@ const DDS_SOURCE = '/game/v1/dds';
 const TOWERS_SOURCE = '/game/v1/survivalTowers';
 const PYP_SOURCE = '/game/v1/pickYourPoisons';
 const RAIDS_SOURCE = '/game/v1/raids';
+const EPISODICS_SOURCE = '/game/v1/episodics';
 /** Node names listed in a row before "+n". */
 const MAX_NAMES = 3;
 
@@ -92,6 +93,38 @@ function roomTiers(maps: RaidInfo[], source: string, note?: string): ModeTier[] 
   });
 }
 
+// Shown through the `t` pipe; the English is in en-ui.json.
+const CHAPTERS_NOTE = 'Nodi come difficoltà-missione; stessi requisiti raggruppati.';
+
+/**
+ * Missions of running and announced events (Trials, event campaigns): every node of every
+ * chapter, grouped when they ask the same (see `roomTiers`). A node without requirements of
+ * its own takes its chapter's, then the event's.
+ */
+export function episodicTiers(challenges: EventChallenge[]): ModeTier[] {
+  return challenges.flatMap(({ event, episodic }) => {
+    const chapters = Object.entries(episodic.chapters ?? {});
+    const many = chapters.length > 1;
+    const rooms: Record<string, RaidNodeInfo> = {};
+    for (const [c, chapter] of chapters) {
+      for (const [n, node] of Object.entries(chapter.tiers ?? {})) {
+        const label = `${c}-${n}`;
+        rooms[label] = {
+          name: many ? label : (node.name ?? label),
+          isBoss: node.isBoss,
+          requirements: node.requirements ?? chapter.requirements ?? episodic.requirements,
+        };
+      }
+    }
+    const map: RaidInfo = {
+      id: `${event.id}:${episodic.id}`,
+      name: event.name ?? episodic.name,
+      rooms,
+    };
+    return roomTiers([map], EPISODICS_SOURCE, many ? CHAPTERS_NOTE : undefined);
+  });
+}
+
 /** Raid tiers from the game data: each difficulty with requirements, one squad. */
 export function raidTiers(raids: RaidInfo[]): ModeTier[] {
   return raids.flatMap((raid) =>
@@ -123,10 +156,11 @@ export function mergeModeTiers(
   raids: RaidInfo[],
   towers: RaidInfo[] = [],
   pyps: RaidInfo[] = [],
+  challenges: EventChallenge[] = [],
 ): ModeTier[] {
   const dd = ddTiers(dds);
   const raid = raidTiers(raids);
-  const others = [...towerTiers(towers), ...pypTiers(pyps)];
+  const others = [...towerTiers(towers), ...pypTiers(pyps), ...episodicTiers(challenges)];
   const kept = manual.filter((x) => {
     if (dd.length && /dark dimension/i.test(x.mode)) return false;
     if (raid.length && /raid/i.test(x.mode)) return false;

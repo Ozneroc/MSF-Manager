@@ -1,5 +1,5 @@
 <header class="masthead">
-  <a class="brand" routerLink="/dashboard">
+  <a class="brand" routerLink="/today">
     <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="brand-name">MSF Assistant</span>
   </a>
@@ -13,6 +13,8 @@
   </nav>
 
   <div class="session">
+    <app-search-button />
+
     @if (auth.mode() === 'demo') {
       <span class="tag" data-tone="time" [title]="'Modalità demo · dati di prova' | t">Demo</span>
     }
