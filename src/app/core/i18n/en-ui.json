@@ -791,5 +791,20 @@
   "Dark Dimension": "Dark Dimension",
   "Trials": "Trials",
   "Richiesto": "Required",
-  "Nodi come difficoltà-missione; stessi requisiti raggruppati.": "Nodes shown as difficulty-mission; same requirements grouped."
+  "Nodi come difficoltà-missione; stessi requisiti raggruppati.": "Nodes shown as difficulty-mission; same requirements grouped.",
+  "Esporta CSV": "Export CSV",
+  "Scarica i personaggi mostrati, con i filtri attivi": "Download the characters shown, with the active filters",
+  "Sbloccato": "Unlocked",
+  "Diamanti": "Diamonds",
+  "Pezzi di gear equipaggiati": "Gear pieces equipped",
+  "Abilità base": "Basic ability",
+  "Abilità speciale": "Special ability",
+  "Abilità ultimate": "Ultimate ability",
+  "Abilità passiva": "Passive ability",
+  "Classe ISO-8": "ISO-8 class",
+  "Livello ISO-8": "ISO-8 level",
+  "Matrice ISO-8": "ISO-8 matrix",
+  "Shard posseduti": "Shards owned",
+  "Sì": "Yes",
+  "No": "No"
 }

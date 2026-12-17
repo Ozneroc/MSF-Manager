@@ -6,6 +6,14 @@
       {{ visiblePower() | compactNumber }}
     </p>
   </div>
+  <button
+    type="button"
+    [title]="'Scarica i personaggi mostrati, con i filtri attivi' | t"
+    [disabled]="store.status() !== 'loaded' || !visible().length"
+    (click)="exportCsv()"
+  >
+    {{ 'Esporta CSV' | t }}
+  </button>
 </header>
 
 <section class="filters" [attr.aria-label]="'Filtri' | t">

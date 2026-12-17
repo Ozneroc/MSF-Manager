@@ -5,7 +5,9 @@ import { RosterStore } from '../../core/state/roster.store';
 import { CompactNumberPipe } from '../../shared/pipes/compact-number.pipe';
 import { CharacterCard } from './character-card/character-card';
 import { DEFAULT_FILTERS, RosterFilters, RosterSort, filterRoster } from './roster-filter';
+import { lang } from '../../core/i18n/i18n';
 import { TPipe } from '../../core/i18n/t.pipe';
+import { rosterCsv } from './roster-csv';
 
 @Component({
   selector: 'app-roster',
@@ -55,5 +57,21 @@ export class Roster {
 
   protected reset(): void {
     this.filters.set({ ...DEFAULT_FILTERS });
+  }
+
+  /** Downloads the characters on screen (filters and order included) as a CSV file. */
+  protected exportCsv(): void {
+    const csv = rosterCsv(this.visible(), this.nextStars(), lang() === 'it' ? ';' : ',');
+    // The byte order mark makes Excel read the file as UTF-8.
+    const url = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }));
+    const now = new Date();
+    const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+      .map((part) => String(part).padStart(2, '0'))
+      .join('-');
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `msf-roster-${day}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url));
   }
 }
