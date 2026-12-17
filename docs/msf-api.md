@@ -45,7 +45,7 @@ Nulla di tutto ciò è stato ancora verificato sull'API reale (nessun accesso al
 | `/game/v1/characters` (kit) | `abilityKits=max, charAdoption=full, starItems=none`, pagine da 40 | descrizioni delle abilità al livello max, `iso8ClassAdoption`, `abilityAdoption` (T4) |
 | `/game/v1/characterInstances/{id}` | `level`, `red`, `iso8=<classe>,max`, opzionale `yellow` | potenza max per il livello del giocatore; senza `level` l'API assume il limite del gioco (110) |
 | `/game/v1/characterInstanceCaps` | — | gear e abilità max per ogni livello del personaggio |
-| `/game/v1/upgradeData/{fieldId}` | `yellowStarTotalShards`, `yellowStarTotalCosts`, `abilityUpgradeCosts` | costi di stelle e abilità (9 campi su 12 inutilizzati) |
+| `/game/v1/upgradeData/{fieldId}` | `yellowStarTotalShards`, `yellowStarTotalCosts`, `abilityUpgradeCosts`; `characterLevelTotalXp`, `characterXpCosts` (`getLevelXp`) | costi di stelle e abilità; XP per livello (7 campi su 12 inutilizzati) |
 | `/player/v1/events` | `objRewards=full, itemFormat=id, pieceInfo=none` | eventi del giocatore con ricompense delle soglie e progresso |
 | `/game/v1/events` | `itemFormat=id, pieceInfo=none`, pagine da 25 | tutti gli eventi del gioco (anche quelli per cui il giocatore non è idoneo) |
 | `/game/v1/episodics/campaign` + `/{type}/{id}` | `nodeRewards=full, nodeInfo=part, itemFormat=id`; con 472 per capitoli `/{id}/{n}` | dove droppano gli shard (nodi delle campagne e delle campagne evento da `EventInfo.episodic.ids`) |

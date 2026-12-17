@@ -54,6 +54,7 @@ const PAGE_KEYWORDS: Record<string, string[]> = {
   '/today': ['home', 'dashboard', 'oggi', 'today', 'riepilogo'],
   '/today/todo': ['to do', 'compiti', 'tasks'],
   '/roster': ['personaggi', 'characters'],
+  '/roster/favorites': ['favourites', 'favorites', 'livello', 'level', 'xp'],
   '/today/events': ['events', 'calendario', 'calendar'],
   '/squads': ['squad', 'assistant'],
   '/squads/war': ['war', 'alliance war', 'difesa', 'defense'],

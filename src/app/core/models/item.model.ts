@@ -50,6 +50,19 @@ export interface UpgradeData {
   abilityUpgradeCosts?: Partial<Record<AbilityKey, IndexedCosts>>;
 }
 
+/** One way to gain character XP: `xpReward` points for `cost` (training modules, gold). */
+export interface XpCost {
+  xpReward: number;
+  cost: ItemCost[];
+}
+
+/** What levelling takes: the characterLevelTotalXp and characterXpCosts upgradeData fields. */
+export interface LevelXp {
+  /** Index = level → total XP from level 1 (index 0 is null). */
+  totals?: (number | null)[];
+  costs?: XpCost[];
+}
+
 export function itemId(item: Item | undefined): string | undefined {
   return typeof item === 'string' ? item : item?.id;
 }

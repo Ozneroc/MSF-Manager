@@ -51,12 +51,13 @@ export const routes: Routes = [
         ],
       },
       {
-        // Roster: the characters, the charts and the roster analysis.
+        // Roster: the characters, the favourites, the charts and the roster analysis.
         path: 'roster',
         loadComponent: () => import('./layout/section/section').then((m) => m.Section),
         data: {
           tabs: [
             { path: '/roster', label: 'Personaggi' },
+            { path: '/roster/favorites', label: 'Preferiti' },
             { path: '/roster/charts', label: 'Grafici' },
             { path: '/roster/analysis', label: 'Analisi' },
           ],
@@ -66,6 +67,11 @@ export const routes: Routes = [
             path: '',
             title: 'Roster · MSF Assistant',
             loadComponent: () => import('./features/roster/roster').then((m) => m.Roster),
+          },
+          {
+            path: 'favorites',
+            title: 'Preferiti · MSF Assistant',
+            loadComponent: () => import('./features/favorites/favorites').then((m) => m.Favorites),
           },
           {
             path: 'charts',

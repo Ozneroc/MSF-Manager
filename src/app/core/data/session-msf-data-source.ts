@@ -11,6 +11,7 @@ import {
   InventoryItem,
   ItemCharacterInfo,
   ItemQuantity,
+  LevelXp,
   PlayerCard,
   PotentialTarget,
   RaidInfo,
@@ -81,6 +82,10 @@ export class SessionMsfDataSource extends MsfDataSource {
 
   getUpgradeData(): Observable<UpgradeData> {
     return this.source.getUpgradeData();
+  }
+
+  getLevelXp(): Observable<LevelXp> {
+    return this.source.getLevelXp();
   }
 
   getLevelCaps(): Observable<CharacterInstance[]> {

@@ -12,6 +12,7 @@ const line = (
 
 const NAMES: Record<string, string> = {
   GOLD: 'Oro',
+  XP_POTION: 'Training module XP',
   ABILITY_T1: 'Materiale abilità T1',
   ABILITY_T2: 'Materiale abilità T2',
   ABILITY_T3: 'Materiale abilità T3',
@@ -31,7 +32,11 @@ export function mockInventoryDetails(): InventoryItem[] {
     if (char) {
       return [line('SHARD', id, `${char.name} (shard)`, q.quantity ?? 0, { characterId: char.id })];
     }
-    const type: InventoryType = id.startsWith('ABILITY_') ? 'ABILITY_MATERIAL' : 'OTHER';
+    const type: InventoryType = id.startsWith('ABILITY_')
+      ? 'ABILITY_MATERIAL'
+      : id === 'XP_POTION'
+        ? 'CONSUMABLE'
+        : 'OTHER';
     return [line(type, id, NAMES[id] ?? id, q.quantity ?? 0)];
   });
   return [
@@ -53,7 +58,6 @@ export function mockInventoryDetails(): InventoryItem[] {
     line('RS', 'RS_ORB_PREMIUM', 'Orb stella rossa premium', 3, { isOrb: true }),
     line('CONSUMABLE', 'ORB_BLITZ', 'Orb blitz', 7, { isOrb: true }),
     line('CONSUMABLE', 'ORB_PREMIUM', 'Orb premium', 2, { isOrb: true }),
-    line('CONSUMABLE', 'XP_POTION', 'Training module XP', 640),
     line('COSTUME', 'COSTUME_IronMan_Modern', 'Iron Man — Moderno', 1),
     line('COSTUME', 'COSTUME_Storm_Classic', 'Storm — Classico', 1),
   ];

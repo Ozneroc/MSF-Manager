@@ -1,0 +1,95 @@
+.goal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 40px;
+  margin-bottom: 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+
+  label {
+    display: grid;
+    gap: 4px;
+  }
+
+  input {
+    width: 7rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin: 0;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+}
+
+.enough,
+.done {
+  color: var(--cyan-ink);
+}
+
+.over-cap {
+  margin: 0 0 16px;
+  padding: 8px 10px;
+  background: var(--tint-cyan);
+  color: var(--ink);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  --avatar-size: 32px;
+
+  display: grid;
+  grid-template-columns: 32px minmax(140px, 1fr) 64px minmax(120px, 1.4fr) 210px;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+
+  a {
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+.now {
+  color: var(--ink-2);
+}
+
+.left {
+  display: flex;
+  grid-column: -2;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 760px) {
+  li {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+
+  app-progress-bar,
+  .left {
+    grid-column: 2 / -1;
+  }
+}

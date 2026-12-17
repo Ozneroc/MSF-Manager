@@ -806,5 +806,17 @@
   "Matrice ISO-8": "ISO-8 matrix",
   "Shard posseduti": "Shards owned",
   "Sì": "Yes",
-  "No": "No"
+  "No": "No",
+  "Quanto manca a ogni tuo preferito per arrivare al livello che scegli.": "How far each of your favourites is from the level you choose.",
+  "Nessun preferito. Segna i personaggi con il cuore nel gioco, poi aggiorna i dati.": "No favourites. Mark characters with the heart in the game, then refresh the data.",
+  "Livello da raggiungere": "Level to reach",
+  "Già al livello": "Already there",
+  "Livelli mancanti": "Levels missing",
+  "XP mancanti": "XP missing",
+  "XP in inventario": "XP in inventory",
+  "Sei al livello {n}: nessun personaggio può superarlo, quindi prima deve salire il tuo.": "You are level {n}: no character can go past it, so yours must rise first.",
+  "manca 1 livello": "1 level to go",
+  "mancano {n} livelli": "{n} levels to go",
+  "raggiunto": "reached",
+  "Gli XP partono dall'inizio del livello attuale: il gioco non dice quanti ne hai già dentro il livello.": "XP counts from the start of the current level: the game does not say how much you already have within it."
 }

@@ -10,6 +10,7 @@ import {
   InventoryItem,
   ItemCharacterInfo,
   ItemQuantity,
+  LevelXp,
   PlayerCard,
   PotentialTarget,
   RaidInfo,
@@ -23,7 +24,6 @@ import { MsfDataSource } from '../msf-data-source';
 import { MOCK_CHARACTERS } from './mock-characters';
 import { MOCK_SHARD_DROPS, mockGameEvents } from './mock-drops';
 import { mockEvents } from './mock-events';
-import { MOCK_KITS } from './mock-kits';
 import { MOCK_SQUADS } from './mock-squads';
 import { MOCK_INVENTORY, MOCK_UPGRADE_DATA } from './mock-farming';
 import { mockInventoryDetails, mockItemCharacters } from './mock-inventory';
@@ -36,6 +36,7 @@ import { MOCK_TEAM_ORDER } from './mock-teams';
 /** Simulated network latency so loading states are visible during development. */
 const LATENCY_MS = 250;
 
+/** Bulky or single-page samples are separate chunks (loading them is the latency). */
 @Injectable({ providedIn: 'root' })
 export class MockMsfDataSource extends MsfDataSource {
   getPlayerCard(): Observable<PlayerCard> {
@@ -51,7 +52,7 @@ export class MockMsfDataSource extends MsfDataSource {
   }
 
   getAbilityKits(): Observable<CharacterKit[]> {
-    return of(MOCK_KITS).pipe(delay(LATENCY_MS));
+    return from(import('./mock-kits').then((m) => m.MOCK_KITS));
   }
 
   getSquads(): Observable<SquadsInfo> {
@@ -90,6 +91,10 @@ export class MockMsfDataSource extends MsfDataSource {
     return of(MOCK_TEAM_ORDER[tab] ?? []).pipe(delay(LATENCY_MS));
   }
 
+  getLevelXp(): Observable<LevelXp> {
+    return from(import('./mock-level-xp').then((m) => m.MOCK_LEVEL_XP));
+  }
+
   getLevelCaps(): Observable<CharacterInstance[]> {
     return of(MOCK_LEVEL_CAPS).pipe(delay(LATENCY_MS));
   }
@@ -115,7 +120,6 @@ export class MockMsfDataSource extends MsfDataSource {
   }
 
   getEventChallenges(): Observable<EventChallenge[]> {
-    // A separate chunk (loading it is the latency): the demo Trial is not worth the initial bundle.
     return from(import('./mock-challenges').then((m) => m.mockEventChallenges()));
   }
 }

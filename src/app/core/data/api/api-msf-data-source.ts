@@ -34,6 +34,7 @@ import {
   ItemObject,
   ItemQuantity,
   OrbDrop,
+  LevelXp,
   PlayerCard,
   PotentialTarget,
   RaidInfo,
@@ -371,6 +372,22 @@ export class ApiMsfDataSource extends MsfDataSource {
           RAID_PAGE_SIZE,
         ),
       (data) => Array.isArray(data) && data.length > 0,
+    );
+  }
+
+  getLevelXp(): Observable<LevelXp> {
+    const field = <T>(id: string) =>
+      this.envelope<T>(`/game/v1/upgradeData/${id}`, { pieceInfo: 'none' });
+    return this.cache.gameData('levelXp:v1', 'chars', () =>
+      forkJoin({
+        totals: field<LevelXp['totals']>('characterLevelTotalXp'),
+        costs: field<LevelXp['costs']>('characterXpCosts'),
+      }).pipe(
+        map(({ totals, costs }) => ({
+          meta: totals.meta,
+          data: { totals: totals.data, costs: costs.data },
+        })),
+      ),
     );
   }
 

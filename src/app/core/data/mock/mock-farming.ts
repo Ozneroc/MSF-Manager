@@ -71,6 +71,7 @@ const shards = (id: string, quantity: number): ItemQuantity => ({ item: `SHARD_$
 /** Shape of GET /player/v1/inventory?itemFormat=id (subset). */
 export const MOCK_INVENTORY: ItemQuantity[] = [
   { item: 'GOLD', quantity: 3_450_000 },
+  { item: 'XP_POTION', quantity: 640 },
   { item: 'ABILITY_T1', quantity: 420 },
   { item: 'ABILITY_T2', quantity: 180 },
   { item: 'ABILITY_T3', quantity: 75 },
