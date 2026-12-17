@@ -1,7 +1,11 @@
 <header class="page-header">
   <div>
     <h1>{{ 'Preferiti' | t }}</h1>
-    <p>{{ 'Quanto manca a ogni tuo preferito per arrivare al livello che scegli.' | t }}</p>
+    <p>
+      {{
+        'Quanto manca a ogni tuo preferito per arrivare al livello e al gear tier che scegli.' | t
+      }}
+    </p>
   </div>
 </header>
 
@@ -21,47 +25,75 @@
         <label>
           <span class="cap">{{ 'Livello da raggiungere' | t }}</span>
           <input
-            #field
+            #levelField
             type="number"
             inputmode="numeric"
             min="1"
             step="1"
             [max]="maxLevel() ?? null"
-            [value]="target() ?? ''"
-            (input)="setTarget(field)"
-            (change)="field.value = '' + (target() ?? '')"
+            [value]="level() ?? ''"
+            (input)="setLevel(levelField)"
+            (change)="levelField.value = '' + (level() ?? '')"
+          />
+        </label>
+        <label>
+          <span class="cap">{{ 'Gear tier da raggiungere' | t }}</span>
+          <input
+            #gearField
+            type="number"
+            inputmode="numeric"
+            min="1"
+            step="1"
+            [max]="maxGear() || null"
+            [value]="gear() || ''"
+            (input)="setGear(gearField)"
+            (change)="gearField.value = '' + (gear() || '')"
           />
         </label>
 
-        @if (target(); as level) {
+        @if (level()) {
           @let s = summary();
           <dl>
             <div>
               <dt class="cap">{{ 'Già al livello' | t }}</dt>
-              <dd>{{ s.reached }}/{{ gaps().length }}</dd>
+              <dd>{{ s.level }}/{{ gaps().length }}</dd>
             </div>
             <div>
-              <dt class="cap">{{ 'Livelli mancanti' | t }}</dt>
-              <dd>{{ s.levels | compactNumber: 'full' }}</dd>
+              <dt class="cap">{{ 'Già al gear tier' | t }}</dt>
+              <dd>{{ s.gear }}/{{ gaps().length }}</dd>
             </div>
-            @if (s.xp !== undefined) {
+            @if (s.modules) {
               <div>
-                <dt class="cap">{{ 'XP mancanti' | t }}</dt>
-                <dd>{{ s.xp | compactNumber }}</dd>
+                <dt class="cap">{{ moduleName() }}</dt>
+                <dd>
+                  {{ s.modules | compactNumber: 'full' }}
+                  <span class="own" [class.enough]="s.owned >= s.modules">
+                    {{ 'ne hai {n}' | t: { n: (s.owned | compactNumber: 'full') } }}
+                  </span>
+                </dd>
               </div>
             }
-            @if (s.xp && s.owned) {
+            @if (s.gold) {
               <div>
-                <dt class="cap">{{ 'XP in inventario' | t }}</dt>
-                <dd [class.enough]="s.owned >= s.xp">{{ s.owned | compactNumber }}</dd>
+                <dt class="cap">{{ 'Oro' | t }}</dt>
+                <dd>
+                  {{ s.gold | compactNumber }}
+                  <span class="own" [class.enough]="s.goldOwned >= s.gold">
+                    {{ 'ne hai {n}' | t: { n: (s.goldOwned | compactNumber) } }}
+                  </span>
+                </dd>
               </div>
             }
+            <div>
+              <dt class="cap">{{ 'Pezzi di gear' | t }}</dt>
+              <dd>{{ s.pieces | compactNumber: 'full' }}</dd>
+            </div>
           </dl>
         }
       </section>
 
       @if (playerLevel(); as own) {
-        @if ((target() ?? 0) > own) {
+        @if ((level() ?? 0) > own) {
           <p class="over-cap">
             {{
               'Sei al livello {n}: nessun personaggio può superarlo, quindi prima deve salire il tuo.'
@@ -70,8 +102,13 @@
           </p>
         }
       }
+      @if (gearLevel(); as needed) {
+        <p class="over-cap">
+          {{ 'Il G{gear} richiede il livello {n}.' | t: { gear: gear(), n: needed } }}
+        </p>
+      }
 
-      @if (target(); as level) {
+      @if (level(); as level) {
         <ul class="rows">
           @for (gap of gaps(); track gap.entry.id) {
             <li>
@@ -81,26 +118,61 @@
                 [traits]="gap.entry.traits"
               />
               <a [routerLink]="['/roster', gap.entry.id]">{{ gap.entry.name }}</a>
-              <span class="now">{{ 'liv.' | t }} {{ gap.entry.level }}</span>
-              <app-progress-bar
-                [value]="gap.entry.level"
-                [max]="level"
-                [attr.aria-label]="'Livello' | t"
-              />
-              @if (gap.levels) {
-                <span class="left">
-                  <strong>{{
-                    gap.levels === 1
-                      ? ('manca 1 livello' | t)
-                      : ('mancano {n} livelli' | t: { n: gap.levels })
-                  }}</strong>
-                  @if (gap.xp !== undefined) {
-                    <span class="muted">{{ gap.xp | compactNumber }} XP</span>
+              <div class="part">
+                <span class="line">
+                  <span>{{ 'liv.' | t }} {{ gap.entry.level }}</span>
+                  @if (gap.levels) {
+                    <strong>{{
+                      gap.levels === 1
+                        ? ('manca 1 livello' | t)
+                        : ('mancano {n} livelli' | t: { n: gap.levels })
+                    }}</strong>
+                  } @else {
+                    <span class="done">✓ {{ 'raggiunto' | t }}</span>
                   }
                 </span>
-              } @else {
-                <span class="left done">✓ {{ 'raggiunto' | t }}</span>
-              }
+                <app-progress-bar
+                  [value]="gap.entry.level"
+                  [max]="level"
+                  [attr.aria-label]="'Livello' | t"
+                />
+                @if (gap.modules) {
+                  <span class="line need">
+                    <span>{{ gap.modules | compactNumber: 'full' }} × {{ moduleName() }}</span>
+                    <span class="muted">{{ gap.xp | compactNumber }} XP</span>
+                  </span>
+                }
+              </div>
+              <div class="part">
+                <span class="line">
+                  <span>G{{ gap.entry.gearTier }}</span>
+                  @if (gap.tiers) {
+                    <strong>{{
+                      gap.tiers === 1
+                        ? ('manca 1 tier' | t)
+                        : ('mancano {n} tier' | t: { n: gap.tiers })
+                    }}</strong>
+                  } @else {
+                    <span class="done">✓ {{ 'raggiunto' | t }}</span>
+                  }
+                </span>
+                <app-progress-bar
+                  [value]="gap.tiers ? filledSlots(gap.entry.gearTier, gap.entry.gearSlots) : 1"
+                  [max]="gap.tiers ? (gear() - 1) * 6 : 1"
+                  aria-label="Gear"
+                />
+                @if (gap.pieces) {
+                  <span class="line need">
+                    {{
+                      gap.pieces === 1
+                        ? ('1 pezzo di gear da equipaggiare' | t)
+                        : ('{n} pezzi di gear da equipaggiare' | t: { n: gap.pieces })
+                    }}
+                  </span>
+                } @else if (gap.tiers) {
+                  <span class="line need">{{ 'Pezzi completi: puoi salire di tier' | t }}</span>
+                }
+              </div>
             </li>
           }
           @for (entry of locked(); track entry.id) {
@@ -111,13 +183,13 @@
                 [traits]="entry.traits"
               />
               <a [routerLink]="['/roster', entry.id]">{{ entry.name }}</a>
-              <span class="left muted">{{ 'Da sbloccare' | t }}</span>
+              <span class="muted">{{ 'Da sbloccare' | t }}</span>
             </li>
           }
         </ul>
         <p class="muted note">
           {{
-            "Gli XP partono dall'inizio del livello attuale: il gioco non dice quanti ne hai già dentro il livello."
+            "I training mat sono contati nel modulo più grande, dall'inizio del livello attuale: il gioco non dice quanti XP hai già dentro il livello."
               | t
           }}
         </p>

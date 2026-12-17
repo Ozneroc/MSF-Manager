@@ -1,7 +1,19 @@
-import { LevelXp, RosterEntry, itemId } from '../models';
+import { ItemCost, LevelXp, RosterEntry, itemId } from '../models';
 import { Inventory } from './farming-calc';
 
-/** How far a character is from a target level. */
+/** Slots to fill in every gear tier before moving to the next. */
+const GEAR_SLOTS = 6;
+
+/** The best training module, the unit every need is counted in. */
+export interface TrainingModule {
+  id: string;
+  name?: string;
+  xp: number;
+  /** What using one costs besides the module itself (gold). */
+  fee?: { id: string; quantity: number };
+}
+
+/** How far a character is from a target level and gear tier. */
 export interface LevelGap {
   entry: RosterEntry;
   /** Levels still to gain (0 = target reached). */
@@ -11,6 +23,12 @@ export interface LevelGap {
    * say how far into its level a character is, so it can be a little too high.
    */
   xp?: number;
+  /** Best modules that give that XP. */
+  modules?: number;
+  /** Gear tiers still to gain. */
+  tiers: number;
+  /** Gear pieces still to equip to get there, without those already on. */
+  pieces: number;
 }
 
 /** XP from level `from` to level `to`. */
@@ -21,40 +39,73 @@ export function xpBetween(totals: LevelXp['totals'], from: number, to: number): 
   return typeof start === 'number' && typeof end === 'number' ? end - start : undefined;
 }
 
-/** Gaps of the unlocked characters: closest to the target first, those who reached it last. */
-export function levelGaps(
-  entries: readonly RosterEntry[],
-  target: number,
-  totals: LevelXp['totals'],
-): LevelGap[] {
-  return entries
-    .filter((e) => e.unlocked)
-    .map((entry) => ({
-      entry,
-      levels: Math.max(0, target - entry.level),
-      xp: xpBetween(totals, entry.level, target),
-    }))
-    .sort(
-      (a, b) =>
-        Number(!a.levels) - Number(!b.levels) ||
-        a.levels - b.levels ||
-        b.entry.power - a.entry.power,
-    );
+/** The module of a way to gain XP: the item used fewest of (one module, hundreds of gold). */
+function moduleOf(cost: readonly ItemCost[]): ItemCost | undefined {
+  return [...cost].sort((a, b) => (a.quantity ?? 1) - (b.quantity ?? 1))[0];
 }
 
-/** XP the inventory can give now, spending the items shared by several costs (gold) once. */
-export function xpInInventory(costs: LevelXp['costs'], inventory: Inventory): number {
-  const left = new Map(inventory);
-  let xp = 0;
-  for (const way of [...(costs ?? [])].sort((a, b) => b.xpReward - a.xpReward)) {
-    const items = way.cost.map((c) => ({ id: itemId(c.item) ?? '', each: c.quantity ?? 1 }));
-    const times = Math.min(
-      ...items.filter((i) => i.each > 0).map((i) => Math.floor((left.get(i.id) ?? 0) / i.each)),
+/** The module worth most XP. */
+export function bestModule(costs: LevelXp['costs']): TrainingModule | undefined {
+  const way = [...(costs ?? [])]
+    .filter((w) => w.xpReward > 0 && w.cost.length)
+    .sort((a, b) => b.xpReward - a.xpReward)[0];
+  const module = way && moduleOf(way.cost);
+  const id = itemId(module?.item);
+  if (!way || !module || !id) return undefined;
+  const fee = way.cost.find((c) => c !== module);
+  const feeId = itemId(fee?.item);
+  return {
+    id,
+    name: typeof module.item === 'object' ? module.item.name : undefined,
+    xp: way.xpReward / (module.quantity ?? 1),
+    fee: feeId ? { id: feeId, quantity: (fee?.quantity ?? 1) / (module.quantity ?? 1) } : undefined,
+  };
+}
+
+/** XP of every module owned, of any kind, whatever the gold. */
+export function ownedModuleXp(costs: LevelXp['costs'], inventory: Inventory): number {
+  return (costs ?? []).reduce((sum, way) => {
+    const module = moduleOf(way.cost);
+    const owned = inventory.get(itemId(module?.item) ?? '') ?? 0;
+    return sum + (owned * way.xpReward) / (module?.quantity ?? 1);
+  }, 0);
+}
+
+/** Pieces to equip to go from the character's tier to `target`: every slot of each tier between. */
+export function gearPieces(entry: RosterEntry, target: number): number {
+  const tiers = target - entry.gearTier;
+  return tiers > 0 ? tiers * GEAR_SLOTS - entry.gearSlots.filter(Boolean).length : 0;
+}
+
+/**
+ * Gaps of the unlocked characters: closest to the targets first (levels, then gear pieces),
+ * those who reached both last.
+ */
+export function levelGaps(
+  entries: readonly RosterEntry[],
+  target: { level: number; gear: number },
+  data: LevelXp,
+): LevelGap[] {
+  const module = bestModule(data.costs);
+  const done = (g: LevelGap) => Number(!g.levels && !g.tiers);
+  return entries
+    .filter((e) => e.unlocked)
+    .map((entry): LevelGap => {
+      const xp = xpBetween(data.totals, entry.level, target.level);
+      return {
+        entry,
+        levels: Math.max(0, target.level - entry.level),
+        xp,
+        modules: module && xp !== undefined ? Math.ceil(xp / module.xp) : undefined,
+        tiers: Math.max(0, target.gear - entry.gearTier),
+        pieces: gearPieces(entry, target.gear),
+      };
+    })
+    .sort(
+      (a, b) =>
+        done(a) - done(b) ||
+        a.levels - b.levels ||
+        a.pieces - b.pieces ||
+        b.entry.power - a.entry.power,
     );
-    // No cost at all: not something the inventory provides.
-    if (!Number.isFinite(times) || times <= 0) continue;
-    for (const { id, each } of items) left.set(id, (left.get(id) ?? 0) - each * times);
-    xp += times * way.xpReward;
-  }
-  return xp;
 }

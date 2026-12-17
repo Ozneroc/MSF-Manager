@@ -12,7 +12,8 @@ const line = (
 
 const NAMES: Record<string, string> = {
   GOLD: 'Oro',
-  XP_POTION: 'Training module XP',
+  TRAINING_L3: 'L3 Training Module',
+  TRAINING_L4: 'L4 Training Module',
   ABILITY_T1: 'Materiale abilità T1',
   ABILITY_T2: 'Materiale abilità T2',
   ABILITY_T3: 'Materiale abilità T3',
@@ -34,7 +35,7 @@ export function mockInventoryDetails(): InventoryItem[] {
     }
     const type: InventoryType = id.startsWith('ABILITY_')
       ? 'ABILITY_MATERIAL'
-      : id === 'XP_POTION'
+      : id.startsWith('TRAINING_')
         ? 'CONSUMABLE'
         : 'OTHER';
     return [line(type, id, NAMES[id] ?? id, q.quantity ?? 0)];

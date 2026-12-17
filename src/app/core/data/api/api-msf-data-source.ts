@@ -377,8 +377,14 @@ export class ApiMsfDataSource extends MsfDataSource {
 
   getLevelXp(): Observable<LevelXp> {
     const field = <T>(id: string) =>
-      this.envelope<T>(`/game/v1/upgradeData/${id}`, { pieceInfo: 'none' });
-    return this.cache.gameData('levelXp:v1', 'chars', () =>
+      this.envelope<T>(`/game/v1/upgradeData/${id}`, {
+        // Keeps the modules' names; gear recipes do not apply.
+        pieceInfo: 'full',
+        pieceDirectCost: 'none',
+        pieceFlatCost: 'none',
+        subPieceInfo: 'none',
+      });
+    return this.cache.gameData('levelXp:v2', 'chars', () =>
       forkJoin({
         totals: field<LevelXp['totals']>('characterLevelTotalXp'),
         costs: field<LevelXp['costs']>('characterXpCosts'),
